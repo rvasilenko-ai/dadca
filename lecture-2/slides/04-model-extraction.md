@@ -1,6 +1,6 @@
-# Slide 6 — Model extraction: copy the model through its API
+# Slide 4 — Model extraction: copy the model through its API
 
-**Timing:** 11–13 minutes  
+**Timing:** 7–9 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
@@ -34,7 +34,7 @@ Why it matters for detection: a stolen copy of a detector lets the attacker test
 
 ## Transition
 
-“So far the attacker only talked to a finished model. In 2008 they reached into its training.”
+“The answers gave away the model. They give away one more thing: the data it was trained on.”
 
 ## Sources
 

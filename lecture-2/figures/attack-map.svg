@@ -53,31 +53,35 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <path d="M1260 271H1398" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
 </g>
 <g data-build="1">
-<rect x="960" y="20" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="980" y="52" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Evasion</text>
-<text x="980" y="82" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">perturb the input</text>
-<text x="980" y="108" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2004 → 2014</text>
-<path d="M1130 156V212" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<rect x="80" y="20" width="380" height="136" rx="14" class="node node--bad"/>
+<text x="100" y="52" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Poisoning, backdoors</text>
+<text x="100" y="82" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2008–2017: a spam filter, a stop sign</text>
+<text x="100" y="108" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2023–2025: a web crawl, instruction</text>
+<text x="100" y="134" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">data, a backdoor that survives alignment</text>
+<path d="M270 156V212" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 </g>
 <g data-build="2">
-<rect x="1040" y="396" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="1060" y="428" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Extraction</text>
-<text x="1060" y="458" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">copy the model from its answers</text>
-<text x="1060" y="484" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2005 → 2016</text>
-<path d="M1500 326L1240 392" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<rect x="1000" y="396" width="380" height="136" rx="14" class="node node--bad"/>
+<text x="1020" y="428" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Extraction</text>
+<text x="1020" y="458" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2005–2016: a copy from its answers</text>
+<text x="1020" y="484" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2020–2024: a translator imitated, a</text>
+<text x="1020" y="510" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">production LLM's layer and prompt leaked</text>
+<path d="M1500 326L1190 392" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 </g>
 <g data-build="3">
-<rect x="80" y="20" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="100" y="52" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Poisoning, backdoors</text>
-<text x="100" y="82" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">corrupt what it learns</text>
-<text x="100" y="108" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2008 → 2017</text>
-<path d="M250 156V212" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<rect x="1400" y="396" width="380" height="136" rx="14" class="node node--bad"/>
+<text x="1420" y="428" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Inference, inversion</text>
+<text x="1420" y="458" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2014–2017: a face from a classifier</text>
+<text x="1420" y="484" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2021–2024: verbatim training text,</text>
+<text x="1420" y="510" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">from GPT-2, then from ChatGPT</text>
+<path d="M1590 326V392" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 </g>
 <g data-build="4">
-<rect x="1420" y="396" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="1440" y="428" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Inference, inversion</text>
-<text x="1440" y="458" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">learn the training data</text>
-<text x="1440" y="484" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">from its answers · 2014 → 2017</text>
-<path d="M1600 326V392" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<rect x="960" y="20" width="380" height="136" rx="14" class="node node--bad"/>
+<text x="980" y="52" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Evasion</text>
+<text x="980" y="82" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2004–2014: spam words, a PDF, a panda</text>
+<text x="980" y="108" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">2019–2024: suffixes and images that</text>
+<text x="980" y="134" class="t-bad" font-size="17" font-weight="500" text-anchor="start" dominant-baseline="central">steer what a chat model replies</text>
+<path d="M1150 156V212" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 </g>
 </svg>

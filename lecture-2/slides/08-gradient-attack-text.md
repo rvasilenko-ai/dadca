@@ -1,6 +1,6 @@
-# Slide 5 — On text: the gradient proposes, a forward pass verifies
+# Slide 8 — On text: the gradient proposes, a forward pass verifies
 
-**Timing:** 9–11 minutes  
+**Timing:** 15–17 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
@@ -30,11 +30,11 @@ The example is from TextFooler's own table, which is black box but makes the mec
 
 The lineage after HotFlip. Wallace and colleagues in 2019 used the same ranking to find universal adversarial triggers, a few tokens prepended to any input that flip the model regardless of content: one word took entailment accuracy on SNLI from 89.94% to 0.55%, and the triggers transferred across models. Zou and colleagues in 2023 is HotFlip with three changes: the loss is the probability of a target opening such as "Sure, here is" rather than a class label; candidates come from a random subset of suffix positions, evaluated as a batch, and the best single swap is taken per iteration; and the search runs over several prompts and several open models at once, which is what makes the suffix universal and transferable to models the attacker never had gradients for. The result looks like garbage, word fragments, punctuation, a few stray English words, and it does not need to mean anything, because the human who reads it is the attacker. Through attention the suffix pushes the hidden state at the final position into the region from which the model starts its answer affirmatively, and autoregressive generation completes the answer on its own; that is why the paper only had to optimise for the opening phrase. Prompt injection has its own version, carrier text optimised so that a model obeys the embedded instruction.
 
-So "small" changes meaning once more, and it fits slide 3's fourth build. For a sentiment classifier the constraint is meaning, hence synonyms or typos. For a jailbreak suffix there is no constraint at all. For an injection the constraint is the malware one: the text must still carry the instruction and must still get into the context. Functionality, not imperceptibility. Hold the method for slide 10, where it becomes the jailbreak search, and for slide 35, where the monitor being attacked is itself a classifier of this size.
+So "small" changes meaning once more, and it fits slide 6's fourth build. For a sentiment classifier the constraint is meaning, hence synonyms or typos. For a jailbreak suffix there is no constraint at all. For an injection the constraint is the malware one: the text must still carry the instruction and must still get into the context. Functionality, not imperceptibility. Hold the method for slide 10, where it becomes the jailbreak search, and for slide 35, where the monitor being attacked is itself a classifier of this size.
 
 ## Transition
 
-“Evasion wants the model's gradient. If you cannot see the model, copy it — shown a year after the first evasion, against the same spam filters.”
+“That is the method. What it attacks in a language model needs one more idea, and it is an old one: there is no boundary between instructions and context.”
 
 ## Sources
 

@@ -1,6 +1,6 @@
-# Slide 8 — Membership inference and inversion: what the model remembers
+# Slide 5 — Membership inference and inversion: what the model remembers
 
-**Timing:** 15–17 minutes  
+**Timing:** 9–11 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
@@ -39,11 +39,11 @@ Shokri, Stronati, Song and Shmatikov in 2017 showed membership inference against
 
 Carlini and colleagues in 2021 carried this into language models: hundreds of verbatim training sequences extracted from GPT-2, including personally identifiable information, with larger models more vulnerable than smaller ones. This is the first point where the history touches LLMs, and it is the same lesson: the outputs carry the data.
 
-Hold for the bridge: none of these attacks needs anything but the model's answers. And every arrow on the map now has an LLM version — extraction on slide 6, poisoning on slide 7, inference here, and evasion two slides on, as jailbreak suffixes.
+Hold for the bridge: none of these attacks needs anything but the model's answers. And every arrow on the map now has an LLM version — extraction on slide 4, poisoning on slide 3, inference here, and evasion two slides on, as jailbreak suffixes.
 
 ## Transition
 
-“LLMs add a new failure, and it is a very old one wearing new clothes.”
+“That leaves the attack on the model's decisions: the oldest of the four, and the one that reaches furthest into language models.”
 
 ## Sources
 

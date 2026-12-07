@@ -1,6 +1,6 @@
-# Slide 3 — Evasion: change the input, keep the model
+# Slide 6 — Evasion: change the input, keep the model
 
-**Timing:** 5–7 minutes  
+**Timing:** 11–13 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content

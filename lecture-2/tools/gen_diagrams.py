@@ -137,17 +137,18 @@ def attack_map():
     for x1, x2 in [(380, 518), (820, 958), (1260, 1398)]:
         s += edge(f"M{x1} 271H{x2}", strong=True, arrow=True)
     s += '</g>\n'
-    # the four attacks sit above (they write into the pipeline) and below (they read its answers); the tiles say
-    # what each one does, and that is enough for the audience, so the rows carry no label
+    # the four attacks sit above (they write into the pipeline) and below (they read its answers), each with its
+    # classic form and its current one; the builds follow the order of the slides: where the attacker stands, from
+    # the training data, to the answers, to the input
     TH = 136
-    s += '<g data-build="1">\n' + tile(960, 20, 340, TH, "Evasion", ["perturb the input", "2004 → 2014"], bad=True, title_size=26, sub_size=19)
-    s += edge("M1130 156V212", red=True, arrow=True) + '</g>\n'
-    s += '<g data-build="2">\n' + tile(1040, 396, 340, TH, "Extraction", ["copy the model from its answers", "2005 → 2016"], bad=True, title_size=26, sub_size=19)
-    s += edge("M1500 326L1240 392", red=True, arrow=True) + '</g>\n'
-    s += '<g data-build="3">\n' + tile(80, 20, 340, TH, "Poisoning, backdoors", ["corrupt what it learns", "2008 → 2017"], bad=True, title_size=26, sub_size=19)
-    s += edge("M250 156V212", red=True, arrow=True) + '</g>\n'
-    s += '<g data-build="4">\n' + tile(1420, 396, 340, TH, "Inference, inversion", ["learn the training data", "from its answers · 2014 → 2017"], bad=True, title_size=26, sub_size=19)
-    s += edge("M1600 326V392", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="1">\n' + tile(80, 20, 380, TH, "Poisoning, backdoors", ["2008–2017: a spam filter, a stop sign", "2023–2025: a web crawl, instruction", "data, a backdoor that survives alignment"], bad=True, title_size=26, sub_size=17)
+    s += edge("M270 156V212", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="2">\n' + tile(1000, 396, 380, TH, "Extraction", ["2005–2016: a copy from its answers", "2020–2024: a translator imitated, a", "production LLM's layer and prompt leaked"], bad=True, title_size=26, sub_size=17)
+    s += edge("M1500 326L1190 392", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="3">\n' + tile(1400, 396, 380, TH, "Inference, inversion", ["2014–2017: a face from a classifier", "2021–2024: verbatim training text,", "from GPT-2, then from ChatGPT"], bad=True, title_size=26, sub_size=17)
+    s += edge("M1590 326V392", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="4">\n' + tile(960, 20, 380, TH, "Evasion", ["2004–2014: spam words, a PDF, a panda", "2019–2024: suffixes and images that", "steer what a chat model replies"], bad=True, title_size=26, sub_size=17)
+    s += edge("M1150 156V212", red=True, arrow=True) + '</g>\n'
     return s + '</svg>\n'
 
 

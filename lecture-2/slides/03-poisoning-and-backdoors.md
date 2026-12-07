@@ -1,6 +1,6 @@
-# Slide 7 — Poisoning and backdoors: change the data, keep the input
+# Slide 3 — Poisoning and backdoors: change the data, keep the input
 
-**Timing:** 13–15 minutes  
+**Timing:** 5–7 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
@@ -49,7 +49,7 @@ Hold two threads. Poisoning the training data has a cousin we meet later: poison
 
 ## Transition
 
-“One more thing a model gives away — not its verdicts, but its training data. That is where this story reaches LLMs.”
+“Poisoning needs a hand in the training data. The next two attacks need nothing but the model's answers: first to copy it, then to read what it remembers.”
 
 ## Sources
 

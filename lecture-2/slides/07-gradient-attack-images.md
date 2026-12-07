@@ -1,6 +1,6 @@
-# Slide 4 — One step along the gradient: train the input, not the weights
+# Slide 7 — One step along the gradient: train the input, not the weights
 
-**Timing:** 7–9 minutes  
+**Timing:** 13–15 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
@@ -30,9 +30,9 @@ The panda, concretely: the model is GoogLeNet, the images are stored as 8-bit pi
 
 Two footnotes. The formula raises the loss of the true label, so it means "anything but panda"; the gibbon is simply where the step landed, and a targeted version subtracts instead, using the loss of the label the attacker wants. And one step has successors: Kurakin and colleagues iterated it in 2016, and Madry and colleagues made projected gradient descent the standard strong attack in 2017, many small steps projected back inside the ε box after each. Biggio's 2013 attack on the previous slide is the many-step version from the security side: gradient descent on the discriminant g(x) until it crosses zero.
 
-What the method needs: a differentiable model, access to its gradient, and a continuous input to nudge. The second is the white-box assumption, and slide 6 removes it. The third is where text and malware differ from pixels, and the next slide takes it up.
+What the method needs: a differentiable model, access to its gradient, and a continuous input to nudge. The second is the white-box assumption, and slide 4 removes it. The third is where text and malware differ from pixels, and the next slide takes it up.
 
-Cut cue: if running long, this slide and the next can be dropped; slide 3 carries the result and the lineage.
+Cut cue: if running long, this slide and the next can be dropped; slide 6 carries the result and the lineage.
 
 ## Transition
 

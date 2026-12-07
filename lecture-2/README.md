@@ -11,7 +11,7 @@
 
 The lecture is built on one idea and one distinction.
 
-- **The idea.** Attacking a learned model is not new; it runs from adversarial examples, extraction, poisoning and inversion to prompt injection of LLMs. Prompt injection is the oldest bug class — confusing data for code — reappearing one layer up: classic software shares code and data as bytes, an LLM shares instructions and context as text, and neither has a trust boundary in that shared channel. And the model is not the whole target; it sits in a harness of tools, skills, memory, retrieval, and delegated authority that is attacked just as directly. The vocabulary is built in that order on purpose — model, then harness, then agent — so the word "agent" is never used before it is defined.
+- **The idea.** Attacking a learned model is not new; Part 1 takes four classic attacks — poisoning, extraction, inversion, evasion — each with its current form against language models, and ends with the one failure LLMs add, prompt injection. Prompt injection is the oldest bug class — confusing data for code — reappearing one layer up: classic software shares code and data as bytes, an LLM shares instructions and context as text, and neither has a trust boundary in that shared channel. And the model is not the whole target; it sits in a harness of tools, skills, memory, retrieval, and delegated authority that is attacked just as directly. The vocabulary is built in that order on purpose — model, then harness, then agent — so the word "agent" is never used before it is defined.
 - **The distinction.** An agent becomes an attacker in two different ways: an agent the attacker owns and runs (Case A, the agent as a weapon), and a trusted agent hijacked from its owner through injected context or a poisoned harness (Case B). It is the agent, not the bare model, because only the agent acts. Same outcome, opposite threat model, opposite defensive opportunities.
 
 Standalone takeaway:
@@ -57,7 +57,7 @@ ForcedLeak was a disclosed and demonstrated vulnerability chain in Salesforce Ag
 ## Source boundaries
 
 - Slides label facts attributed to the Hugging Face, OpenAI, Anthropic, Talos, and ForcedLeak reports.
-- The adversarial-ML history slides (2–8) cite at least one primary paper per attack; every citation was checked against the arXiv API or Crossref on 2026-11-22 (the gradient-attack slides 4, 5 and 11 on 2026-12-07), and the quoted figures (1% of SpamBayes training mail, the stop-sign sticker, the GPT-2 extraction, the panda's 0.007, TextFooler's and the universal triggers' accuracy drops) come from the papers' own abstracts, tables or text.
+- The adversarial-ML history slides (2–8) cite at least one primary paper per attack; every citation was checked against the arXiv API or Crossref on 2026-11-22 (the gradient-attack slides 7, 8 and 11 on 2026-12-07), and the quoted figures (1% of SpamBayes training mail, the stop-sign sticker, the GPT-2 extraction, the panda's 0.007, TextFooler's and the universal triggers' accuracy drops) come from the papers' own abstracts, tables or text.
 - Interpretations about the code/data parallel, optimization, noise, stealth, and future malware definitions are presented as lecture arguments or research hypotheses.
 - GTIG's and Unit 42's November 2026 findings (the first fully automated exploitation, the LLMjacking figures, MIDNIGHT NEPTUNE, the CAIRN campaign) are vendors' own observations reconstructed from logs; slides attribute them, keep hedges like "suspected" and "moderate confidence," and name the research papers rather than the offensive tools' repositories.
 - Incident mechanics remain conceptual; slides do not reproduce payloads or exploit code.
@@ -67,13 +67,13 @@ ForcedLeak was a disclosed and demonstrated vulnerability chain in Salesforce Ag
 ## Slide index
 
 1. [When the attacker is an agent](slides/01-when-attacker-is-agent.md)
-2. [Attacking the model is not new](slides/02-attacking-models-is-not-new.md)
-3. [Evasion: change the input, keep the model](slides/03-evasion-adversarial-examples.md)
-4. [One step along the gradient: train the input, not the weights](slides/04-gradient-attack-images.md)
-5. [On text: the gradient proposes, a forward pass verifies](slides/05-gradient-attack-text.md)
-6. [Model extraction: copy the model through its API](slides/06-model-extraction.md)
-7. [Poisoning and backdoors: change the data, keep the input](slides/07-poisoning-and-backdoors.md)
-8. [Membership inference and inversion: what the model remembers](slides/08-membership-inference-and-inversion.md)
+2. [Attacking the model is not new: four attacks, then and now](slides/02-attacking-models-is-not-new.md)
+3. [Poisoning and backdoors: change the data, keep the input](slides/03-poisoning-and-backdoors.md)
+4. [Model extraction: copy the model through its API](slides/04-model-extraction.md)
+5. [Membership inference and inversion: what the model remembers](slides/05-membership-inference-and-inversion.md)
+6. [Evasion: change the input, keep the model](slides/06-evasion-adversarial-examples.md)
+7. [One step along the gradient: train the input, not the weights](slides/07-gradient-attack-images.md)
+8. [On text: the gradient proposes, a forward pass verifies](slides/08-gradient-attack-text.md)
 9. [Code and data, instructions and context](slides/09-code-data-instructions-context.md)
 10. [Prompt injection and jailbreak are not the same thing](slides/10-prompt-injection-vs-jailbreak.md)
 11. [One attack on the model, two uses: jailbreak and injection](slides/11-one-attack-two-uses.md)
