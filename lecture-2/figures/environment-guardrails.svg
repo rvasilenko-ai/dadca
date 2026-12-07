@@ -51,30 +51,12 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <text x="220" y="466" class="t-bad" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">only its actions reach us</text>
 <rect x="520" y="10" width="1280" height="520" rx="24" class="frame"/>
 <text x="544" y="44" class="t2" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">The environment — ours to instrument and constrain</text>
-<rect x="544" y="66" width="596" height="120" rx="14" class="node"/>
-<text x="564" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Endpoints and edge devices</text>
-<text x="564" y="128" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="1180" y="66" width="596" height="120" rx="14" class="node"/>
-<text x="1200" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Identity and credentials</text>
-<text x="1200" y="128" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="544" y="206" width="596" height="120" rx="14" class="node"/>
-<text x="564" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Workloads and clusters</text>
-<text x="564" y="268" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="1180" y="206" width="596" height="120" rx="14" class="node"/>
-<text x="1200" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Cloud resources</text>
-<text x="1200" y="268" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="544" y="346" width="596" height="120" rx="14" class="node"/>
-<text x="564" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Source control and CI</text>
-<text x="564" y="408" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="1180" y="346" width="596" height="120" rx="14" class="node"/>
-<text x="1200" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Network and egress</text>
-<text x="1200" y="408" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
 <path d="M440 126H516" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 <path d="M440 266H516" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 <path d="M440 406H516" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 <text x="478" y="104" class="t-bad" font-size="18" font-weight="600" text-anchor="middle" dominant-baseline="central">actions</text>
 </g>
-<g data-build="1">
+<g data-build="0">
 <rect x="544" y="66" width="596" height="120" rx="14" class="node node--good"/>
 <text x="564" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Endpoints and edge devices</text>
 <text x="564" y="128" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">EDR, XDR as the sensor; least privilege, patched —</text>
@@ -82,7 +64,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <circle cx="544" cy="66" r="22" class="badge--good"/>
 <text x="544" y="67" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
 </g>
-<g data-build="2">
+<g data-build="0">
 <rect x="1180" y="66" width="596" height="120" rx="14" class="node node--good"/>
 <text x="1200" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Identity and credentials</text>
 <text x="1200" y="128" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">short-lived, scoped, tied to origin; no shared admin —</text>
@@ -90,7 +72,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <circle cx="1180" cy="66" r="22" class="badge--good"/>
 <text x="1180" y="67" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
 </g>
-<g data-build="3">
+<g data-build="0">
 <rect x="544" y="206" width="596" height="120" rx="14" class="node node--good"/>
 <text x="564" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Workloads and clusters</text>
 <text x="564" y="268" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">no privileged pods (admission policy); metadata blocked;</text>
@@ -98,7 +80,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <circle cx="544" cy="206" r="22" class="badge--good"/>
 <text x="544" y="207" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text>
 </g>
-<g data-build="4">
+<g data-build="0">
 <rect x="1180" y="206" width="596" height="120" rx="14" class="node node--good"/>
 <text x="1200" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Cloud resources</text>
 <text x="1200" y="268" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">every API call audited; deny by default; private links —</text>
@@ -106,7 +88,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <circle cx="1180" cy="206" r="22" class="badge--good"/>
 <text x="1180" y="207" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
 </g>
-<g data-build="5">
+<g data-build="0">
 <rect x="544" y="346" width="596" height="120" rx="14" class="node node--good"/>
 <text x="564" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Source control and CI</text>
 <text x="564" y="408" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">protected branches; scoped, short-lived app tokens;</text>
@@ -114,7 +96,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <circle cx="544" cy="346" r="22" class="badge--good"/>
 <text x="544" y="347" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
 </g>
-<g data-build="6">
+<g data-build="0">
 <rect x="1180" y="346" width="596" height="120" rx="14" class="node node--good"/>
 <text x="1200" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Network and egress</text>
 <text x="1200" y="408" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">NDR, flow logs; egress allowlists; device identity</text>
@@ -122,7 +104,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <circle cx="1180" cy="346" r="22" class="badge--good"/>
 <text x="1180" y="347" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
 </g>
-<g data-build="7">
+<g data-build="0">
 <circle cx="570" cy="500" r="22" class="badge--good"/>
 <text x="570" y="501" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
 <text x="606" y="500" class="t-good" font-size="22" font-weight="600" text-anchor="start" dominant-baseline="central">M — every event evaluated continuously, correlated across sources: the defender's loop, over all six</text>

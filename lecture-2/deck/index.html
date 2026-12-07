@@ -1492,7 +1492,7 @@
 <p>Leave the open question for the funnel slide: which model evaluates every event, and at what cost — it serves both cases. First, the structural half of Case A: where the controls go.</p>
 <p class="transition">“And since we own the environment, that is where the controls go.”</p></aside>
 </section>
-<section class="slide slide--diagram slide--many-steps" id="s30" data-id="s30" data-part="4" data-steps="7" data-number="30">
+<section class="slide slide--diagram" id="s30" data-id="s30" data-part="4" data-steps="0" data-number="30">
 <h2 class="slide-title">Case A defense: guardrails in the environment</h2><p>We do not own the attacker's agent; we own everything it has to act in. So the controls go on the environment: one at every point its actions can land.</p>
 <figure class="flow-diagram"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" role="img" aria-label="Case A guardrails, the environment view. Outside, dashed and not ours to control: the attacker's objective, model and harness. Inside the environment we own, a numbered control and sensor on each component the agent's actions land on: endpoints and edge devices, identity and credentials, workloads and clusters, cloud resources, source control and CI, network and egress; and a monitor M that evaluates every event continuously and correlates across sources" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
 <defs>
@@ -1516,30 +1516,12 @@
 <text x="220" y="466" class="t-bad" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">only its actions reach us</text>
 <rect x="520" y="10" width="1280" height="520" rx="24" class="frame"/>
 <text x="544" y="44" class="t2" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">The environment — ours to instrument and constrain</text>
-<rect x="544" y="66" width="596" height="120" rx="14" class="node"/>
-<text x="564" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Endpoints and edge devices</text>
-<text x="564" y="128" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="1180" y="66" width="596" height="120" rx="14" class="node"/>
-<text x="1200" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Identity and credentials</text>
-<text x="1200" y="128" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="544" y="206" width="596" height="120" rx="14" class="node"/>
-<text x="564" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Workloads and clusters</text>
-<text x="564" y="268" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="1180" y="206" width="596" height="120" rx="14" class="node"/>
-<text x="1200" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Cloud resources</text>
-<text x="1200" y="268" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="544" y="346" width="596" height="120" rx="14" class="node"/>
-<text x="564" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Source control and CI</text>
-<text x="564" y="408" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
-<rect x="1180" y="346" width="596" height="120" rx="14" class="node"/>
-<text x="1200" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Network and egress</text>
-<text x="1200" y="408" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">every action lands here</text>
 <path d="M440 126H516" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-environment-guardrails)"/>
 <path d="M440 266H516" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-environment-guardrails)"/>
 <path d="M440 406H516" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-environment-guardrails)"/>
 <text x="478" y="104" class="t-bad" font-size="18" font-weight="600" text-anchor="middle" dominant-baseline="central">actions</text>
 </g>
-<g data-build="1">
+<g data-build="0">
 <rect x="544" y="66" width="596" height="120" rx="14" class="node node--good"/>
 <text x="564" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Endpoints and edge devices</text>
 <text x="564" y="128" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">EDR, XDR as the sensor; least privilege, patched —</text>
@@ -1547,7 +1529,7 @@
 <circle cx="544" cy="66" r="22" class="badge--good"/>
 <text x="544" y="67" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
 </g>
-<g data-build="2">
+<g data-build="0">
 <rect x="1180" y="66" width="596" height="120" rx="14" class="node node--good"/>
 <text x="1200" y="98" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Identity and credentials</text>
 <text x="1200" y="128" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">short-lived, scoped, tied to origin; no shared admin —</text>
@@ -1555,7 +1537,7 @@
 <circle cx="1180" cy="66" r="22" class="badge--good"/>
 <text x="1180" y="67" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
 </g>
-<g data-build="3">
+<g data-build="0">
 <rect x="544" y="206" width="596" height="120" rx="14" class="node node--good"/>
 <text x="564" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Workloads and clusters</text>
 <text x="564" y="268" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">no privileged pods (admission policy); metadata blocked;</text>
@@ -1563,7 +1545,7 @@
 <circle cx="544" cy="206" r="22" class="badge--good"/>
 <text x="544" y="207" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text>
 </g>
-<g data-build="4">
+<g data-build="0">
 <rect x="1180" y="206" width="596" height="120" rx="14" class="node node--good"/>
 <text x="1200" y="238" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Cloud resources</text>
 <text x="1200" y="268" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">every API call audited; deny by default; private links —</text>
@@ -1571,7 +1553,7 @@
 <circle cx="1180" cy="206" r="22" class="badge--good"/>
 <text x="1180" y="207" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
 </g>
-<g data-build="5">
+<g data-build="0">
 <rect x="544" y="346" width="596" height="120" rx="14" class="node node--good"/>
 <text x="564" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Source control and CI</text>
 <text x="564" y="408" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">protected branches; scoped, short-lived app tokens;</text>
@@ -1579,7 +1561,7 @@
 <circle cx="544" cy="346" r="22" class="badge--good"/>
 <text x="544" y="347" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
 </g>
-<g data-build="6">
+<g data-build="0">
 <rect x="1180" y="346" width="596" height="120" rx="14" class="node node--good"/>
 <text x="1200" y="378" class="t" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">Network and egress</text>
 <text x="1200" y="408" class="t-good" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">NDR, flow logs; egress allowlists; device identity</text>
@@ -1587,17 +1569,18 @@
 <circle cx="1180" cy="346" r="22" class="badge--good"/>
 <text x="1180" y="347" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
 </g>
-<g data-build="7">
+<g data-build="0">
 <circle cx="570" cy="500" r="22" class="badge--good"/>
 <text x="570" y="501" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
 <text x="606" y="500" class="t-good" font-size="22" font-weight="600" text-anchor="start" dominant-baseline="central">M — every event evaluated continuously, correlated across sources: the defender's loop, over all six</text>
 <text x="900" y="570" class="t-good" font-size="21" font-weight="500" text-anchor="middle" dominant-baseline="central">green: a control and a sensor at every point the attacker's agent can reach — structure first, correlation second</text>
 </g>
 </svg></figure>
-<blockquote class="callout"><p>Case A's guardrails are the environment's: the agent can still act, but every action lands on a control and a sensor. Structure first, correlation second — Hugging Face's own fix list is this slide.</p></blockquote><div class="step-captions"><p data-build="0">The attacker's agent — objective, model, harness — sits outside, and nothing we do reaches it. Its actions reach us: every one lands on a component of the environment we own, instrument and constrain.</p><p data-build="1">① Endpoints and edge devices: EDR and XDR as the sensor; least privilege and patched software as the control. The CAIRN intrusions ran on dated CVEs and default credentials.</p><p data-build="2">② Identity and credentials: short-lived, scoped tokens tied to their origin; no shared administrator credential. One connector credential bound to the cluster superuser group was a Hugging Face root cause.</p><p data-build="3">③ Workloads and clusters: admission policies that forbid privileged pods; the metadata service blocked from pods; secrets out of environment variables — three more of the incident's root causes.</p><p data-build="4">④ Cloud resources: every API call audited, deny by default, private links. The denied mutating calls and the timed-out database connection were the controls that held.</p><p data-build="5">⑤ Source control and CI: protected branches; scoped, short-lived app tokens; configuration reviewed as code. The pull request that did not ship.</p><p data-build="6">⑥ Network and egress: NDR and flow logs as the sensor; egress allowlists; device identity before the mesh admits a node — 181 enrollments from one sandbox should not have been possible.</p><p data-build="7">M — the monitor over everything: every event evaluated continuously and correlated across sources, with critical-severity alerting for the behaviours above. That is the defender's loop from the previous slide; which model runs it is the funnel, two slides on.</p></div>
+<blockquote class="callout"><p>Case A's guardrails are the environment's: the agent can still act, but every action lands on a control and a sensor. Structure first, correlation second — Hugging Face's own fix list is this slide.</p></blockquote>
 <details class="srcs"><summary>Sources (3)</summary><div class="panel"><ul><li><a href="https://huggingface.co/blog/agent-intrusion-technical-timeline" target="_blank" rel="noopener">Hugging Face technical timeline</a></li><li><a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold" target="_blank" rel="noopener">Google Threat Intelligence Group, GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold (16 November 2026)</a></li><li><a href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/" target="_blank" rel="noopener">Palo Alto Unit 42: Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors (12 November 2026)</a></li></ul></div></details>
 <footer class="slide-foot"><span class="eyebrow">Defense and research</span><span class="count">30 / 34 · 66–69 minutes</span></footer>
 <aside class="notes"><p class="meta"><b>Slide 30</b> · 66–69 minutes · Defense and research</p>
+<p>The slide is static: all six controls and the monitor are on from the start, and the tiles carry each control's one line. Start with the dashed box: the attacker's agent, objective, model and harness, sits outside, and nothing we do reaches it; its actions reach us, and every one lands on a component of the environment we own, instrument and constrain. Then walk the badges in order.</p>
 <p>Say the symmetry out loud, because it is the organizing idea of the defense module. On the next slide, for Case B, the big block is the harness, because we own it, and the environment is a small dashed box. Here the big block is the environment, because that is what we own, and the agent is the small dashed box. In both, the method is the same: find every point the attacker's agent can reach and put a structural control there first, a sensor second, and a monitor over all of it.</p>
 <p>Walk the six against the incident, since every one of them maps to a root cause or a control that held. Endpoints and edge devices: the frameworks in the wild — CAIRN, PentAGI — exploited dated CVEs, default credentials and exposed services, so patching and least privilege remain the floor, and EDR and XDR are the sensors that see the agent's tool actions. Identity: Hugging Face's root causes include a shared connector credential bound to the superuser group and long-lived credentials in environment variables; the fix list is short-lived, scoped credentials, workload identity, and tokens flagged when used from an unexpected origin. Workloads: no admission policy blocked privileged pods, and pods could reach the instance metadata service; both are now closed. Cloud: the mutating calls were denied and the production database sat behind an allow-listed private link — the controls that held, and the audit trail is where the 17,600 actions came from. Source control: the GitHub App installation token and the pull request aimed at CI are the reason configuration and CI changes need review as code, protected branches and short-lived app tokens. Network: 181 mesh enrollments from a single sandbox is what device identity and egress allowlists are for, and flow logs are the sensor.</p>
 <p>M is slide 29 restated as a control: evaluate every event continuously, correlate across sources, alert on the pattern — Hugging Face added critical-severity alerting for exactly the observed behaviours. Structure first, because allowlists, admission policies and short-lived credentials need no comprehension; correlation second, because the pattern is what the agent cannot hide. Which model does the correlating, and at what cost, is the funnel slide.</p>

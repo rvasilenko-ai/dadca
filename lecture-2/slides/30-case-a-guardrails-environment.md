@@ -9,20 +9,11 @@ We do not own the attacker's agent; we own everything it has to act in. So the c
 
 ![Case A guardrails, the environment view. Outside, dashed and not ours to control: the attacker's objective, model and harness. Inside the environment we own, a numbered control and sensor on each component the agent's actions land on: endpoints and edge devices, identity and credentials, workloads and clusters, cloud resources, source control and CI, network and egress; and a monitor M that evaluates every event continuously and correlates across sources](../figures/environment-guardrails.svg)
 
-Build, one step per click:
-
-0. The attacker's agent — objective, model, harness — sits outside, and nothing we do reaches it. Its actions reach us: every one lands on a component of the environment we own, instrument and constrain.
-1. ① Endpoints and edge devices: EDR and XDR as the sensor; least privilege and patched software as the control. The CAIRN intrusions ran on dated CVEs and default credentials.
-2. ② Identity and credentials: short-lived, scoped tokens tied to their origin; no shared administrator credential. One connector credential bound to the cluster superuser group was a Hugging Face root cause.
-3. ③ Workloads and clusters: admission policies that forbid privileged pods; the metadata service blocked from pods; secrets out of environment variables — three more of the incident's root causes.
-4. ④ Cloud resources: every API call audited, deny by default, private links. The denied mutating calls and the timed-out database connection were the controls that held.
-5. ⑤ Source control and CI: protected branches; scoped, short-lived app tokens; configuration reviewed as code. The pull request that did not ship.
-6. ⑥ Network and egress: NDR and flow logs as the sensor; egress allowlists; device identity before the mesh admits a node — 181 enrollments from one sandbox should not have been possible.
-7. M — the monitor over everything: every event evaluated continuously and correlated across sources, with critical-severity alerting for the behaviours above. That is the defender's loop from the previous slide; which model runs it is the funnel, two slides on.
-
 > Case A's guardrails are the environment's: the agent can still act, but every action lands on a control and a sensor. Structure first, correlation second — Hugging Face's own fix list is this slide.
 
 ## Speaker notes
+
+The slide is static: all six controls and the monitor are on from the start, and the tiles carry each control's one line. Start with the dashed box: the attacker's agent, objective, model and harness, sits outside, and nothing we do reaches it; its actions reach us, and every one lands on a component of the environment we own, instrument and constrain. Then walk the badges in order.
 
 Say the symmetry out loud, because it is the organizing idea of the defense module. On the next slide, for Case B, the big block is the harness, because we own it, and the environment is a small dashed box. Here the big block is the environment, because that is what we own, and the agent is the small dashed box. In both, the method is the same: find every point the attacker's agent can reach and put a structural control there first, a sensor second, and a monitor over all of it.
 

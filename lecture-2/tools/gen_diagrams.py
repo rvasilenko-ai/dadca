@@ -418,17 +418,14 @@ def env_guardrails():
     s += tile(24, 310, 392, 100, "Harness", ["tools, launchpad, C2 — the loop"], bad=True, title_size=23, sub_size=18)
     s += text(220, 440, "not ours to control;", 20, 500, "t-bad", "middle") + text(220, 466, "only its actions reach us", 20, 500, "t-bad", "middle")
     s += '<rect x="520" y="10" width="1280" height="520" rx="24" class="frame"/>\n' + text(544, 44, "The environment — ours to instrument and constrain", 24, 700, "t2")
-    for (t, _), (x, y) in zip(comps, pos):
-        s += tile(x, y, cw, ch, t, ["every action lands here"], title_size=23, sub_size=18)
     for y in rows:
         s += edge(f"M440 {y + ch // 2}H516", arrow=True, red=True)
     s += text(478, 104, "actions", 18, 600, "t-bad", "middle")
     s += '</g>\n'
-    # builds 1-6: each component gets its control and sensor
+    # the slide is static: every component's control and sensor, and the monitor over everything, are on from the start
     for i, ((t, subs), (x, y)) in enumerate(zip(comps, pos)):
-        s += f'<g data-build="{i + 1}">\n' + tile(x, y, cw, ch, t, subs, good=True, title_size=23, sub_size=18) + badge(x, y, i + 1, True) + '</g>\n'
-    # build 7: the monitor over everything, and the legend
-    s += '<g data-build="7">\n' + badge(570, 500, "M", True)
+        s += '<g data-build="0">\n' + tile(x, y, cw, ch, t, subs, good=True, title_size=23, sub_size=18) + badge(x, y, i + 1, True) + '</g>\n'
+    s += '<g data-build="0">\n' + badge(570, 500, "M", True)
     s += text(606, 500, "M — every event evaluated continuously, correlated across sources: the defender's loop, over all six", 22, 600, "t-good")
     s += text(900, 570, "green: a control and a sensor at every point the attacker's agent can reach — structure first, correlation second", 21, 500, "t-good", "middle")
     s += '</g>\n'
