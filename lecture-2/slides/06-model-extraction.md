@@ -30,7 +30,7 @@ Build, one step per click:
 
 Tramèr and colleagues in 2016 extracted models from commercial machine-learning-as-a-service APIs — BigML and Amazon — using the fact that those APIs return confidence values and accept partial inputs. For simple model classes the attack is equation solving; for others it is retraining on the victim's labels. The precursor is Lowd and Meek in 2005, who reverse-engineered linear spam classifiers with membership queries.
 
-Why it matters for detection: a stolen copy of a detector lets the attacker test evasions offline, without the query volume that might alert the defender. The malware evasion on slide 8 assumes black-box access to the detector; extraction removes even that constraint. There is also the plain commercial loss: a model is expensive to train and free to copy once it answers questions. The LLM version exists: in 2024 Carlini and colleagues recovered the embedding projection layer of production language models through their public APIs.
+Why it matters for detection: a stolen copy of a detector lets the attacker test evasions offline, without the query volume that might alert the defender. Evading a deployed detector assumes black-box access to it; extraction removes even that constraint. There is also the plain commercial loss: a model is expensive to train and free to copy once it answers questions. The LLM version exists: in 2024 Carlini and colleagues recovered the embedding projection layer of production language models through their public APIs.
 
 ## Transition
 

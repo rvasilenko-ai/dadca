@@ -49,7 +49,7 @@ Hold two threads. Poisoning the training data has a cousin we meet later: poison
 
 ## Transition
 
-“By 2013 the targets were ours: machine-learning malware detectors.”
+“One more thing a model gives away — not its verdicts, but its training data. That is where this story reaches LLMs.”
 
 ## Sources
 

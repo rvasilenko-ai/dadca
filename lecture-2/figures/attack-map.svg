@@ -57,7 +57,6 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <text x="980" y="52" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Evasion</text>
 <text x="980" y="82" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">perturb the input</text>
 <text x="980" y="108" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2004 → 2014</text>
-<text x="980" y="134" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">malware detectors 2013 → 2018</text>
 <path d="M1130 156V212" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 </g>
 <g data-build="2">

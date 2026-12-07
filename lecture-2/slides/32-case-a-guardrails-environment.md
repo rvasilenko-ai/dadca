@@ -1,6 +1,6 @@
-# Slide 33 — Case A defense: guardrails in the environment
+# Slide 32 — Case A defense: guardrails in the environment
 
-**Timing:** 76–79 minutes  
+**Timing:** 73–76 minutes  
 **Module:** Defense and research
 
 ## On-slide content
@@ -28,7 +28,7 @@ Say the symmetry out loud, because it is the organizing idea of the defense modu
 
 Walk the six against the incident, since every one of them maps to a root cause or a control that held. Endpoints and edge devices: the frameworks in the wild — CAIRN, PentAGI — exploited dated CVEs, default credentials and exposed services, so patching and least privilege remain the floor, and EDR and XDR are the sensors that see the agent's tool actions. Identity: Hugging Face's root causes include a shared connector credential bound to the superuser group and long-lived credentials in environment variables; the fix list is short-lived, scoped credentials, workload identity, and tokens flagged when used from an unexpected origin. Workloads: no admission policy blocked privileged pods, and pods could reach the instance metadata service; both are now closed. Cloud: the mutating calls were denied and the production database sat behind an allow-listed private link — the controls that held, and the audit trail is where the 17,600 actions came from. Source control: the GitHub App installation token and the pull request aimed at CI are the reason configuration and CI changes need review as code, protected branches and short-lived app tokens. Network: 181 mesh enrollments from a single sandbox is what device identity and egress allowlists are for, and flow logs are the sensor.
 
-M is slide 32 restated as a control: evaluate every event continuously, correlate across sources, alert on the pattern — Hugging Face added critical-severity alerting for exactly the observed behaviours. Structure first, because allowlists, admission policies and short-lived credentials need no comprehension; correlation second, because the pattern is what the agent cannot hide. Which model does the correlating, and at what cost, is the funnel slide.
+M is slide 31 restated as a control: evaluate every event continuously, correlate across sources, alert on the pattern — Hugging Face added critical-severity alerting for exactly the observed behaviours. Structure first, because allowlists, admission policies and short-lived credentials need no comprehension; correlation second, because the pattern is what the agent cannot hide. Which model does the correlating, and at what cost, is the funnel slide.
 
 ## Transition
 

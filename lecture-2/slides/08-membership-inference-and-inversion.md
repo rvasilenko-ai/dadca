@@ -1,6 +1,6 @@
-# Slide 9 — Membership inference and inversion: what the model remembers
+# Slide 8 — Membership inference and inversion: what the model remembers
 
-**Timing:** 18–20 minutes  
+**Timing:** 15–17 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content

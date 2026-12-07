@@ -1,6 +1,6 @@
-# Slide 26 — ForcedLeak: the attack path
+# Slide 25 — ForcedLeak: the attack path
 
-**Timing:** 58–61 minutes  
+**Timing:** 55–58 minutes  
 **Module:** Case B: a trusted agent hijacked
 
 ## On-slide content

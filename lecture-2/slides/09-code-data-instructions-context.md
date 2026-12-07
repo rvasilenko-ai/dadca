@@ -1,6 +1,6 @@
-# Slide 10 — Code and data, instructions and context
+# Slide 9 — Code and data, instructions and context
 
-**Timing:** 20–22 minutes  
+**Timing:** 17–19 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content

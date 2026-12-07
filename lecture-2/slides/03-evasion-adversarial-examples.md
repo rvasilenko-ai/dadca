@@ -42,7 +42,7 @@ Build, one step per click:
 
 Szegedy and colleagues found adversarial examples in 2013: imperceptible perturbations that flip a deep network's prediction, and that transfer between models trained on different data. Goodfellow, Shlens and Szegedy explained them in 2014 — the network behaves too linearly in high dimensions — and gave the one-step fast gradient sign method; their figure is the panda read as a gibbon with 99% confidence. Papernot and colleagues showed in 2016 that a black-box attacker can train a substitute from the model's labels and transfer the attack. Biggio and colleagues had already run the security version in 2013: gradient-descent evasion of a PDF malware detector.
 
-Two ideas to hold. First, the attacker exploits a gap between the function the model learned and the function the designer believes it learned. Second, in security the constraint is not imperceptibility but functionality: the evading sample has to remain a working attack. That constraint is what makes malware evasion harder than image evasion, and it returns on slide 8.
+Two ideas to hold. First, the attacker exploits a gap between the function the model learned and the function the designer believes it learned. Second, in security the constraint is not imperceptibility but functionality: the evading sample has to remain a working attack. That constraint is what makes malware evasion harder than image evasion, and it returns for injections, which must still carry their instruction.
 
 The two slides that follow open the mechanism: the same two passes that train the model, with the gradient allowed to run one layer further, first for pixels, then for tokens.
 

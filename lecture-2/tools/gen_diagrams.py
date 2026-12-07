@@ -140,7 +140,7 @@ def attack_map():
     # the four attacks sit above (they write into the pipeline) and below (they read its answers); the tiles say
     # what each one does, and that is enough for the audience, so the rows carry no label
     TH = 136
-    s += '<g data-build="1">\n' + tile(960, 20, 340, TH, "Evasion", ["perturb the input", "2004 → 2014", "malware detectors 2013 → 2018"], bad=True, title_size=26, sub_size=19)
+    s += '<g data-build="1">\n' + tile(960, 20, 340, TH, "Evasion", ["perturb the input", "2004 → 2014"], bad=True, title_size=26, sub_size=19)
     s += edge("M1130 156V212", red=True, arrow=True) + '</g>\n'
     s += '<g data-build="2">\n' + tile(1040, 396, 340, TH, "Extraction", ["copy the model from its answers", "2005 → 2016"], bad=True, title_size=26, sub_size=19)
     s += edge("M1500 326L1240 392", red=True, arrow=True) + '</g>\n'
@@ -452,7 +452,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 33's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 32's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600

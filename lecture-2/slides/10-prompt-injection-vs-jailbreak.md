@@ -1,6 +1,6 @@
-# Slide 11 — Prompt injection and jailbreak are not the same thing
+# Slide 10 — Prompt injection and jailbreak are not the same thing
 
-**Timing:** 22–24 minutes  
+**Timing:** 19–21 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
@@ -31,7 +31,7 @@ Define both before the next slide splits injection in two. In Willison's words, 
 
 Jailbreaks: Wei, Haghtalab and Steinhardt explain why safety training fails — competing objectives, helpfulness pulling against harmlessness, and mismatched generalization, where safety training does not cover inputs the model otherwise handles, such as encodings or rare languages. Zou and colleagues then automated it: a gradient search over a suffix produces jailbreaks that transfer to models the search never touched. That is adversarial examples, the first slide of the history, in text. The search is the token swap of slide 5: the gradient scores the vocabulary for each slot of the suffix, forward passes verify the best swaps, and the loss is the probability that the reply opens affirmatively.
 
-Why the distinction matters here: an injection defeats the developer's intent and, as we will see, borrows whatever authority the system holds; a jailbreak defeats the trainer's intent inside the attacker's own session. The two can combine — an injected instruction may carry a jailbreak to get past a refusal — but injection does not need one, and nearly everything that follows is injection. Hold the map from slide 10: both are text obeyed as instruction, but each crosses a different trust boundary. The next slide shows that the attack producing either is one method with two targets; after it, the lecture stays with injection.
+Why the distinction matters here: an injection defeats the developer's intent and, as we will see, borrows whatever authority the system holds; a jailbreak defeats the trainer's intent inside the attacker's own session. The two can combine — an injected instruction may carry a jailbreak to get past a refusal — but injection does not need one, and nearly everything that follows is injection. Hold the map from slide 9: both are text obeyed as instruction, but each crosses a different trust boundary. The next slide shows that the attack producing either is one method with two targets; after it, the lecture stays with injection.
 
 ## Transition
 

@@ -1,6 +1,6 @@
-# Slide 14 — Why there is no NX bit for text
+# Slide 13 — Why there is no NX bit for text
 
-**Timing:** 28–30 minutes  
+**Timing:** 25–27 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
