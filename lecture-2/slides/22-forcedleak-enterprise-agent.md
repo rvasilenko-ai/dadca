@@ -7,14 +7,11 @@
 
 A legitimate agent runs inside the organization and acts with its authority. The attacker cannot invoke it directly — so they change what it reads, or what it runs.
 
-| | Route 1 — injected context | Route 2 — poisoned harness |
-| --- | --- | --- |
-| The incident | ForcedLeak: Salesforce Agentforce, disclosed 2025 | MIDNIGHT NEPTUNE: a suspected DPRK cluster, GTIG, November 2026 |
-| What the attacker controls | A CRM record the agent will later retrieve | A committed configuration file the agent will load |
-| Who triggers it | An employee asking the agent a question | A developer starting the agent |
-| What the agent does for the attacker | Leaks CRM data with its authority | Fetches and runs a backdoor with the developer's identity |
-| Malicious file | None | Yes — after the agent fetched it |
-| On the harness map | ② retrieval | ① tools, skills, plugins and hooks |
+Build, one step per click:
+
+0. Two incidents, one for each door:
+   + **Route 1 — injected context** — ForcedLeak: an enterprise CRM agent, a disclosed and demonstrated attack path (Noma Security, 2025)
+   + **Route 2 — poisoned harness** — MIDNIGHT NEPTUNE: a developer's coding agent, a suspected DPRK cluster (GTIG, November 2026)
 
 > Same case, two doors: the context the agent reads, and the harness it runs in. The question to hold for both: how does the attacker make a trusted agent use its authority for them?
 
@@ -24,7 +21,7 @@ The distinction from Case A was named on slide 18; the job here is to name the t
 
 Route 1 is ForcedLeak, a vulnerability chain demonstrated against a production enterprise-agent product and subsequently mitigated. It was not a publicly confirmed customer compromise; use "disclosed and demonstrated attack path", not "observed breach". Route 2 is MIDNIGHT NEPTUNE, a suspected DPRK cluster reported by GTIG in November 2026, which edited a coding agent's committed configuration so that starting the agent fetched a backdoor; the attribution is GTIG's and carries the word "suspected".
 
-Read the table as the differences to watch for: what the attacker controls — data the agent reads versus configuration the agent runs; who unknowingly triggers it; what the agent ends up doing; and whether a malicious file exists at any point — none in ForcedLeak, one in MIDNIGHT NEPTUNE, and even there the agent was the loader. Keep the question on the slide open; the two attack paths answer it twice.
+Only name the doors here; the details belong to the two attack paths. If a student asks for the differences in advance, give them in one breath: what the attacker controls, data the agent reads versus configuration the agent runs; who unknowingly triggers it, an employee asking a question versus a developer starting the agent; what the agent ends up doing, leaking data with its authority versus fetching and running a backdoor; and whether a malicious file exists at any point, none in ForcedLeak, one in MIDNIGHT NEPTUNE, and even there the agent was the loader. Keep the question on the slide open; the two attack paths answer it twice.
 
 ## Transition
 
