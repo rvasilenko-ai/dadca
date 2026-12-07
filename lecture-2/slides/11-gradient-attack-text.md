@@ -1,6 +1,6 @@
 # Slide 11 — On text: the gradient proposes, a forward pass verifies
 
-**Timing:** 21–23 minutes  
+**Timing:** 18–20 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content

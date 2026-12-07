@@ -1,6 +1,6 @@
 # Slide 13 — Prompt injection and jailbreak are not the same thing
 
-**Timing:** 25–27 minutes  
+**Timing:** 22–24 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content

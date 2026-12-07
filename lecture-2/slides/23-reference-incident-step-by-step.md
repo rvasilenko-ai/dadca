@@ -1,6 +1,6 @@
 # Slide 23 — Hugging Face: the attack path
 
-**Timing:** 50–53 minutes  
+**Timing:** 47–50 minutes  
 **Module:** Case A: an agent the attacker owns
 
 ## On-slide content

@@ -1,6 +1,6 @@
 # Slide 5 — Model extraction: copy the model through its API
 
-**Timing:** 9–11 minutes  
+**Timing:** 8–10 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content

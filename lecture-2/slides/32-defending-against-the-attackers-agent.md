@@ -1,6 +1,6 @@
 # Slide 32 — Case A defense: the same sensors, a different arithmetic
 
-**Timing:** 72–75 minutes  
+**Timing:** 69–72 minutes  
 **Module:** Defense and research
 
 ## On-slide content

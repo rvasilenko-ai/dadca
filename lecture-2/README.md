@@ -35,14 +35,14 @@ Students should be able to:
 | Time | Module | Slides |
 | --- | --- | --- |
 | 0–2 | Opening | 1 |
-| 2–29 | From adversarial ML to attacks on LLMs | 2–14 |
-| 29–40 | From model to agent: the harness, the loop, the attack surface, the supply chain | 15–18 |
-| 40–43 | The agent becomes an attacker: two cases | 19 |
-| 43–55 | Case A: an agent the attacker owns | 20–24 |
-| 55–67 | Case B: a trusted agent hijacked | 25–29 |
-| 67–72 | The two cases compared | 30–31 |
-| 72–89 | Defense and research: Case A defense, Case B guardrails, the cheap-model funnel, the weak watching the strong, research map | 32–37 |
-| 89–90 | Questions | |
+| 2–26 | From adversarial ML to attacks on LLMs | 2–14 |
+| 26–37 | From model to agent: the harness, the loop, the attack surface, the supply chain | 15–18 |
+| 37–40 | The agent becomes an attacker: two cases | 19 |
+| 40–52 | Case A: an agent the attacker owns | 20–24 |
+| 52–64 | Case B: a trusted agent hijacked | 25–29 |
+| 64–69 | The two cases compared | 30–31 |
+| 69–86 | Defense and research: Case A defense, Case B guardrails, the cheap-model funnel, the weak watching the strong, research map | 32–37 |
+| 86–90 | Questions | |
 
 ## Primary cases
 
@@ -69,9 +69,9 @@ ForcedLeak was a disclosed and demonstrated vulnerability chain in Salesforce Ag
 1. [When the attacker is an agent](slides/01-when-attacker-is-agent.md)
 2. [Attacking the model is not new: four attacks, then and now](slides/02-attacking-models-is-not-new.md)
 3. [Poisoning and backdoors: change the data, keep the input](slides/03-poisoning-and-backdoors.md)
-4. [Poisoning, now: the crawl, the instructions, the sleeper agent](slides/04-poisoning-now.md)
+4. [Poisoning, now: the same attack, a smaller slice](slides/04-poisoning-now.md)
 5. [Model extraction: copy the model through its API](slides/05-model-extraction.md)
-6. [Extraction, now: the last layer, the hidden size, the prompt](slides/06-extraction-now.md)
+6. [Extraction, now: the same attack, richer answers](slides/06-extraction-now.md)
 7. [Membership inference and inversion: what the model remembers](slides/07-membership-inference-and-inversion.md)
 8. [Inversion, now: the model repeats its training data](slides/08-inference-now.md)
 9. [Evasion: change the input, keep the model](slides/09-evasion-adversarial-examples.md)

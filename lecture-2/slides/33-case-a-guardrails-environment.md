@@ -1,6 +1,6 @@
 # Slide 33 — Case A defense: guardrails in the environment
 
-**Timing:** 75–78 minutes  
+**Timing:** 72–75 minutes  
 **Module:** Defense and research
 
 ## On-slide content

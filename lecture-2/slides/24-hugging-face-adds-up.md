@@ -1,6 +1,6 @@
 # Slide 24 — Hugging Face: what it adds up to
 
-**Timing:** 53–55 minutes  
+**Timing:** 50–52 minutes  
 **Module:** Case A: an agent the attacker owns
 
 ## On-slide content

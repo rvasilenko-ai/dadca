@@ -1,6 +1,6 @@
 # Slide 20 — Case A: the attacker's own agent, two records
 
-**Timing:** 43–45 minutes  
+**Timing:** 40–42 minutes  
 **Module:** Case A: an agent the attacker owns
 
 ## On-slide content

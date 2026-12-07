@@ -1,6 +1,6 @@
 # Slide 27 — ForcedLeak: what it adds up to
 
-**Timing:** 60–62 minutes  
+**Timing:** 57–59 minutes  
 **Module:** Case B: a trusted agent hijacked
 
 ## On-slide content

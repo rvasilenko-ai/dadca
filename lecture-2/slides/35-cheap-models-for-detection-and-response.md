@@ -1,6 +1,6 @@
 # Slide 35 — Both cases: cheap models, in a funnel
 
-**Timing:** 81–83 minutes  
+**Timing:** 78–80 minutes  
 **Module:** Defense and research
 
 ## On-slide content

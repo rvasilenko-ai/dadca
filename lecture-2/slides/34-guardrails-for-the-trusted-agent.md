@@ -1,6 +1,6 @@
 # Slide 34 — Case B defense: guardrails, the boundary text does not have
 
-**Timing:** 78–81 minutes  
+**Timing:** 75–78 minutes  
 **Module:** Defense and research
 
 ## On-slide content

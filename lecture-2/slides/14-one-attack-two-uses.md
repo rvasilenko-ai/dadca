@@ -1,6 +1,6 @@
 # Slide 14 — One attack on the model, two uses: jailbreak and injection
 
-**Timing:** 27–29 minutes  
+**Timing:** 24–26 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content

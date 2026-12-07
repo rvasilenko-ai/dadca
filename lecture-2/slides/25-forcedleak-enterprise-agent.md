@@ -1,6 +1,6 @@
 # Slide 25 — Case B: the trusted agent, two ways in
 
-**Timing:** 55–57 minutes  
+**Timing:** 52–54 minutes  
 **Module:** Case B: a trusted agent hijacked
 
 ## On-slide content

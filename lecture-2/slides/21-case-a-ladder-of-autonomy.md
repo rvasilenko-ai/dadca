@@ -1,6 +1,6 @@
 # Slide 21 — Case A is a ladder of autonomy
 
-**Timing:** 45–48 minutes  
+**Timing:** 42–45 minutes  
 **Module:** Case A: an agent the attacker owns
 
 ## On-slide content

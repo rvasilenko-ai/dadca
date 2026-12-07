@@ -1,6 +1,6 @@
 # Slide 29 — MIDNIGHT NEPTUNE: what it adds up to
 
-**Timing:** 65–67 minutes  
+**Timing:** 62–64 minutes  
 **Module:** Case B: a trusted agent hijacked
 
 ## On-slide content

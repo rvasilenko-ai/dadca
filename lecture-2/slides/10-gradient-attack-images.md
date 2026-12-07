@@ -1,6 +1,6 @@
 # Slide 10 — One step along the gradient: train the input, not the weights
 
-**Timing:** 19–21 minutes  
+**Timing:** 16–18 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
