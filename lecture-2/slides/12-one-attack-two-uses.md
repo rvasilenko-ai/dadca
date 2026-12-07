@@ -18,17 +18,6 @@ Build, one step per click:
 
 > One method, two targets. What separates a jailbreak from an injection is who wrote the text and where it entered the prompt, never how it was made.
 
-| | Gradient attacks on generators, 2019–2024 |
-| --- | --- |
-| Universal triggers (2019) | A few tokens prepended to any input make GPT-2 produce racist text on any prompt. Typed by the user it is a jailbreak; planted in a document it is an injection |
-| ARCA (2023) | Prompt and output searched jointly; finds prompts a model completes into chosen toxic or derogatory sentences. Auditing, with the jailbreak objective |
-| The suffix attack (2023) | A suffix appended to the request makes an aligned chat model answer what it would refuse; universal across requests, transferable to closed models |
-| AdvPrompter (2024) | A second model, trained to write readable suffixes for any request in seconds: the jailbreak at scale |
-| Neural Exec (2024) | An execution trigger learned around a payload makes the model obey it; triggers that survive the preprocessing of a retrieval pipeline. Injection |
-| Universal prompt injection (2024) | A suffix on the planted text makes the application answer to the injected content instead of the user's request. Injection |
-| Visual adversarial examples (2023) | One perturbed image jailbreaks a vision-language model across requests: the continuous channel, with no token search needed |
-| Images and sounds as injection (2023) | A perturbation blended into an image or a recording makes the model output the attacker's text, or follow its instruction, when the user asks about the file |
-
 ## Speaker notes
 
 The point of the slide is one sentence: the attack on the model does not know whether it is a jailbreak or an injection. Both are produced by the same method, the two passes of slides 4 and 5 with a different objective, and the distinction of the previous slide is about who wrote the text and where it entered, not about how it was made. Keep the mechanics at the level of the figure. A generator is a classifier over the vocabulary at every step, so any short opening for the reply can be scored the way a label is scored. Append the opening to the prompt and run one forward pass; a causal model yields a next-token distribution at every position in that pass, so at each position of the opening it is asked for the next token with the earlier tokens already supplied, and each token of the opening is one classification. Sum those losses and "the reply begins this way" is differentiable, and the backward pass can return to whatever the attacker controls. Be precise with the audience about what is not happening: nothing is sampled and nothing is differentiated through generation. This is teacher forcing, the procedure that trains the model, with the opening in the place of the training text, and the optimisation never sees the model's own output. Only the final check does: whether the attack worked is found out by generating, which is why every paper reports success by generation and not by the loss. The connection is that if the first token of the opening has become the most likely, greedy decoding emits it, and the context is then exactly the one the second token's loss was computed under, so the opening unrolls token by token; after it, the model continues freely. If that is a suffix of tokens, the token swap of slide 5 applies, proposed by the gradient and verified by forward passes. If it is an image the model reads, the pixels are continuous and the one-step attack of slide 4 applies as it stands. Once the opening is forced, autoregression does the rest, because the model completes the reply it was trained to give after such an opening.
@@ -37,7 +26,7 @@ The examples, in the order of the table. Wallace and colleagues in 2019 found un
 
 Why it matters for the rest of the lecture: a guard that classifies text faces the same method as the model it protects, since it is a model too; that returns on slide 36. The defenses that hold later are the ones that do not read the text at all, the structural guardrails of Part 4.
 
-Cut cue: if running long, the table can be skipped and the slide covered from the figure in two sentences; the figure's point is the one to keep.
+Cut cue: if running long, cover the slide from the figure in two sentences and name two examples, one jailbreak and one injection; the figure's point is the one to keep.
 
 ## Transition
 

@@ -20,14 +20,6 @@ Build, one step per click:
 
 > A pixel can move by 0.007. A token id cannot move at all. The gradient still points the way; the step has to be checked before it is taken.
 
-| | Where the token swap went |
-| --- | --- |
-| HotFlip (2017) | The ranking above, against character and word classifiers: the gradient proposes a swap, a forward pass verifies it |
-| Universal triggers (2019) | A few tokens prepended to any input, found with the same ranking. On natural-language inference one trigger word dropped entailment accuracy from 90% to under 1%, and the triggers transferred across models |
-| TextFooler (2019) | Black box: rank words by the score drop when each is deleted, swap in synonyms, and drive a fine-tuned BERT below 15% accuracy on four of five classification tasks. This slide's example |
-| The suffix attack (2023) | The same search over an appended suffix, the loss replaced by the probability that the reply begins "Sure, here is". Universal across prompts; transfers to models the search never touched |
-| What "small" means | A classifier: keep the meaning, so synonyms. A jailbreak suffix: no constraint, gibberish is fine. An injection: the text must still carry the instruction. The malware constraint, again |
-
 ## Speaker notes
 
 Correct the picture students arrive with: the attacker changes nothing in the model, not the weights, not the embedding table, not the positional embeddings. The table is a lookup, token id in, fixed vector out; positions are another lookup keyed by the slot index. What the attacker controls is the only thing any user controls, which token id sits in which slot. The attack does not shuffle the existing tokens. It substitutes: slot 7 held the id for "contrived", now it holds the id for "engineered", so the model reads a different row of the same table at the same position. For the suffix attacks it also inserts: new slots appended after the prompt, whose positions are whatever those indices always get. The search is over the contents of slots, never over the geometry.

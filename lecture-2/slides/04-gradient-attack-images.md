@@ -18,14 +18,6 @@ Build, one step per click:
 
 > Training and the attack are the same two passes. The only difference is where the gradient is allowed to stop: at the weights, or one layer further, at the input.
 
-| | Why a step too small to see is enough |
-| --- | --- |
-| The budget | No pixel may move by more than ε. In the panda, ε = 0.007 on a 0-to-1 scale, below one step of the 8-bit encoding: the perturbed image cannot be displayed differently from the original |
-| The best step under that budget | Not "along the gradient" but ε · sign(∇ₓJ): every pixel the full ε, in its own direction. The sign discards the gradient's magnitudes and keeps only its directions |
-| Why it adds up | Locally the network is nearly linear. The perturbation changes the activation by ε times the sum of the weights' magnitudes, over about 150,000 pixels: thousands of invisible nudges, all aligned with the weights |
-| Untargeted by default | The step raises the loss of the true label, "anything but panda"; the gibbon is where it landed. Subtract instead of add, with a chosen label's loss, to aim |
-| One step or many | Iterative FGSM (2016) and projected gradient descent (2017) take small steps and project back inside the ε box after each: stronger, slower. Biggio's 2013 evasion is the many-step version from the security side |
-
 ## Speaker notes
 
 Start from training, then flip one thing. Training computes the loss J(θ, x, y) of the model on an input x with label y, takes the gradient with respect to the weights θ, and steps the weights downhill. The attack holds the weights fixed and takes the gradient with respect to the input instead. Backpropagation already does this: during training the gradient flows through every layer and stops at the first layer's weights; for the attack it runs one layer further, into the pixels. One forward pass and one backward pass produce a vector the same shape as the image, each entry saying how much the loss rises if that pixel brightens a little. That is the whole cost, the same as one training step, which is why Goodfellow, Shlens and Szegedy called it the fast gradient sign method, against the box-constrained optimization Szegedy and colleagues had used a year earlier.
