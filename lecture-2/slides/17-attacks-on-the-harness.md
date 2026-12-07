@@ -7,13 +7,13 @@
 
 An agent is a model plus a harness. The model is one component; the harness is the rest — and the larger attack surface.
 
-![The same harness, with the components the attacker can write to in red. The model is unchanged; the attacker never talks to it.](../figures/harness-attack-surface.svg)
+![The same harness, every component in place and green at first. Each click turns one component red with the attack that reaches it: tools, retrieval, memory, tool servers, credentials. The model is unchanged; the attacker never talks to it.](../figures/harness-attack-surface.svg)
 
-*The same harness, with the components the attacker can write to in red. The model is unchanged; the attacker never talks to it.*
+*The same harness, every component in place and green at first. Each click turns one component red with the attack that reaches it. The model is unchanged; the attacker never talks to it.*
 
 Build, one step per click:
 
-0. The same picture as two slides ago. The model stays unchanged throughout.
+0. The same picture as two slides ago, every component in place and, for now, trusted. Where can an attacker write, without ever talking to the model? Discuss in pairs; then we turn them red one by one.
 1. ① Tools, skills, plugins, hooks: a poisoned skill, a tool description carrying injection, or a settings hook that runs when the agent starts — invoked in good faith.
 2. ② Retrieval: instructions planted in a document, mail or record the agent will fetch.
 3. ③ Memory and context: malicious context persisted, then replayed on a later, unrelated task.
@@ -34,6 +34,10 @@ Build, one step per click:
 ## Speaker notes
 
 Make "poisoned skill" concrete: a skill or plugin the agent is given — installed from a marketplace, or a tool definition it loads — that carries hidden instructions or malicious behavior, which the model then invokes in good faith. Tool poisoning: the tool's metadata or output is attacker-controlled and carries injection. Memory poisoning: injected context persists and fires on a later, unrelated request. MCP supply chain: a tool server the agent connects to is malicious or compromised. The through-line from the code/data slide is that every one of these feeds the data channel into the instruction channel. This is why "fix the model" is not enough — the harness is where most real attacks land. Memory and knowledge-base poisoning of agents is demonstrated in AgentPoison (2024); injection against LLM-integrated applications in Liu et al. (2023); OWASP's agentic threat list covers the rest of the table.
+
+## Interaction
+
+Pair exercise on the first build, two minutes: every component is green, and the question is which of them an attacker can write to without ever talking to the model, and how. Collect two or three answers from the room without grading them, then reveal ① to ⑤ in order, pausing at each to say who found it. Most pairs find retrieval and tools; memory and credentials are the ones that usually surprise, and they are the ones Case B turns on.
 
 ## Transition
 

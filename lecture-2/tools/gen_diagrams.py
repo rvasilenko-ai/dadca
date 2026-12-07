@@ -39,21 +39,28 @@ def harness(mode: str):
     L, LW, R, RW, TH = 330, 330, 985, 340, 110
     legend_x = 825  # centre of the frame, so the legend line stays inside it
     rows = {1: 85, 2: 300, 3: 515}
-    def subs(plain, atk, grd): return grd if guard else (atk if attack else plain)
-    hi = dict(bad=attack, good=guard)
+    def component(key, x, y, w, title, plain, atk, grd, n, pre, title_size=25, sub_size=20):
+        """One harness component. pre(red, green) draws its connector. Plain view: as it is. Guard view: its control,
+        green, with its badge. Attack view: whole and green at step 0, so the slide can be an exercise, then red
+        with its attack and badge at its own step (the later group draws over the earlier one)."""
+        nonlocal s
+        if guard:
+            s += g(key, pre(False, True) + tile(x, y, w, TH, title, grd, good=True, title_size=title_size, sub_size=sub_size)
+                   + (badge(x, y, n, True) if n else ""))
+        elif attack:
+            s += '<g data-build="0">\n' + pre(False, False) + tile(x, y, w, TH, title, plain, good=True, title_size=title_size, sub_size=sub_size) + '</g>\n'
+            s += g(key, pre(True, False) + tile(x, y, w, TH, title, atk, bad=True, title_size=title_size, sub_size=sub_size)
+                   + (badge(x, y, n) if n else ""))
+        else:
+            s += g(key, pre(False, False) + tile(x, y, w, TH, title, plain, title_size=title_size, sub_size=sub_size))
+
     s += g("objective", edge("M985 140L945 290") + tile(R, rows[1], RW, TH, "Objective and instructions", ["the task and its rules"], title_size=22))
-    body = edge("M660 140L715 290") + tile(L, rows[1], LW, TH, "Tools, skills, plugins",
-              subs(["how it acts; its config and hooks"], ["poisoned skill or hook,", "injected tool description"],
-                   ["allowlist, least privilege,", "approval for consequential acts"]), **hi)
-    if attack: body += badge(L, rows[1], 1)
-    if guard: body += badge(L, rows[1], 1, True)
-    s += g("tools", body)
-    body = edge("M260 140H328", arrow=True, red=attack, green=guard) + tile(40, rows[1], 220, TH, "Tool servers",
-              subs(["MCP, marketplaces"], ["compromised server,", "supply chain"], ["pinned, signed,", "reviewed like code"]),
-              title_size=24, sub_size=18, **hi)
-    if attack: body += badge(40, rows[1], 4)
-    if guard: body += badge(40, rows[1], 4, True)
-    s += g("servers", body)
+    component("tools", L, rows[1], LW, "Tools, skills, plugins", ["how it acts; its config and hooks"],
+              ["poisoned skill or hook,", "injected tool description"], ["allowlist, least privilege,", "approval for consequential acts"],
+              1, lambda red, green: edge("M660 140L715 290"))
+    component("servers", 40, rows[1], 220, "Tool servers", ["MCP, marketplaces"], ["compromised server,", "supply chain"],
+              ["pinned, signed,", "reviewed like code"], 4, lambda red, green: edge("M260 140H328", arrow=True, red=red, green=green),
+              title_size=24, sub_size=18)
     body = edge("M985 570L945 420") + tile(R, rows[3], RW, TH, "Shell and network", ["where its actions land"])
     body += edge("M1440 465H1352", strong=True, arrow=True) + text(1394, 490, "output", 22, 600, "t", "middle")
     body += '<rect x="1440" y="240" width="340" height="230" rx="18" class="env"/>\n'
@@ -64,27 +71,18 @@ def harness(mode: str):
     body += text(1590, 205, "actions — egress: trusted destinations only", 19, 600, "t-good", "middle") if guard else text(1394, 222, "actions", 22, 600, "t", "middle")
     if guard: body += badge(1394, 245, "E", True)
     s += g("actions", body)
-    body = edge("M660 355H698") + tile(L, rows[2], LW, TH, "Retrieval",
-              subs(["what it is fed: documents,", "mail, records, web pages"], ["instructions planted", "in what it reads"],
-                   ["untrusted text labelled,", "quarantined from authority"]), **hi)
-    if attack: body += badge(L, rows[2], 2)
-    if guard: body += badge(L, rows[2], 2, True)
-    s += g("retrieval", body)
-    s += g("docs", edge("M260 355H328", arrow=True, red=attack, green=guard) + tile(40, rows[2], 220, TH, "Documents",
-              subs(["web, mail, CRM,", "tickets, files"], ["attacker-written", "content"], ["provenance kept;", "treated as data"]),
-              title_size=24, sub_size=18, **hi))
-    body = edge("M660 570L715 420") + tile(L, rows[3], LW, TH, "Memory and context",
-              subs(["what persists between turns"], ["malicious context persisted,", "replayed on a later task"],
-                   ["provenance travels with it;", "nothing imperative persists"]), **hi)
-    if attack: body += badge(L, rows[3], 3)
-    if guard: body += badge(L, rows[3], 3, True)
-    s += g("memory", body)
-    body = edge("M985 355H962") + tile(R, rows[2], RW, TH, "Credentials and authority",
-              subs(["whose identity it acts with"], ["confused or excessive", "delegated permissions"],
-                   ["per-agent identity, short-lived,", "never more than the user"]), title_size=22, **hi)
-    if attack: body += badge(R, rows[2], 5)
-    if guard: body += badge(R, rows[2], 5, True)
-    s += g("creds", body)
+    component("retrieval", L, rows[2], LW, "Retrieval", ["what it is fed: documents,", "mail, records, web pages"],
+              ["instructions planted", "in what it reads"], ["untrusted text labelled,", "quarantined from authority"],
+              2, lambda red, green: edge("M660 355H698"))
+    component("docs", 40, rows[2], 220, "Documents", ["web, mail, CRM,", "tickets, files"], ["attacker-written", "content"],
+              ["provenance kept;", "treated as data"], None, lambda red, green: edge("M260 355H328", arrow=True, red=red, green=green),
+              title_size=24, sub_size=18)
+    component("memory", L, rows[3], LW, "Memory and context", ["what persists between turns"],
+              ["malicious context persisted,", "replayed on a later task"], ["provenance travels with it;", "nothing imperative persists"],
+              3, lambda red, green: edge("M660 570L715 420"))
+    component("creds", R, rows[2], RW, "Credentials and authority", ["whose identity it acts with"],
+              ["confused or excessive", "delegated permissions"], ["per-agent identity, short-lived,", "never more than the user"],
+              5, lambda red, green: edge("M985 355H962"), title_size=22)
     if attack:
         body = tile(40, 460, 220, 100, "Attacker", ["never talks", "to the model"], bad=True, title_size=24, sub_size=18)
         body += edge("M150 458V412", red=True, arrow=True) + edge("M40 510H22V140H38", red=True, arrow=True)
