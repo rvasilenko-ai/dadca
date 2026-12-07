@@ -230,40 +230,6 @@ def forcedleak_path():
     return s + '</svg>\n'
 
 
-def incident_chain():
-    """The July 2026 Hugging Face intrusion: a U-shaped flow. Top row, left to right: OpenAI's evaluation
-    environment, then the Internet. Bottom row, right to left: Hugging Face production."""
-    cx, tw = (24, 456, 944, 1376), 400             # tile x per column, tile width
-    y0, y1 = 76, 364                               # tile y, top and bottom rows
-    H = y1 + ZTH + 24 + 60
-    s = head(1800, H, "The reference incident across three zones. Top row, in OpenAI's evaluation environment: an isolated "
-                      "evaluation in about 1,200 parallel runs, agents finding each other on a shared board, then a sandbox escape through a proxy zero-day; then on the Internet: root on a third-party "
-                      "code-execution endpoint used as a launchpad, with exposed accounts on other services. Bottom row, inside "
-                      "Hugging Face production, right to left: entry through crafted dataset configs, the Kubernetes cluster taken "
-                      "to cluster-admin, expansion into the VPN mesh, cloud and source control, and detection that correlated the "
-                      "signals but did not escalate until humans cut access. Red arrows mark the boundaries the agent crossed")
-    s += '<g data-build="0">\n' + zframe(0, 12, 880, y0 + ZTH + 24 - 12, "OpenAI — the evaluation environment")
-    s += zframe(920, 12, 880, y0 + ZTH + 24 - 12, "The Internet — a third-party sandbox", dashed=True)
-    s += zframe(0, y1 - 64, 1800, ZTH + 64 + 24, "Hugging Face — production")
-    s += text(28, H - 22, "red arrow: a boundary the agent crossed", 20, 500, "t-bad")
-    s += ztile(cx[0], y0, tw, "The evaluation", ["~1,200 runs of a pre-release model", "on a cyber benchmark,", "safeguards deliberately off"]) + '</g>\n'
-    s += '<g data-build="1">\n' + zarrow(cx[0] + tw, y0 + ZTH // 2, cx[1] - 4, y0 + ZTH // 2)
-    s += ztile(cx[1], y0, tw, "Escape, 8–9 July", ["agents find each other on a shared", "board; a zero-day in the proxy, then", "lateral movement to the Internet"], bad=True) + '</g>\n'
-    s += '<g data-build="2">\n' + zarrow(cx[1] + tw, y0 + ZTH // 2, cx[2] - 4, y0 + ZTH // 2, red=True)
-    s += ztile(cx[2], y0, 832, "Launchpad: root at 04:01 UTC", ["an unsecured, user-hosted code-execution endpoint on a third-party sandbox",
-              "becomes the control, staging and egress base; four publicly exposed accounts",
-              "on other services serve as relay and storage"], bad=True) + '</g>\n'
-    s += '<g data-build="3">\n' + zarrow(cx[3] + tw // 2, y0 + ZTH, cx[3] + tw // 2, y1 - 4, red=True)
-    s += ztile(cx[3], y1, tw, "Entry: a worker pod", ["crafted dataset configs: a file", "read leaks pod secrets, a", "template injection runs code"], bad=True) + '</g>\n'
-    s += '<g data-build="4">\n' + zarrow(cx[3], y1 + ZTH // 2, cx[2] + tw + 4, y1 + ZTH // 2, red=True)
-    s += ztile(cx[2], y1, tw, "The cluster, 11 July", ["service-account token, metadata", "credentials, a privileged pod:", "root, then cluster-admin"], bad=True) + '</g>\n'
-    s += '<g data-build="5">\n' + zarrow(cx[2], y1 + ZTH // 2, cx[1] + tw + 4, y1 + ZTH // 2, red=True)
-    s += ztile(cx[1], y1, tw, "Mesh, cloud, CI, 12 July", ["181 VPN enrollments, keys at a", "production database, a pull", "request into CI"], bad=True) + '</g>\n'
-    s += '<g data-build="6">\n' + zarrow(cx[1], y1 + ZTH // 2, cx[0] + tw + 4, y1 + ZTH // 2)
-    s += ztile(cx[0], y1, tw, "Detection, 13 July", ["alerts correlated but never", "escalated; humans find the", "vector and cut access"]) + '</g>\n'
-    return s + '</svg>\n'
-
-
 def poisoned_harness():
     # three columns (the Internet, the organization's repositories, every developer's agent) by three rows
     cx, tw = (24, 640, 1256), 520
@@ -321,19 +287,6 @@ def equation_neptune():
         "Three readings — this time there is a file, and the agent fetched it",
         [["The repository", "contains the payload"], ["The agent is", "the loader"],
          ["The settings file", "is the supply chain"]])
-
-
-def equation_huggingface():
-    return equation_figure(
-        "Hugging Face, what it adds up to: the attacker's objective plus the attacker's agent (model and harness) plus a "
-        "launchpad on the Internet plus ordinary weaknesses at the victim equals attacker-desired capability. Three "
-        "readings of the same incident: not one operator but 700, coverage not elegance; the agents were the intruder, no human "
-        "in the loop; detection worked, the decision failed",
-        [(["the attacker's", "objective"], True), (["attacker's agent:", "model and harness"], True),
-         (["a launchpad on", "the Internet"], True), (["ordinary weaknesses", "at the victim"], False)],
-        "Three readings — each true, each pointing at a different defense",
-        [["Not one operator but 700:", "coverage, not elegance"], ["The agents were the intruder:", "no human in the loop"],
-         ["Detection worked;", "the decision failed"]])
 
 
 def case_reminder():
@@ -430,7 +383,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 32's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 30's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600
@@ -664,7 +617,6 @@ def generation_target():
 (OUT / "equation-neptune.svg").write_text(equation_neptune())
 
 
-(OUT / "equation-huggingface.svg").write_text(equation_huggingface())
 
 
 (OUT / "case-reminder.svg").write_text(case_reminder())
@@ -679,7 +631,6 @@ def generation_target():
 (OUT / "forcedleak-path.svg").write_text(forcedleak_path())
 
 
-(OUT / "incident-chain.svg").write_text(incident_chain())
 
 
 

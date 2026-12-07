@@ -1,11 +1,11 @@
-# Slide 20 — Case A is a ladder of autonomy
+# Slide 19 — Case A is a ladder of autonomy
 
-**Timing:** 40–43 minutes  
+**Timing:** 38–41 minutes  
 **Module:** Case A: an agent the attacker owns
 
 ## On-slide content
 
-The weaponized agent is reported in the wild, at every level of autonomy.
+The attacker runs their own model, tools, credentials and objective: a tireless operator that observes, tries, fails and tries again. It is reported in the wild at every level of autonomy.
 
 ![Case A is a ladder of autonomy: each rung hands the model more of the loop, from the model as assistant, to the model inside an implant, to the agent running the campaign, running alone, and running on stolen model capacity](../figures/ladder.svg)
 

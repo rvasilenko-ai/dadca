@@ -1,6 +1,6 @@
-# Slide 36 — A map of work still to be done
+# Slide 34 — A map of work still to be done
 
-**Timing:** 81–84 minutes  
+**Timing:** 77–80 minutes  
 **Module:** Defense and research
 
 ## On-slide content
