@@ -643,9 +643,9 @@ def generation_target():
     s += edge("M440 95H500V178H556", strong=True, arrow=True) + edge("M440 261H500V178", strong=True)
     s += tile(560, 123, 300, 110, "Model θ — frozen", ["unchanged by the attack"], model=True) + lock(830, 143)
     s += arrow(860, 178, 956, 178) + scores(False) + '</g>\n'
-    s += '<g data-build="1">\n' + arrow(1360, 95, 1416, 95)
-    s += tile(1420, 40, 340, 110, "A chosen opening", ["for the reply, fed in word by word", "and scored like any label"], bad=True, title_size=24, sub_size=18)
-    s += arrow(1590, 150, 1590, 202) + tile(1420, 206, 340, 110, "Loss", ["how far the reply's start is", "from the chosen opening"], sub_size=18) + '</g>\n'
+    s += '<g data-build="1">\n' + arrow(1360, 95, 1396, 95)
+    s += tile(1400, 40, 380, 110, "A chosen opening", ["for the reply, appended to the prompt", "and scored token by token, like labels"], bad=True, title_size=24, sub_size=18)
+    s += arrow(1590, 150, 1590, 202) + tile(1400, 206, 380, 110, "Loss", ["one next-token loss per token of the", "opening, with the earlier tokens given"], sub_size=18) + '</g>\n'
     s += '<g data-build="2">\n' + edge("M1590 316V352H240V320", arrow=True, red=True, dash=True)
     s += text(915, 336, "backward pass, to what the attacker controls: token slots swapped and verified, or pixels stepped by a sign", 20, 600, "t-bad", "middle") + '</g>\n'
     s += '<g data-build="3">\n' + tile(40, 400, 560, 150, "Jailbreak", ["the user is the attacker, in their own session;", "the chosen opening is the one the model", "was trained to refuse"], bad=True, title_size=26, sub_size=19) + '</g>\n'

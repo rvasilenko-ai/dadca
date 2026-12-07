@@ -66,16 +66,16 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <rect x="1190" y="254" width="7" height="18" rx="4" class="bar--bad"></rect>
 </g>
 <g data-build="1">
-<path d="M1360 95L1416 95" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
-<rect x="1420" y="40" width="340" height="110" rx="14" class="node node--bad"/>
-<text x="1440" y="72" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">A chosen opening</text>
-<text x="1440" y="102" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">for the reply, fed in word by word</text>
-<text x="1440" y="128" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">and scored like any label</text>
+<path d="M1360 95L1396 95" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<rect x="1400" y="40" width="380" height="110" rx="14" class="node node--bad"/>
+<text x="1420" y="72" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">A chosen opening</text>
+<text x="1420" y="102" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">for the reply, appended to the prompt</text>
+<text x="1420" y="128" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">and scored token by token, like labels</text>
 <path d="M1590 150L1590 202" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
-<rect x="1420" y="206" width="340" height="110" rx="14" class="node"/>
-<text x="1440" y="238" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Loss</text>
-<text x="1440" y="268" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">how far the reply's start is</text>
-<text x="1440" y="294" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">from the chosen opening</text>
+<rect x="1400" y="206" width="380" height="110" rx="14" class="node"/>
+<text x="1420" y="238" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Loss</text>
+<text x="1420" y="268" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">one next-token loss per token of the</text>
+<text x="1420" y="294" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">opening, with the earlier tokens given</text>
 </g>
 <g data-build="2">
 <path d="M1590 316V352H240V320" class="edge edge--bad edge--dash draw" pathLength="1" marker-end="url(#arrow-bad)"/>
