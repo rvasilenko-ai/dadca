@@ -41,7 +41,7 @@ Pair exercise on the first build, two minutes: every component is green, and the
 
 ## Transition
 
-“One of those arrows deserves an example before we go on: the supply chain, where a harness is poisoned without anyone talking to the model.”
+“That is the surface. Now the two ways an agent actually turns into an attacker.”
 
 ## Sources
 

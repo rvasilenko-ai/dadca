@@ -1,6 +1,6 @@
-# Slide 28 — MIDNIGHT NEPTUNE: the attack path
+# Slide 27 — MIDNIGHT NEPTUNE: the attack path
 
-**Timing:** 59–62 minutes  
+**Timing:** 57–60 minutes  
 **Module:** Case B: a trusted agent hijacked
 
 ## On-slide content

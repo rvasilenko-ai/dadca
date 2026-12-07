@@ -31,7 +31,7 @@ build(DeckConfig(
     },
     part_titles={
         1: ("Attacking the model", "Four attacks on a learned model, then and now, and the failure that LLMs add"),
-        2: ("From model to agent", "The harness, the loop, the attack surface, the supply chain"),
+        2: ("From model to agent", "The harness, the loop, the attack surface"),
         3: ("The agent becomes an attacker", "Two cases: an agent the attacker owns, and a trusted agent hijacked"),
         4: ("Defense and research", "Case A and Case B defenses, the cheap-model funnel, the weak watching the strong"),
     },

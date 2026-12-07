@@ -1,6 +1,6 @@
-# Slide 27 — ForcedLeak: what it adds up to
+# Slide 26 — ForcedLeak: what it adds up to
 
-**Timing:** 57–59 minutes  
+**Timing:** 55–57 minutes  
 **Module:** Case B: a trusted agent hijacked
 
 ## On-slide content
@@ -17,7 +17,7 @@ This is why malware is better defined by capability than by file. There may be n
 
 Avoid insisting on one label. Ask what each label helps defenders observe, prevent, or regulate.
 
-Cut cue: if running slow, fold this slide into slide 26 — the equation becomes the closing line of the attack path.
+Cut cue: if running slow, fold this slide into slide 25 — the equation becomes the closing line of the attack path.
 
 ## Transition
 

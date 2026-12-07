@@ -1,6 +1,6 @@
-# Slide 24 — Hugging Face: what it adds up to
+# Slide 23 — Hugging Face: what it adds up to
 
-**Timing:** 50–52 minutes  
+**Timing:** 48–50 minutes  
 **Module:** Case A: an agent the attacker owns
 
 ## On-slide content
@@ -21,7 +21,7 @@ The key change is the economics of persistence: failed experiments consume compu
 
 The sum mirrors Case B's, with the ownership reversed: the objective, the model and the harness are the attacker's, and the launchpad was borrowed from the open Internet; only the last term — ordinary weaknesses — belongs to the victim. The three readings each point at a different defense. Not one operator but hundreds means volume is also noise, which is the Case A defense slide. The agent as the intruder means there is no human tempo to detect; what remains is the harness, and GTIG notes that today's frameworks trade stealth for velocity. Detection worked and the decision failed is Hugging Face's own verdict, and it reframes the problem as correlating and deciding at machine speed.
 
-Cut cue: if running slow, fold this slide into slide 23 — the counts become one spoken sentence after the detection step.
+Cut cue: if running slow, fold this slide into slide 22 — the counts become one spoken sentence after the detection step.
 
 ## Transition
 

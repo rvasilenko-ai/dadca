@@ -45,7 +45,7 @@ Gu, Dolan-Gavitt and Garg in 2017 built BadNets: a street-sign classifier with s
 
 The LLM version exists too. Carlini and colleagues showed in 2023 that poisoning web-scale training datasets is practical — buying expired domains the datasets still point to — and Hubinger and colleagues in 2024 trained backdoored language models whose trigger behaviour survived safety training.
 
-Hold two threads. Poisoning the training data has a cousin we meet later: poisoning the text a model reads at run time. And "the model you downloaded" returns as the supply chain of tools and models.
+Hold two threads. Poisoning the training data has a cousin we meet later: poisoning the text a model reads at run time. And "the model you downloaded" returns with the agent's tool servers in Part 2 and, in Case B, as a poisoned harness.
 
 ## Transition
 

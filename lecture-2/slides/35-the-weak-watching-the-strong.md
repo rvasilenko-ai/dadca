@@ -1,6 +1,6 @@
-# Slide 36 — The weak watching the strong
+# Slide 35 — The weak watching the strong
 
-**Timing:** 80–83 minutes  
+**Timing:** 78–81 minutes  
 **Module:** Defense and research
 
 ## On-slide content

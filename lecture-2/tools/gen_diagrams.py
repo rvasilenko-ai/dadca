@@ -172,27 +172,6 @@ def ladder():
     return s + '</svg>\n'
 
 
-def supply_chain():
-    """The software supply chain across the top; below it, the inputs an agent reads as instructions at run time."""
-    W, H = 1800, 330
-    s = head(W, H, "The software supply chain, plus every input an agent will later read as instructions at run time")
-    s += '<g data-build="0">\n' + text(40, 28, "SOFTWARE SUPPLY CHAIN", 20, 700, "t2")
-    xs = [40, 388, 736, 1084, 1432]
-    for k, (x, name) in enumerate(zip(xs, ["source", "dependencies", "build", "artifact", "deployment"])):
-        s += tile(x, 50, 300, 72, name, ["​"], title_size=25, sub_size=1)
-        if k < 4:
-            s += arrow(x + 300, 86, x + 386, 86)
-    s += '</g>\n'
-    s += '<g data-build="1">\n' + text(40, 172, "WHAT THE AGENT ALSO READS — and may treat as instructions", 20, 700, "t-bad")
-    s += edge("M900 192V124", red=True, arrow=True)
-    items = [("Repository", "instructions, Markdown"), ("Issues, comments,", "retrieved documents"),
-             ("Skills, plugins,", "tool descriptions"), ("Model and policy", "configuration"),
-             ("Memory,", "retrieved context"), ("Credentials,", "delegated permissions"), ("Approval UIs,", "generated diffs")]
-    for i, (a, b) in enumerate(items):
-        s += tile(40 + i * 250, 202, 244, 102, a, [b], bad=True, title_size=20, sub_size=18)
-    return s + '</g>\n</svg>\n'
-
-
 def funnel():
     """Match the model to the scale, for both cases: two telemetry inputs feed one funnel of three tiers."""
     W, H = 1800, 516
@@ -451,7 +430,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 33's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 32's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600
@@ -703,7 +682,6 @@ def generation_target():
 (OUT / "incident-chain.svg").write_text(incident_chain())
 
 
-(OUT / "supply-chain.svg").write_text(supply_chain())
 
 
 (OUT / "funnel.svg").write_text(funnel())
