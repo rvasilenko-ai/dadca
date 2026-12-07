@@ -453,7 +453,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 34's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 35's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600
@@ -756,6 +756,72 @@ def extraction_now():
     s += '<g data-build="4">\n' + b2 + '</g>\n'
     s += '<g data-build="5">\n' + u2 + '</g>\n'
     return s + "</svg>\n"
+
+
+def inference_now():
+    """Inference and inversion then and now, two rows of one geometry: the training data, the training, the model,
+    its answers, and below, what the attacker reads out of the answers. Builds: 0 then, the loop; 1 then, membership
+    inference; 2 then, inversion; 3 now, the loop; 4 now, extraction; 5 now, with the weights; 6 now, membership
+    inference barely above chance."""
+    W, H = 1800, 700
+    s = head(W, H, "Inference and inversion then and now, in one geometry. Then: a model trained on records, faces or "
+                   "private text answers with confidence; from the answers, membership inference tells whether a record "
+                   "was in the training set, with shadow models, and inversion climbs the confidence for one label to a "
+                   "recognisable face. Now: a model pre-trained on a web crawl, names, e-mails and code included, and "
+                   "aligned to chat, answers with replies; from the replies, extraction gets training text verbatim, "
+                   "hundreds of sequences from GPT-2 and, knocked out of chat mode, ChatGPT at 150 times its normal rate; "
+                   "with the weights, a tuned prompt or a fine-tune raises the extraction rate and relearning brings back "
+                   "unlearned passages; while membership inference itself barely beats chance on pre-training data")
+    A, B, C, D = (40, 400), (520, 300), (920, 320), (1340, 420)
+    h, h2 = 100, 104
+
+    def row(dy, t, bottoms):
+        y1 = 64 + dy
+        mid = y1 + h // 2
+        loop = (tile(A[0], y1, A[1], h, *t["a"], sub_size=18) + arrow(A[0] + A[1], mid, B[0] - 4, mid)
+                + tile(B[0], y1, B[1], h, *t["b"], title_size=22, sub_size=18) + arrow(B[0] + B[1], mid, C[0] - 4, mid)
+                + tile(C[0], y1, C[1], h, *t["c"], model=True, sub_size=18) + arrow(C[0] + C[1], mid, D[0] - 4, mid)
+                + tile(D[0], y1, D[1], h, *t["d"], sub_size=18))
+        yb = y1 + h + 56
+        groups = []
+        # the label goes in the widest stretch of the line between branches, so no arrowhead crosses it
+        xs = sorted([x + w // 2 for x, w, _, _ in bottoms] + [D[0] + D[1] // 2])
+        lo, hi = max(zip(xs, xs[1:]), key=lambda p: p[1] - p[0])
+        for i, (x, w, title, subs) in enumerate(bottoms):
+            cx = x + w // 2
+            body = ""
+            if i == 0:
+                body += edge(f"M{D[0] + D[1] // 2} {y1 + h}V{yb - 16}H{cx}V{yb - 4}", strong=True, arrow=True)
+                body += text((lo + hi) // 2, yb - 32, t["read"], 20, 600, "t2", "middle")
+            else:
+                body += edge(f"M{cx} {yb - 16}V{yb - 4}", strong=True, arrow=True)
+            body += tile(x, yb, w, h2, title, subs, bad=(i < 2), title_size=24, sub_size=18)
+            groups.append(body)
+        return loop, groups
+
+    then = dict(a=("Training data", ["records, faces, private text:", "what it must not reveal"]),
+                b=("Training", ["overfits a little, always"]), c=("Model", ["answers with confidence"]),
+                d=("The answers", ["a label and how sure it is"]), read="the attacker reads only the answers")
+    then_b = [(40, 600, "Membership inference", ["was this record in the training set? seen data", "gets surer answers; shadow models learn the difference"]),
+              (680, 600, "Inversion", ["climb the confidence for one person's label,", "from noise: the result is their face"])]
+    now = dict(a=("Training data, now", ["a crawl of the web: names, e-mails,", "code and books included"]),
+               b=("Pre-training, alignment", ["then tuned to chat"]), c=("LLM", ["answers in prose"]),
+               d=("The replies", ["and, through the API, log-probabilities"]), read="the attacker reads only the replies")
+    now_b = [(40, 560, "Extraction", ["continue this prefix: verbatim training text, hundreds", "of sequences from GPT-2; ChatGPT at 150× when diverted"]),
+             (640, 560, "With the weights", ["tune a prompt, or the model, to complete known prefixes;", "relearning brings back what was unlearned"]),
+             (1240, 520, "Membership inference, now", ["barely above chance on pre-training data:", "too much of it, seen about once"])]
+    l1, g1 = row(0, then, then_b)
+    l2, g2 = row(350, now, now_b)
+    s += '<g data-build="0">\n<rect x="0" y="10" width="1800" height="322" rx="24" class="frame"/>\n'
+    s += text(24, 36, "THEN — what the model's answers give away about its training data", 22, 700, "t2") + l1 + '</g>\n'
+    s += '<g data-build="1">\n' + g1[0] + '</g>\n<g data-build="2">\n' + g1[1] + '</g>\n'
+    s += '<g data-build="3">\n<rect x="0" y="358" width="1800" height="332" rx="24" class="frame"/>\n'
+    s += text(24, 384, "NOW — the model repeats its training data; alignment hides it, and does not remove it", 22, 700, "t-bad") + l2 + '</g>\n'
+    s += '<g data-build="4">\n' + g2[0] + '</g>\n<g data-build="5">\n' + g2[1] + '</g>\n<g data-build="6">\n' + g2[2] + '</g>\n'
+    return s + "</svg>\n"
+
+
+(OUT / "inference-now.svg").write_text(inference_now())
 
 
 (OUT / "extraction-now.svg").write_text(extraction_now())

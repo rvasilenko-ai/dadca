@@ -43,7 +43,7 @@ Hold for the bridge: none of these attacks needs anything but the model's answer
 
 ## Transition
 
-“That leaves the attack on the model's decisions: the oldest of the four, and the one that reaches furthest into language models.”
+“GPT-2 was before models were aligned to chat. The question since: does an aligned model still repeat its training data, and what can an attacker with the weights do?”
 
 ## Sources
 
