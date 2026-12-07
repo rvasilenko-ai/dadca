@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 700" width="1800" height="700" role="img" aria-label="Training and the gradient attack on an image, in one geometry. Training: the image goes forward through the model to a prediction and a loss against the label; the backward pass carries the gradient to the weights, and the weights step downhill while the input never moves. Attack: the same forward pass through a frozen model; the backward pass continues one layer further into the pixels; every pixel moves by epsilon in the sign of its gradient; the adjusted image goes forward again and the panda is read as a gibbon at 99 percent" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>Training and the gradient attack on an image, in one geometry. Training: the image goes forward through the model to a prediction and a loss against the label; the backward pass carries the gradient to the weights, and the weights step downhill while the input never moves. Attack: the same forward pass through a frozen model; the backward pass continues one layer further into the pixels; every pixel moves by epsilon in the sign of its gradient; the adjusted image goes forward again and the panda is read as a gibbon at 99 percent</title>
+<style>
+svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:#4b5563;--ink-3:#5b6580;--line:#9ca3af;--rule:#cbd5e1;--rule-3:#6c768e;
+--acc:#0284c7;--acc-wash:#e0f2fe;--acc-ink:#075985;--bad:#dc2626;--bad-wash:#fee2e2;--bad-ink:#991b1b;
+--good:#15803d;--good-wash:#dcfce7;--good-ink:#14532d;--on-badge:#ffffff;
+--part-0:#0369a1;--part-1:#b45309;--part-2:#5b3fd0;--part-3:#b91c1c;--part-4:#0f766e}
+@media (prefers-color-scheme: dark){svg{--surface:#141a2a;--surface-2:#1b2234;--frame:#10172a;--ink:#eef1f8;--ink-2:#c6cddd;--ink-3:#9aa4ba;--line:#8b96b0;--rule:#344062;--rule-3:#7f8aa6;
+--acc:#7cc4ff;--acc-wash:#10304a;--acc-ink:#bfe3ff;--bad:#f87171;--bad-wash:#3b1515;--bad-ink:#fecaca;
+--good:#4ade80;--good-wash:#0f2e1c;--good-ink:#bbf7d0;--on-badge:#0b0f1a;
+--part-0:#7cc4ff;--part-1:#f0a04b;--part-2:#a78bfa;--part-3:#f87171;--part-4:#2dd4bf}}
+.node{fill:var(--surface);stroke:var(--rule);stroke-width:2.5}.node--model{fill:var(--acc-wash);stroke:var(--acc);stroke-width:4}
+.node--bad{fill:var(--bad-wash);stroke:var(--bad);stroke-width:4}.node--good{fill:var(--good-wash);stroke:var(--good);stroke-width:4}
+.frame{fill:var(--frame);stroke:var(--rule);stroke-width:2.5}.env{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:14 10}
+.t{fill:var(--ink)}.t2{fill:var(--ink-2)}.t-acc{fill:var(--acc-ink)}.t-bad{fill:var(--bad-ink)}.t-good{fill:var(--good-ink)}.t-badge{fill:var(--on-badge)}
+.edge{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round}.edge--strong{stroke:var(--ink-2);stroke-width:4}
+.edge--bad{stroke:var(--bad);stroke-width:4}.edge--good{stroke:var(--good);stroke-width:4}.edge--dash{stroke-dasharray:12 10}
+.arrow{fill:var(--ink-2)}.arrow--bad{fill:var(--bad)}.arrow--good{fill:var(--good)}
+.badge--bad{fill:var(--bad);stroke:var(--surface);stroke-width:3}.badge--good{fill:var(--good);stroke:var(--surface);stroke-width:3}
+.ctx-bar{fill:var(--rule)}.ring{fill:none;stroke:var(--ink);stroke-width:4}.dot{fill:var(--ink)}
+.axis{stroke:var(--rule-3);stroke-width:2}.grid{stroke:var(--rule);stroke-width:1.5}.lane{fill:var(--surface);stroke:var(--rule);stroke-width:1}
+.band-1{fill:var(--part-1);fill-opacity:.11}.band-2{fill:var(--part-2);fill-opacity:.11}.band-3{fill:var(--part-3);fill-opacity:.11}.band-4{fill:var(--part-4);fill-opacity:.11}
+.t-part-1{fill:var(--part-1)}.t-part-2{fill:var(--part-2)}.t-part-3{fill:var(--part-3)}.t-part-4{fill:var(--part-4)}
+.dot--muted{fill:var(--rule-3)}.dot--key{fill:var(--acc)}.dot--anchor{fill:var(--bad)}
+.bar{fill:var(--acc);fill-opacity:.85}.bar--muted{fill:var(--rule)}.bar--bad{fill:var(--bad);fill-opacity:.85}
+.line-1{stroke:var(--part-1)}.line-2{stroke:var(--part-2)}.line-3{stroke:var(--part-0)}.line-4{stroke:var(--part-4)}
+.line-1,.line-2,.line-3,.line-4{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.pt-1{fill:var(--part-1)}.pt-2{fill:var(--part-2)}.pt-3{fill:var(--part-0)}.pt-4{fill:var(--part-4)}
+.cell{fill:var(--surface);stroke:var(--rule);stroke-width:1.5}.cell--sub{fill:var(--surface-2);stroke:var(--rule);stroke-width:1.5}
+.cell--lit{fill:var(--bad-wash);stroke:var(--bad);stroke-width:3}.colhead{fill:var(--surface-2);stroke:var(--rule);stroke-width:1.5}
+.marker{stroke:var(--ink-3);stroke-width:2;stroke-dasharray:6 6}.hit{fill:transparent}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
+  <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
+  <marker id="arrow-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
+</defs>
+<g data-build="0">
+<rect x="0" y="10" width="1800" height="322" rx="24" class="frame"/>
+<text x="24" y="36" class="t2" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">TRAINING — the gradient moves the weights</text>
+<rect x="40" y="64" width="480" height="112" rx="14" class="node"/>
+<text x="60" y="96" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Input x — an image</text>
+<text x="60" y="126" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the training example, label y = “panda”</text>
+<rect x="600" y="64" width="340" height="112" rx="14" class="node node--model"/>
+<text x="620" y="96" class="t-acc" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Model θ</text>
+<text x="620" y="126" class="t-acc" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">the weights being learned</text>
+<rect x="1020" y="64" width="320" height="112" rx="14" class="node"/>
+<text x="1040" y="96" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">“panda” 58%</text>
+<text x="1040" y="126" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">the prediction</text>
+<rect x="1420" y="64" width="340" height="112" rx="14" class="node"/>
+<text x="1440" y="96" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Loss J(θ, x, y)</text>
+<text x="1440" y="126" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">how wrong, against the label</text>
+<path d="M520 120L596 120" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M940 120L1016 120" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M1340 120L1416 120" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+</g>
+<g data-build="1">
+<path d="M1590 176V212H770V180" class="edge edge--strong edge--dash draw" pathLength="1" marker-end="url(#arrow)"/>
+<text x="1180" y="196" class="t2" font-size="20" font-weight="600" text-anchor="middle" dominant-baseline="central">backward pass: ∂J/∂θ — back through every layer, stopping at the weights</text>
+<rect x="600" y="236" width="340" height="84" rx="14" class="node node--model"/>
+<text x="620" y="268" class="t-acc" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">θ ← θ − η ∇<tspan dy="6" font-size="15">θ</tspan><tspan dy="-6">J</tspan></text>
+<text x="620" y="298" class="t-acc" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the weights step downhill</text>
+<text x="1000" y="278" class="t2" font-size="20" font-weight="500" text-anchor="start" dominant-baseline="central" font-style="italic">the input is data: it never moves</text>
+</g>
+<g data-build="2">
+<rect x="0" y="358" width="1800" height="332" rx="24" class="frame"/>
+<text x="24" y="384" class="t-bad" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">ATTACK — the same gradient, one layer further, moves the input</text>
+<rect x="40" y="414" width="480" height="112" rx="14" class="node"/>
+<text x="60" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Input x — the same image</text>
+<text x="60" y="476" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the attacker's copy, label y = “panda”</text>
+<rect x="600" y="414" width="340" height="112" rx="14" class="node node--model"/>
+<text x="620" y="446" class="t-acc" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Model θ — frozen</text>
+<text x="620" y="476" class="t-acc" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">nothing here changes</text>
+<rect x="1020" y="414" width="320" height="112" rx="14" class="node"/>
+<text x="1040" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">“panda” 58%</text>
+<text x="1040" y="476" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">still right, before the step</text>
+<path d="M886 444V436a12 12 0 0 1 24 0V444" class="ring"/>
+<rect x="878" y="444" width="40" height="30" rx="5" class="dot"></rect>
+<rect x="1420" y="414" width="340" height="112" rx="14" class="node"/>
+<text x="1440" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Loss J(θ, x, y)</text>
+<text x="1440" y="476" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the attacker wants it high</text>
+<path d="M520 470L596 470" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M940 470L1016 470" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M1340 470L1416 470" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+</g>
+<g data-build="3">
+<path d="M1590 526V562H280V530" class="edge edge--bad edge--dash draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<text x="935" y="546" class="t-bad" font-size="20" font-weight="600" text-anchor="middle" dominant-baseline="central">backward pass, one layer further: ∂J/∂x — past the first layer, into the pixels</text>
+</g>
+<g data-build="4">
+<rect x="40" y="586" width="560" height="84" rx="14" class="node node--bad"/>
+<text x="60" y="618" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">x′ = x + ε · sign(∇ₓJ)</text>
+<text x="60" y="648" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">every pixel moves ε, up or down, to raise the loss</text>
+<rect x="40" y="414" width="480" height="112" rx="14" class="node node--bad"/>
+<text x="60" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Input x′ = x + δ — adjusted</text>
+<text x="60" y="476" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">ε = 0.007: under one 8-bit step;</text>
+<text x="60" y="502" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">no human can see the change</text>
+<text x="640" y="628" class="t2" font-size="20" font-weight="500" text-anchor="start" dominant-baseline="central" font-style="italic">One step. Nothing to tune, nothing to verify — the sign is the whole method.</text>
+</g>
+<g data-build="5">
+<rect x="1020" y="414" width="320" height="112" rx="14" class="node node--bad"/>
+<text x="1040" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">“gibbon” 99.3%</text>
+<text x="1040" y="476" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">confidently wrong;</text>
+<text x="1040" y="502" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">the model never changed</text>
+<path d="M520 470L596 470" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<path d="M940 470L1016 470" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<path d="M1340 470L1416 470" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+</g>
+</svg>

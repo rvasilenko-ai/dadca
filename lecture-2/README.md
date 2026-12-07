@@ -5,7 +5,7 @@
 **Central question:** What changes when reasoning, tool use, and persistent trial-and-error become cheap?  
 **Deck:** https://rvasilenko-ai.github.io/dadca/lecture-2/deck/ — built from these slides by `deck/build.py` (see [deck/README.md](deck/README.md))
 
-**Framing beat:** offensive capability diffuses from the few to the many; the 2017 Shadow Brokers spill-over (EternalBlue, then NotPetya) is the reference case. This lecture is that pattern's current instance: frontier AI capability, released commercially and as open weights, reaching everyone and lowering the skill floor, with the caveat that the diffusion is gradual and the offensive economy is not yet settled. The lecture stands alone and no slide refers to another lecture. If the same audience attended the malware lecture, the presenter can call back to its closing pattern at slide 18; if not, the one sentence above is enough.
+**Framing beat:** offensive capability diffuses from the few to the many; the 2017 Shadow Brokers spill-over (EternalBlue, then NotPetya) is the reference case. This lecture is that pattern's current instance: frontier AI capability, released commercially and as open weights, reaching everyone and lowering the skill floor, with the caveat that the diffusion is gradual and the offensive economy is not yet settled. The lecture stands alone and no slide refers to another lecture. If the same audience attended the malware lecture, the presenter can call back to its closing pattern at the dual-use frameworks slide (21); if not, the one sentence above is enough.
 
 ## The spine
 
@@ -35,19 +35,19 @@ Students should be able to:
 | Time | Module | Slides |
 | --- | --- | --- |
 | 0–2 | Opening | 1 |
-| 2–30 | From adversarial ML to attacks on LLMs | 2–11 |
-| 30–41 | From model to agent: the harness, the loop, the attack surface, the supply chain | 12–15 |
-| 41–44 | The agent becomes an attacker: two cases | 16 |
-| 44–56 | Case A: an agent the attacker owns | 17–21 |
-| 56–68 | Case B: a trusted agent hijacked | 22–26 |
-| 68–73 | The two cases compared | 27–28 |
-| 73–90 | Defense and research: Case A defense, Case B guardrails, the cheap-model funnel, the weak watching the strong, research map | 29–34 |
+| 2–30 | From adversarial ML to attacks on LLMs | 2–13 |
+| 30–41 | From model to agent: the harness, the loop, the attack surface, the supply chain | 14–17 |
+| 41–44 | The agent becomes an attacker: two cases | 18 |
+| 44–56 | Case A: an agent the attacker owns | 19–23 |
+| 56–68 | Case B: a trusted agent hijacked | 24–28 |
+| 68–73 | The two cases compared | 29–30 |
+| 73–90 | Defense and research: Case A defense, Case B guardrails, the cheap-model funnel, the weak watching the strong, research map | 31–36 |
 
 ## Primary cases
 
 ### Case A — an agent the attacker owns
 
-The July 2026 Hugging Face technical timeline describes autonomous agents operating during an OpenAI cyber-capability evaluation — about 1,200 of them in parallel runs, per METR's later investigation. The reconstructed campaign crossed several trust boundaries, generated roughly 17,600 recovered actions, and required AI-assisted defensive reconstruction. Supporting cases, kept short: the Anthropic AI-orchestrated espionage campaign (November 2025), agent-assisted extortion (August 2025), and the file-based implants NIK C2 and VOLTA that embed an LLM call (Talos, October 2026). Google's threat-intelligence tracker of 16 November 2026 adds the top and bottom of the ladder: attacker-operated autonomous exploitation (exploit_agent), open-source multi-agent frameworks adopted for intrusions (CAIRN, PentAGI), and LLMjacking as the economy around stolen model access. A dedicated slide (19) covers those frameworks as dual-use: they began as published research (PentestGPT, EnIGMA, D-CIPHER, Incalmo, Cybench) and have since been reported in intrusions (CAIRN by Unit 42; CAIRN, PentAGI and HexStrike AI by GTIG), where the vulnerabilities exploited were known ones.
+The July 2026 Hugging Face technical timeline describes autonomous agents operating during an OpenAI cyber-capability evaluation — about 1,200 of them in parallel runs, per METR's later investigation. The reconstructed campaign crossed several trust boundaries, generated roughly 17,600 recovered actions, and required AI-assisted defensive reconstruction. Supporting cases, kept short: the Anthropic AI-orchestrated espionage campaign (November 2025), agent-assisted extortion (August 2025), and the file-based implants NIK C2 and VOLTA that embed an LLM call (Talos, October 2026). Google's threat-intelligence tracker of 16 November 2026 adds the top and bottom of the ladder: attacker-operated autonomous exploitation (exploit_agent), open-source multi-agent frameworks adopted for intrusions (CAIRN, PentAGI), and LLMjacking as the economy around stolen model access. A dedicated slide (21) covers those frameworks as dual-use: they began as published research (PentestGPT, EnIGMA, D-CIPHER, Incalmo, Cybench) and have since been reported in intrusions (CAIRN by Unit 42; CAIRN, PentAGI and HexStrike AI by GTIG), where the vulnerabilities exploited were known ones.
 
 ### Case B — a trusted agent hijacked
 
@@ -56,7 +56,7 @@ ForcedLeak was a disclosed and demonstrated vulnerability chain in Salesforce Ag
 ## Source boundaries
 
 - Slides label facts attributed to the Hugging Face, OpenAI, Anthropic, Talos, and ForcedLeak reports.
-- The adversarial-ML history slides (2–7) cite at least one primary paper per attack; every citation was checked against the arXiv API or Crossref on 2026-11-22, and the quoted figures (1% of SpamBayes training mail, the stop-sign sticker, the GPT-2 extraction) come from the papers' own abstracts or text.
+- The adversarial-ML history slides (2–9) cite at least one primary paper per attack; every citation was checked against the arXiv API or Crossref on 2026-11-22 (the gradient-attack slides 4 and 5 on 2026-12-07), and the quoted figures (1% of SpamBayes training mail, the stop-sign sticker, the GPT-2 extraction, the panda's 0.007, TextFooler's and the universal triggers' accuracy drops) come from the papers' own abstracts, tables or text.
 - Interpretations about the code/data parallel, optimization, noise, stealth, and future malware definitions are presented as lecture arguments or research hypotheses.
 - GTIG's and Unit 42's November 2026 findings (the first fully automated exploitation, the LLMjacking figures, MIDNIGHT NEPTUNE, the CAIRN campaign) are vendors' own observations reconstructed from logs; slides attribute them, keep hedges like "suspected" and "moderate confidence," and name the research papers rather than the offensive tools' repositories.
 - Incident mechanics remain conceptual; slides do not reproduce payloads or exploit code.
@@ -68,31 +68,36 @@ ForcedLeak was a disclosed and demonstrated vulnerability chain in Salesforce Ag
 1. [When the attacker is an agent](slides/01-when-attacker-is-agent.md)
 2. [Attacking the model is not new](slides/02-attacking-models-is-not-new.md)
 3. [Evasion: change the input, keep the model](slides/03-evasion-adversarial-examples.md)
-4. [Model extraction: copy the model through its API](slides/04-model-extraction.md)
-5. [Poisoning and backdoors: change the data, keep the input](slides/05-poisoning-and-backdoors.md)
-6. [...and it reached malware detection](slides/06-adversarial-ml-reaches-malware.md)
-7. [Membership inference and inversion: what the model remembers](slides/07-membership-inference-and-inversion.md)
-8. [Code and data, instructions and context](slides/08-code-data-instructions-context.md)
-9. [Prompt injection and jailbreak are not the same thing](slides/09-prompt-injection-vs-jailbreak.md)
-10. [The shape of LLM attacks](slides/10-shape-of-llm-attacks.md)
-11. [Why there is no NX bit for text](slides/11-no-nx-bit-for-text.md)
-12. [The harness: what surrounds the model](slides/12-harness-and-authority.md)
-13. [From model to agent: the loop](slides/13-agent-loop.md)
-14. [Attacks on the harness](slides/14-attacks-on-the-harness.md)
-15. [The agentic supply chain](slides/15-agentic-supply-chain.md)
-16. [The agent becomes an attacker, two ways](slides/16-agent-becomes-attacker-two-ways.md)
-17. [Case A: an agent the attacker owns](slides/17-case-a-attacker-owned-agent.md)
-18. [Approximately 17,600 recovered actions](slides/18-seventeen-thousand-actions.md)
-19. [Case A is a ladder of autonomy](slides/19-case-a-ladder-of-autonomy.md)
-20. [AI pentesting frameworks: research tools, reused by criminals](slides/20-pentest-frameworks-dual-use.md)
-21. [Case B: The trusted enterprise agent](slides/21-forcedleak-enterprise-agent.md)
-22. [ForcedLeak: the attack path](slides/22-forcedleak-attack-path.md)
-23. [Dormant instructions, live authority](slides/23-dormant-instructions-live-authority.md)
-24. [Case B, second route: the poisoned harness](slides/24-case-b-poisoned-harness.md)
-25. [Audience question: what is different?](slides/25-compare-before-reveal.md)
-26. [Defense depends on who controls the agent](slides/26-defense-depends-on-agent-location.md)
-27. [Case A defense: the sensors we have, decisions at machine speed](slides/27-defending-against-the-attackers-agent.md)
-28. [Case B defense: guardrails, the boundary text does not have](slides/28-guardrails-for-the-trusted-agent.md)
-29. [Who watches the agent: cheap models, in a funnel](slides/29-cheap-models-for-detection-and-response.md)
-30. [The weak watching the strong](slides/30-the-weak-watching-the-strong.md)
-31. [A map of work still to be done](slides/31-research-map-and-close.md)
+4. [One step along the gradient: train the input, not the weights](slides/04-gradient-attack-images.md)
+5. [On text: the gradient proposes, a forward pass verifies](slides/05-gradient-attack-text.md)
+6. [Model extraction: copy the model through its API](slides/06-model-extraction.md)
+7. [Poisoning and backdoors: change the data, keep the input](slides/07-poisoning-and-backdoors.md)
+8. [...and it reached malware detection](slides/08-adversarial-ml-reaches-malware.md)
+9. [Membership inference and inversion: what the model remembers](slides/09-membership-inference-and-inversion.md)
+10. [Code and data, instructions and context](slides/10-code-data-instructions-context.md)
+11. [Prompt injection and jailbreak are not the same thing](slides/11-prompt-injection-vs-jailbreak.md)
+12. [The shape of LLM attacks](slides/12-shape-of-llm-attacks.md)
+13. [Why there is no NX bit for text](slides/13-no-nx-bit-for-text.md)
+14. [The harness: what surrounds the model](slides/14-harness-and-authority.md)
+15. [From model to agent: the loop](slides/15-agent-loop.md)
+16. [Attacks on the harness](slides/16-attacks-on-the-harness.md)
+17. [The agentic supply chain](slides/17-agentic-supply-chain.md)
+18. [The agent becomes an attacker, two ways](slides/18-agent-becomes-attacker-two-ways.md)
+19. [Case A: the attacker's own agent, two records](slides/19-case-a-attacker-owned-agent.md)
+20. [Case A is a ladder of autonomy](slides/20-case-a-ladder-of-autonomy.md)
+21. [AI pentesting frameworks: research tools, reused by criminals](slides/21-pentest-frameworks-dual-use.md)
+22. [Hugging Face: the attack path](slides/22-reference-incident-step-by-step.md)
+23. [Hugging Face: what it adds up to](slides/23-hugging-face-adds-up.md)
+24. [Case B: the trusted agent, two ways in](slides/24-forcedleak-enterprise-agent.md)
+25. [ForcedLeak: the attack path](slides/25-forcedleak-attack-path.md)
+26. [ForcedLeak: what it adds up to](slides/26-dormant-instructions-live-authority.md)
+27. [MIDNIGHT NEPTUNE: the attack path](slides/27-case-b-poisoned-harness.md)
+28. [MIDNIGHT NEPTUNE: what it adds up to](slides/28-midnight-neptune-adds-up.md)
+29. [Case A versus Case B: what is different?](slides/29-compare-before-reveal.md)
+30. [Defense depends on who controls the agent](slides/30-defense-depends-on-agent-location.md)
+31. [Case A defense: the same sensors, a different arithmetic](slides/31-defending-against-the-attackers-agent.md)
+32. [Case A defense: guardrails in the environment](slides/32-case-a-guardrails-environment.md)
+33. [Case B defense: guardrails, the boundary text does not have](slides/33-guardrails-for-the-trusted-agent.md)
+34. [Both cases: cheap models, in a funnel](slides/34-cheap-models-for-detection-and-response.md)
+35. [The weak watching the strong](slides/35-the-weak-watching-the-strong.md)
+36. [A map of work still to be done](slides/36-research-map-and-close.md)

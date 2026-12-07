@@ -452,7 +452,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 30's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 32's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600
@@ -506,6 +506,106 @@ def weak_monitor():
     s += text(900, 56, "watches", 20, 600, "t2", "middle")
     s += text(900, 184, "full context ≠ correct verdict", 28, 700, "t-bad", "middle")
     return s + "</svg>\n"
+
+
+def _sub(base, idx, size=15):
+    """base with idx as a subscript, as tspans inside one <text> (dy is cumulative, so step down and back up)."""
+    return f'{base}<tspan dy="6" font-size="{size}">{idx}</tspan><tspan dy="-6">'
+
+
+def gradient_attack(mode: str):
+    """Two rows with one geometry. Training: forward pass, loss, backward pass to the weights, the weights step.
+    Attack: the same forward pass through a frozen model, the backward pass taken one layer further into the input,
+    and the input stepped instead. mode "image" is one signed step (FGSM); mode "text" cannot step a token, so the
+    gradient scores the vocabulary, forward passes verify the best swaps, and one token id changes. Build order
+    follows the slide's captions: 0 forward, 1 backward to the weights, 2 the attacker's forward pass, 3 the backward
+    pass into the input, then the update (image: 4 step, 5 misclassified; text: 4 score, 5 verify, 6 swap, 7 flipped)."""
+    image = mode == "image"
+    W, H = 1800, 700
+    if image:
+        title = ("Training and the gradient attack on an image, in one geometry. Training: the image goes forward through the "
+                 "model to a prediction and a loss against the label; the backward pass carries the gradient to the weights, "
+                 "and the weights step downhill while the input never moves. Attack: the same forward pass through a frozen "
+                 "model; the backward pass continues one layer further into the pixels; every pixel moves by epsilon in the "
+                 "sign of its gradient; the adjusted image goes forward again and the panda is read as a gibbon at 99 percent")
+    else:
+        title = ("Training and the gradient attack on text, in one geometry. Training: tokens become embeddings, go forward "
+                 "through the model to a prediction and a loss; the backward pass carries the gradient to the weights, the "
+                 "embedding table among them, and they step downhill. Attack: the same forward pass through a frozen model; "
+                 "the backward pass continues into the slot vectors, which cannot move because no token lives between rows; "
+                 "so the gradient scores every vocabulary token, forward passes verify the best swaps, one token id is "
+                 "swapped in its slot, and the review goes forward again with its label flipped")
+    s = head(W, H, title)
+    # the four columns both rows share: input, model, output, loss
+    IN, MD, OUT_, LS = (40, 480), (600, 340), (1020, 320), (1420, 340)
+    R1, R2, TH = 64, 414, 112
+    c1, c2 = R1 + TH // 2, R2 + TH // 2
+
+    def fwd(yc, red=False):
+        return (arrow(IN[0] + IN[1], yc, MD[0] - 4, yc, red=red) + arrow(MD[0] + MD[1], yc, OUT_[0] - 4, yc, red=red)
+                + arrow(OUT_[0] + OUT_[1], yc, LS[0] - 4, yc, red=red))
+
+    def lock(x, y):
+        return (f'<path d="M{x - 12} {y + 8}V{y}a12 12 0 0 1 24 0V{y + 8}" class="ring"/>\n'
+                + rect(x - 20, y + 8, 40, 30, "dot", rx=5))
+
+    update_title = "θ ← θ − η ∇" + _sub("", "θ") + "J</tspan>"
+    # ---- row 1: training
+    s += '<g data-build="0">\n<rect x="0" y="10" width="1800" height="322" rx="24" class="frame"/>\n'
+    s += text(24, 36, "TRAINING — the gradient moves the weights", 22, 700, "t2")
+    if image:
+        s += tile(IN[0], R1, IN[1], TH, "Input x — an image", ["the training example, label y = “panda”"], title_size=25, sub_size=19)
+        s += tile(MD[0], R1, MD[1], TH, "Model θ", ["the weights being learned"], model=True)
+        s += tile(OUT_[0], R1, OUT_[1], TH, "“panda” 58%", ["the prediction"])
+    else:
+        s += tile(IN[0], R1, IN[1], TH, "Input: tokens → embeddings", ["“… impossibly contrived situations …”", "each id reads one fixed row of the table"], title_size=25, sub_size=19)
+        s += tile(MD[0], R1, MD[1], TH, "Model θ", ["the weights being learned —", "the embedding table among them"], model=True, sub_size=19)
+        s += tile(OUT_[0], R1, OUT_[1], TH, "“negative” 98%", ["the prediction"])
+    s += tile(LS[0], R1, LS[1], TH, "Loss J(θ, x, y)", ["how wrong, against the label"], sub_size=19)
+    s += fwd(c1) + '</g>\n'
+    s += '<g data-build="1">\n' + edge(f"M{LS[0] + LS[1] // 2} {R1 + TH}V212H{MD[0] + MD[1] // 2}V{R1 + TH + 4}", strong=True, arrow=True, dash=True)
+    s += text((MD[0] + MD[1] // 2 + LS[0] + LS[1] // 2) // 2, 196, "backward pass: ∂J/∂θ — back through every layer, stopping at the weights", 20, 600, "t2", "middle")
+    s += tile(MD[0], 236, MD[1], 84, update_title, ["the weights step downhill"], model=True, title_size=24, sub_size=19)
+    s += text(1000, 278, "the input is data: it never moves" if image else "the tokens are data: they never move", 20, 500, "t2", italic=True) + '</g>\n'
+    # ---- row 2: the attack
+    s += '<g data-build="2">\n<rect x="0" y="358" width="1800" height="332" rx="24" class="frame"/>\n'
+    s += text(24, 384, "ATTACK — the same gradient, one layer further, moves the input", 22, 700, "t-bad")
+    if image:
+        s += tile(IN[0], R2, IN[1], TH, "Input x — the same image", ["the attacker's copy, label y = “panda”"], title_size=25, sub_size=19)
+        s += tile(MD[0], R2, MD[1], TH, "Model θ — frozen", ["nothing here changes"], model=True)
+        s += tile(OUT_[0], R2, OUT_[1], TH, "“panda” 58%", ["still right, before the step"], sub_size=19)
+    else:
+        s += tile(IN[0], R2, IN[1], TH, "Input: the same review", ["the attacker controls one thing:", "which token id sits in which slot"], title_size=25, sub_size=19)
+        s += tile(MD[0], R2, MD[1], TH, "Model θ — frozen", ["table and weights alike"], model=True)
+        s += tile(OUT_[0], R2, OUT_[1], TH, "“negative” 98%", ["still right, before the swap"], sub_size=19)
+    s += lock(898, 436)
+    s += tile(LS[0], R2, LS[1], TH, "Loss J(θ, x, y)", ["the attacker wants it high"], sub_size=19)
+    s += fwd(c2) + '</g>\n'
+    s += '<g data-build="3">\n' + edge(f"M{LS[0] + LS[1] // 2} {R2 + TH}V562H{IN[0] + IN[1] // 2}V{R2 + TH + 4}", arrow=True, red=True, dash=True)
+    lab = ("backward pass, one layer further: ∂J/∂x — past the first layer, into the pixels" if image
+           else "backward pass, one layer further: g" + _sub("", "i") + " = ∂J/∂e" + _sub("", "i") + " — into the slot vectors, not the ids</tspan></tspan>")
+    s += text((IN[0] + IN[1] // 2 + LS[0] + LS[1] // 2) // 2, 546, lab, 20, 600, "t-bad", "middle") + '</g>\n'
+    if image:
+        s += '<g data-build="4">\n' + tile(40, 586, 560, 84, "x′ = x + ε · sign(∇ₓJ)", ["every pixel moves ε, up or down, to raise the loss"], bad=True, title_size=24, sub_size=19)
+        s += tile(IN[0], R2, IN[1], TH, "Input x′ = x + δ — adjusted", ["ε = 0.007: under one 8-bit step;", "no human can see the change"], bad=True, title_size=25, sub_size=19)
+        s += text(640, 628, "One step. Nothing to tune, nothing to verify — the sign is the whole method.", 20, 500, "t2", italic=True) + '</g>\n'
+        s += '<g data-build="5">\n' + tile(OUT_[0], R2, OUT_[1], TH, "“gibbon” 99.3%", ["confidently wrong;", "the model never changed"], bad=True, sub_size=19)
+        s += fwd(c2, red=True) + '</g>\n'
+    else:
+        score = "(e" + _sub("", "b") + " − e</tspan>" + _sub("", "a") + ") · g</tspan>" + _sub("", "i") + " for every token b: one matrix product</tspan>"
+        s += '<g data-build="4">\n' + tile(40, 586, 560, 84, "Score every vocabulary token", [score], title_size=24, sub_size=19) + '</g>\n'
+        s += '<g data-build="5">\n' + arrow(600, 628, 656, 628) + tile(660, 586, 520, 84, "Verify the top-k swaps", ["one forward pass each; keep the best"], title_size=24, sub_size=19) + '</g>\n'
+        s += '<g data-build="6">\n' + arrow(1180, 628, 1236, 628, red=True) + tile(1240, 586, 520, 84, "Swap the token id in slot i", ["“contrived” → “engineered”: same table, same slot"], bad=True, title_size=24, sub_size=19)
+        s += tile(IN[0], R2, IN[1], TH, "Input: one slot changed", ["“… impossibly engineered circumstances …”", "same table, same position, a new id"], bad=True, title_size=25, sub_size=19) + '</g>\n'
+        s += '<g data-build="7">\n' + tile(OUT_[0], R2, OUT_[1], TH, "“positive”", ["three words changed;", "the meaning intact"], bad=True, sub_size=19)
+        s += fwd(c2, red=True) + '</g>\n'
+    return s + "</svg>\n"
+
+
+(OUT / "gradient-image.svg").write_text(gradient_attack("image"))
+
+
+(OUT / "gradient-text.svg").write_text(gradient_attack("text"))
 
 
 (OUT / "attack-map.svg").write_text(attack_map())

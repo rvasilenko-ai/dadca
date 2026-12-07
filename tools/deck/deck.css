@@ -140,6 +140,7 @@ html.is-still .diagram g[data-build], html.is-still .diagram .draw { transition:
 .diagram .edge { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
 .diagram .edge--strong { stroke: var(--ink-2); stroke-width: 4; }
 .diagram .edge--bad { stroke: var(--bad); stroke-width: 4; } .diagram .edge--good { stroke: var(--good); stroke-width: 4; }
+.diagram .edge--dash { stroke-dasharray: 12 10; }
 .diagram .arrow { fill: var(--ink-2); } .diagram .arrow--bad { fill: var(--bad); } .diagram .arrow--good { fill: var(--good); }
 .diagram .badge--bad { fill: var(--bad); stroke: var(--bg); stroke-width: 3; } .diagram .badge--good { fill: var(--good); stroke: var(--bg); stroke-width: 3; }
 .diagram .ctx-bar { fill: var(--rule-2); } .diagram .ring { fill: none; stroke: var(--ink); stroke-width: 4; } .diagram .dot { fill: var(--ink); }

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 700" width="1800" height="700" role="img" aria-label="Training and the gradient attack on text, in one geometry. Training: tokens become embeddings, go forward through the model to a prediction and a loss; the backward pass carries the gradient to the weights, the embedding table among them, and they step downhill. Attack: the same forward pass through a frozen model; the backward pass continues into the slot vectors, which cannot move because no token lives between rows; so the gradient scores every vocabulary token, forward passes verify the best swaps, one token id is swapped in its slot, and the review goes forward again with its label flipped" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>Training and the gradient attack on text, in one geometry. Training: tokens become embeddings, go forward through the model to a prediction and a loss; the backward pass carries the gradient to the weights, the embedding table among them, and they step downhill. Attack: the same forward pass through a frozen model; the backward pass continues into the slot vectors, which cannot move because no token lives between rows; so the gradient scores every vocabulary token, forward passes verify the best swaps, one token id is swapped in its slot, and the review goes forward again with its label flipped</title>
+<style>
+svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:#4b5563;--ink-3:#5b6580;--line:#9ca3af;--rule:#cbd5e1;--rule-3:#6c768e;
+--acc:#0284c7;--acc-wash:#e0f2fe;--acc-ink:#075985;--bad:#dc2626;--bad-wash:#fee2e2;--bad-ink:#991b1b;
+--good:#15803d;--good-wash:#dcfce7;--good-ink:#14532d;--on-badge:#ffffff;
+--part-0:#0369a1;--part-1:#b45309;--part-2:#5b3fd0;--part-3:#b91c1c;--part-4:#0f766e}
+@media (prefers-color-scheme: dark){svg{--surface:#141a2a;--surface-2:#1b2234;--frame:#10172a;--ink:#eef1f8;--ink-2:#c6cddd;--ink-3:#9aa4ba;--line:#8b96b0;--rule:#344062;--rule-3:#7f8aa6;
+--acc:#7cc4ff;--acc-wash:#10304a;--acc-ink:#bfe3ff;--bad:#f87171;--bad-wash:#3b1515;--bad-ink:#fecaca;
+--good:#4ade80;--good-wash:#0f2e1c;--good-ink:#bbf7d0;--on-badge:#0b0f1a;
+--part-0:#7cc4ff;--part-1:#f0a04b;--part-2:#a78bfa;--part-3:#f87171;--part-4:#2dd4bf}}
+.node{fill:var(--surface);stroke:var(--rule);stroke-width:2.5}.node--model{fill:var(--acc-wash);stroke:var(--acc);stroke-width:4}
+.node--bad{fill:var(--bad-wash);stroke:var(--bad);stroke-width:4}.node--good{fill:var(--good-wash);stroke:var(--good);stroke-width:4}
+.frame{fill:var(--frame);stroke:var(--rule);stroke-width:2.5}.env{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:14 10}
+.t{fill:var(--ink)}.t2{fill:var(--ink-2)}.t-acc{fill:var(--acc-ink)}.t-bad{fill:var(--bad-ink)}.t-good{fill:var(--good-ink)}.t-badge{fill:var(--on-badge)}
+.edge{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round}.edge--strong{stroke:var(--ink-2);stroke-width:4}
+.edge--bad{stroke:var(--bad);stroke-width:4}.edge--good{stroke:var(--good);stroke-width:4}.edge--dash{stroke-dasharray:12 10}
+.arrow{fill:var(--ink-2)}.arrow--bad{fill:var(--bad)}.arrow--good{fill:var(--good)}
+.badge--bad{fill:var(--bad);stroke:var(--surface);stroke-width:3}.badge--good{fill:var(--good);stroke:var(--surface);stroke-width:3}
+.ctx-bar{fill:var(--rule)}.ring{fill:none;stroke:var(--ink);stroke-width:4}.dot{fill:var(--ink)}
+.axis{stroke:var(--rule-3);stroke-width:2}.grid{stroke:var(--rule);stroke-width:1.5}.lane{fill:var(--surface);stroke:var(--rule);stroke-width:1}
+.band-1{fill:var(--part-1);fill-opacity:.11}.band-2{fill:var(--part-2);fill-opacity:.11}.band-3{fill:var(--part-3);fill-opacity:.11}.band-4{fill:var(--part-4);fill-opacity:.11}
+.t-part-1{fill:var(--part-1)}.t-part-2{fill:var(--part-2)}.t-part-3{fill:var(--part-3)}.t-part-4{fill:var(--part-4)}
+.dot--muted{fill:var(--rule-3)}.dot--key{fill:var(--acc)}.dot--anchor{fill:var(--bad)}
+.bar{fill:var(--acc);fill-opacity:.85}.bar--muted{fill:var(--rule)}.bar--bad{fill:var(--bad);fill-opacity:.85}
+.line-1{stroke:var(--part-1)}.line-2{stroke:var(--part-2)}.line-3{stroke:var(--part-0)}.line-4{stroke:var(--part-4)}
+.line-1,.line-2,.line-3,.line-4{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.pt-1{fill:var(--part-1)}.pt-2{fill:var(--part-2)}.pt-3{fill:var(--part-0)}.pt-4{fill:var(--part-4)}
+.cell{fill:var(--surface);stroke:var(--rule);stroke-width:1.5}.cell--sub{fill:var(--surface-2);stroke:var(--rule);stroke-width:1.5}
+.cell--lit{fill:var(--bad-wash);stroke:var(--bad);stroke-width:3}.colhead{fill:var(--surface-2);stroke:var(--rule);stroke-width:1.5}
+.marker{stroke:var(--ink-3);stroke-width:2;stroke-dasharray:6 6}.hit{fill:transparent}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
+  <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
+  <marker id="arrow-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
+</defs>
+<g data-build="0">
+<rect x="0" y="10" width="1800" height="322" rx="24" class="frame"/>
+<text x="24" y="36" class="t2" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">TRAINING — the gradient moves the weights</text>
+<rect x="40" y="64" width="480" height="112" rx="14" class="node"/>
+<text x="60" y="96" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Input: tokens → embeddings</text>
+<text x="60" y="126" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">“… impossibly contrived situations …”</text>
+<text x="60" y="152" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">each id reads one fixed row of the table</text>
+<rect x="600" y="64" width="340" height="112" rx="14" class="node node--model"/>
+<text x="620" y="96" class="t-acc" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Model θ</text>
+<text x="620" y="126" class="t-acc" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the weights being learned —</text>
+<text x="620" y="152" class="t-acc" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the embedding table among them</text>
+<rect x="1020" y="64" width="320" height="112" rx="14" class="node"/>
+<text x="1040" y="96" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">“negative” 98%</text>
+<text x="1040" y="126" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">the prediction</text>
+<rect x="1420" y="64" width="340" height="112" rx="14" class="node"/>
+<text x="1440" y="96" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Loss J(θ, x, y)</text>
+<text x="1440" y="126" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">how wrong, against the label</text>
+<path d="M520 120L596 120" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M940 120L1016 120" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M1340 120L1416 120" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+</g>
+<g data-build="1">
+<path d="M1590 176V212H770V180" class="edge edge--strong edge--dash draw" pathLength="1" marker-end="url(#arrow)"/>
+<text x="1180" y="196" class="t2" font-size="20" font-weight="600" text-anchor="middle" dominant-baseline="central">backward pass: ∂J/∂θ — back through every layer, stopping at the weights</text>
+<rect x="600" y="236" width="340" height="84" rx="14" class="node node--model"/>
+<text x="620" y="268" class="t-acc" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">θ ← θ − η ∇<tspan dy="6" font-size="15">θ</tspan><tspan dy="-6">J</tspan></text>
+<text x="620" y="298" class="t-acc" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the weights step downhill</text>
+<text x="1000" y="278" class="t2" font-size="20" font-weight="500" text-anchor="start" dominant-baseline="central" font-style="italic">the tokens are data: they never move</text>
+</g>
+<g data-build="2">
+<rect x="0" y="358" width="1800" height="332" rx="24" class="frame"/>
+<text x="24" y="384" class="t-bad" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">ATTACK — the same gradient, one layer further, moves the input</text>
+<rect x="40" y="414" width="480" height="112" rx="14" class="node"/>
+<text x="60" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Input: the same review</text>
+<text x="60" y="476" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the attacker controls one thing:</text>
+<text x="60" y="502" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">which token id sits in which slot</text>
+<rect x="600" y="414" width="340" height="112" rx="14" class="node node--model"/>
+<text x="620" y="446" class="t-acc" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Model θ — frozen</text>
+<text x="620" y="476" class="t-acc" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">table and weights alike</text>
+<rect x="1020" y="414" width="320" height="112" rx="14" class="node"/>
+<text x="1040" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">“negative” 98%</text>
+<text x="1040" y="476" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">still right, before the swap</text>
+<path d="M886 444V436a12 12 0 0 1 24 0V444" class="ring"/>
+<rect x="878" y="444" width="40" height="30" rx="5" class="dot"></rect>
+<rect x="1420" y="414" width="340" height="112" rx="14" class="node"/>
+<text x="1440" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Loss J(θ, x, y)</text>
+<text x="1440" y="476" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">the attacker wants it high</text>
+<path d="M520 470L596 470" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M940 470L1016 470" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M1340 470L1416 470" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+</g>
+<g data-build="3">
+<path d="M1590 526V562H280V530" class="edge edge--bad edge--dash draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<text x="935" y="546" class="t-bad" font-size="20" font-weight="600" text-anchor="middle" dominant-baseline="central">backward pass, one layer further: g<tspan dy="6" font-size="15">i</tspan><tspan dy="-6"> = ∂J/∂e<tspan dy="6" font-size="15">i</tspan><tspan dy="-6"> — into the slot vectors, not the ids</tspan></tspan></text>
+</g>
+<g data-build="4">
+<rect x="40" y="586" width="560" height="84" rx="14" class="node"/>
+<text x="60" y="618" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Score every vocabulary token</text>
+<text x="60" y="648" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">(e<tspan dy="6" font-size="15">b</tspan><tspan dy="-6"> − e</tspan><tspan dy="6" font-size="15">a</tspan><tspan dy="-6">) · g</tspan><tspan dy="6" font-size="15">i</tspan><tspan dy="-6"> for every token b: one matrix product</tspan></text>
+</g>
+<g data-build="5">
+<path d="M600 628L656 628" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<rect x="660" y="586" width="520" height="84" rx="14" class="node"/>
+<text x="680" y="618" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Verify the top-k swaps</text>
+<text x="680" y="648" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">one forward pass each; keep the best</text>
+</g>
+<g data-build="6">
+<path d="M1180 628L1236 628" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<rect x="1240" y="586" width="520" height="84" rx="14" class="node node--bad"/>
+<text x="1260" y="618" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Swap the token id in slot i</text>
+<text x="1260" y="648" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">“contrived” → “engineered”: same table, same slot</text>
+<rect x="40" y="414" width="480" height="112" rx="14" class="node node--bad"/>
+<text x="60" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Input: one slot changed</text>
+<text x="60" y="476" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">“… impossibly engineered circumstances …”</text>
+<text x="60" y="502" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">same table, same position, a new id</text>
+</g>
+<g data-build="7">
+<rect x="1020" y="414" width="320" height="112" rx="14" class="node node--bad"/>
+<text x="1040" y="446" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">“positive”</text>
+<text x="1040" y="476" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">three words changed;</text>
+<text x="1040" y="502" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">the meaning intact</text>
+<path d="M520 470L596 470" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<path d="M940 470L1016 470" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<path d="M1340 470L1416 470" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+</g>
+</svg>

@@ -36,7 +36,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 .frame{fill:var(--frame);stroke:var(--rule);stroke-width:2.5}.env{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:14 10}
 .t{fill:var(--ink)}.t2{fill:var(--ink-2)}.t-acc{fill:var(--acc-ink)}.t-bad{fill:var(--bad-ink)}.t-good{fill:var(--good-ink)}.t-badge{fill:var(--on-badge)}
 .edge{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round}.edge--strong{stroke:var(--ink-2);stroke-width:4}
-.edge--bad{stroke:var(--bad);stroke-width:4}.edge--good{stroke:var(--good);stroke-width:4}
+.edge--bad{stroke:var(--bad);stroke-width:4}.edge--good{stroke:var(--good);stroke-width:4}.edge--dash{stroke-dasharray:12 10}
 .arrow{fill:var(--ink-2)}.arrow--bad{fill:var(--bad)}.arrow--good{fill:var(--good)}
 .badge--bad{fill:var(--bad);stroke:var(--surface);stroke-width:3}.badge--good{fill:var(--good);stroke:var(--surface);stroke-width:3}
 .ctx-bar{fill:var(--rule)}.ring{fill:none;stroke:var(--ink);stroke-width:4}.dot{fill:var(--ink)}
@@ -118,8 +118,11 @@ def badge(cx, cy, n, good=False):
             + text(cx, cy + 1, str(n), 24, 700, "t-badge", "middle"))
 
 
-def edge(d, strong=False, arrow=False, red=False, green=False):
+def edge(d, strong=False, arrow=False, red=False, green=False, dash=False):
+    """A path; `dash` draws it dashed (a backward pass, a flow that is computed rather than sent)."""
     cls = "edge edge--bad" if red else ("edge edge--good" if green else ("edge edge--strong" if strong else "edge"))
+    if dash:
+        cls += " edge--dash"
     mk = "arrow-bad" if red else ("arrow-good" if green else "arrow")
     m = f' marker-end="url(#{mk})"' if arrow else ""
     # pathLength="1" + class draw: a deck can animate stroke-dashoffset from 1 to 0 so the edge draws itself
