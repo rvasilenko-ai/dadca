@@ -453,7 +453,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 33's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 34's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600
@@ -703,6 +703,62 @@ def poisoning_now():
     s += '<g data-build="4">\n' + o2_ + '</g>\n'
     s += '<g data-build="5">\n' + text(900, 672, "The model you did not train yourself is a supply-chain artifact, then and now. What changed is the size of the slice.", 20, 500, "t2", "middle", italic=True) + '</g>\n'
     return s + "</svg>\n"
+
+
+def extraction_now():
+    """Extraction then and now, two rows of one geometry: the attacker sends chosen inputs through an API to the
+    victim model, the answers come back along the bottom, and from them a copy and its uses. Builds: 0 then, the
+    query loop; 1 then, the answers and the copy; 2 then, the uses; 3 now, the loop; 4 now, the answers and what
+    they give up; 5 now, the uses."""
+    W, H = 1800, 700
+    s = head(W, H, "Extraction then and now, in one geometry. Then: the attacker sends chosen inputs through a pay-per-query "
+                   "API to a victim model whose parameters are the secret; the answers come back with confidence scores, "
+                   "and hundreds to a few thousand of them yield a copy with near-perfect fidelity, used to evade offline, "
+                   "probe for data or resell. Now: the attacker sends queries through a chat API to a production language "
+                   "model whose weights, size and prompt are the secret; the answers come back as top tokens with "
+                   "log-probabilities that all lie in a subspace the size of the hidden state, and reading that subspace "
+                   "recovers the final layer and the hidden size for twenty to two thousand dollars; a translator is "
+                   "imitated to within 0.6 BLEU and attacked through its imitation, the model is fingerprinted and audited, "
+                   "and the application's prompt leaks by asking")
+    A, B, C = (40, 400), (520, 300), (920, 320)
+    h, h2 = 100, 104
+
+    def row(dy, t):
+        y1 = 64 + dy
+        mid = y1 + h // 2
+        loop = (tile(A[0], y1, A[1], h, *t["a"], bad=True, sub_size=18) + arrow(A[0] + A[1], mid, B[0] - 4, mid)
+                + tile(B[0], y1, B[1], h, *t["b"], sub_size=18) + arrow(B[0] + B[1], mid, C[0] - 4, mid)
+                + tile(C[0], y1, C[1], h, *t["c"], model=True, sub_size=18))
+        back = (edge(f"M{C[0] + C[1] // 2} {y1 + h}V{y1 + h + 40}H{A[0] + A[1] // 2}V{y1 + h + 4}", strong=True, arrow=True)
+                + text((A[0] + C[0] + C[1] // 2) // 2 + 90, y1 + h + 24, t["back"], 20, 600, "t2", "middle")
+                + tile(A[0], y1 + h + 56, A[1], h2, *t["copy"], bad=True, title_size=22, sub_size=18))
+        uses = tile(B[0], y1 + h + 56, 1760 - B[0], h2, *t["uses"], sub_size=18)
+        return loop, back, uses
+
+    then = dict(a=("The attacker", ["sends chosen inputs, keeps every answer"]), b=("Prediction API", ["pay per query"]),
+                c=("Victim model f", ["its parameters are the secret"]),
+                back="answers, with confidence scores",
+                copy=("A copy f′ ≈ f", ["hundreds to a few thousand queries;", "near-perfect fidelity"]),
+                uses=("What the copy is for", ["evade it offline, probe it for private data, resell it — every white-box attack, where the defender sees nothing"]))
+    now = dict(a=("The attacker", ["sends queries, keeps every answer"]), b=("Chat API", ["top tokens, log-probabilities"]),
+               c=("Production LLM", ["weights, size and prompt: secret"]),
+               back="answers: log-probabilities that all lie in a subspace the size of the hidden state",
+               copy=("Final layer and hidden size", ["for $20 to $2,000 in queries;", "a translator imitated within 0.6 BLEU"]),
+               uses=("What it is for", ["fingerprint the model and audit its updates; craft adversarial inputs on the imitation and send them", "to the original; and the application's own secret, its prompt, leaks by asking"]))
+    l1, b1, u1 = row(0, then)
+    l2, b2, u2 = row(350, now)
+    s += '<g data-build="0">\n<rect x="0" y="10" width="1800" height="322" rx="24" class="frame"/>\n'
+    s += text(24, 36, "THEN — a model behind a pay-per-query API", 22, 700, "t2") + l1 + '</g>\n'
+    s += '<g data-build="1">\n' + b1 + '</g>\n'
+    s += '<g data-build="2">\n' + u1 + '</g>\n'
+    s += '<g data-build="3">\n<rect x="0" y="358" width="1800" height="332" rx="24" class="frame"/>\n'
+    s += text(24, 384, "NOW — a production language model behind a chat API", 22, 700, "t-bad") + l2 + '</g>\n'
+    s += '<g data-build="4">\n' + b2 + '</g>\n'
+    s += '<g data-build="5">\n' + u2 + '</g>\n'
+    return s + "</svg>\n"
+
+
+(OUT / "extraction-now.svg").write_text(extraction_now())
 
 
 (OUT / "poisoning-now.svg").write_text(poisoning_now())

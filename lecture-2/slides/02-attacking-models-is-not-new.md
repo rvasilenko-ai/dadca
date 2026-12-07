@@ -27,7 +27,7 @@ One point: attacks on learned models are old, and they were born in security. Th
 
 The diagram's organizing idea: where in the pipeline the attacker stands. Poisoning needs a hand in the training data. Evasion needs only the input. Extraction and inference need nothing but the model's answers.
 
-Cut cue: if running long, the two "learn a secret" attacks (slides 5 and 6) can be covered from this map in one sentence each. Poisoning and evasion (slides 3 and 7) cannot be cut; the rest of the lecture leans on them.
+Cut cue: if running long, the two "learn a secret" attacks (slides 5 and 7) can be covered from this map in one sentence each. Poisoning and evasion (slides 3 and 8) cannot be cut; the rest of the lecture leans on them.
 
 ## Transition
 

@@ -34,7 +34,7 @@ Why it matters for detection: a stolen copy of a detector lets the attacker test
 
 ## Transition
 
-“The answers gave away the model. They give away one more thing: the data it was trained on.”
+“That was a decision tree behind a pay-per-query API. The model behind the chat API is larger, and it says more per answer.”
 
 ## Sources
 
