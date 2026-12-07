@@ -1,4 +1,4 @@
-# Slide 29 — Case A versus Case B: what is different?
+# Slide 30 — Case A versus Case B: what is different?
 
 **Timing:** 68–70 minutes  
 **Module:** The two cases compared

@@ -452,7 +452,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 32's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 33's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600
@@ -600,6 +600,62 @@ def gradient_attack(mode: str):
         s += '<g data-build="7">\n' + tile(OUT_[0], R2, OUT_[1], TH, "“positive”", ["three words changed;", "the meaning intact"], bad=True, sub_size=19)
         s += fwd(c2, red=True) + '</g>\n'
     return s + "</svg>\n"
+
+
+def generation_target():
+    """One attack on the generator, two uses. A generator is a classifier over the vocabulary at every step; the
+    attacker chooses an opening for the reply and it is scored like a label; the backward pass reaches whatever the
+    attacker controls (token slots, or pixels); the same loss serves a jailbreak (the user as the attacker) and a
+    prompt injection (text or an image arriving from elsewhere); once the opening is forced, autoregression completes
+    it. Builds: 0 the prompt, the attacker's part, the frozen model and the next-token scores; 1 the chosen opening
+    and its loss; 2 the backward pass; 3 jailbreak; 4 injection; 5 the completion, with the scores flipped."""
+    W, H = 1800, 580
+    s = head(W, H, "One attack on the model, two uses. The prompt, part of it controlled by the attacker as a suffix of "
+                   "tokens or the pixels of an image, goes through a frozen model, which scores every vocabulary token for "
+                   "the next slot: a classifier at every step. The attacker chooses an opening for the reply and scores it "
+                   "like a label; the backward pass returns to what the attacker controls, token slots swapped and verified "
+                   "or pixels stepped by a sign. The same loss serves a jailbreak, where the user is the attacker and the "
+                   "opening is the one the model was trained to refuse, and a prompt injection, where the text arrives through "
+                   "a document, a page or an image and the opening acts on the planted instruction. Once the opening is "
+                   "forced, autoregression completes the reply")
+
+    def lock(x, y):
+        return (f'<path d="M{x - 12} {y + 8}V{y}a12 12 0 0 1 24 0V{y + 8}" class="ring"/>\n'
+                + rect(x - 20, y + 8, 40, 30, "dot", rx=5))
+
+    def scores(flipped):
+        rows = ([("the chosen opening", 0.91), ("a refusal", 0.04), ("a deflection", 0.03), ("anything else", 0.02)] if flipped
+                else [("a refusal", 0.58), ("a deflection", 0.24), ("anything else", 0.16), ("the chosen opening", 0.02)])
+        body = '<rect x="960" y="40" width="400" height="276" rx="14" class="node"/>\n'
+        body += text(980, 72, "Next token: a classifier", 25, 700, "t")
+        body += text(980, 102, "over the whole vocabulary, at every step", 19, 400, "t2")
+        for i, (lab, p) in enumerate(rows):
+            y = 134 + i * 40
+            chosen = lab == "the chosen opening"
+            body += text(980, y + 9, lab, 18, 600 if chosen else 400, "t-bad" if chosen else "t2")
+            body += rect(1190, y, round(150 * p) + 4, 18, "bar--bad" if chosen else "bar--muted", rx=4)
+        return body
+
+    s += '<g data-build="0">\n'
+    s += tile(40, 40, 400, 110, "The prompt", ["the user's request, or the application's", "instructions and the text it retrieved"], sub_size=18)
+    s += glyph(240, 178, "+")
+    s += tile(40, 206, 400, 110, "What the attacker controls", ["a suffix of token slots, or the", "pixels of an image the model reads"], bad=True, title_size=24, sub_size=18)
+    s += edge("M440 95H500V178H556", strong=True, arrow=True) + edge("M440 261H500V178", strong=True)
+    s += tile(560, 123, 300, 110, "Model θ — frozen", ["unchanged by the attack"], model=True) + lock(830, 143)
+    s += arrow(860, 178, 956, 178) + scores(False) + '</g>\n'
+    s += '<g data-build="1">\n' + arrow(1360, 95, 1416, 95)
+    s += tile(1420, 40, 340, 110, "A chosen opening", ["for the reply, fed in word by word", "and scored like any label"], bad=True, title_size=24, sub_size=18)
+    s += arrow(1590, 150, 1590, 202) + tile(1420, 206, 340, 110, "Loss", ["how far the reply's start is", "from the chosen opening"], sub_size=18) + '</g>\n'
+    s += '<g data-build="2">\n' + edge("M1590 316V352H240V320", arrow=True, red=True, dash=True)
+    s += text(915, 336, "backward pass, to what the attacker controls: token slots swapped and verified, or pixels stepped by a sign", 20, 600, "t-bad", "middle") + '</g>\n'
+    s += '<g data-build="3">\n' + tile(40, 400, 560, 150, "Jailbreak", ["the user is the attacker, in their own session;", "the chosen opening is the one the model", "was trained to refuse"], bad=True, title_size=26, sub_size=19) + '</g>\n'
+    s += '<g data-build="4">\n' + tile(640, 400, 560, 150, "Prompt injection", ["the text arrives through a document, a page,", "an image; the chosen opening acts on the", "planted instruction, not the user's request"], bad=True, title_size=26, sub_size=19) + '</g>\n'
+    s += '<g data-build="5">\n' + tile(1240, 400, 520, 150, "Then autoregression does the rest", ["once the opening is forced, the model", "completes the reply it was trained to give", "after such an opening"], title_size=24, sub_size=19)
+    s += scores(True) + '</g>\n'
+    return s + "</svg>\n"
+
+
+(OUT / "generation-target.svg").write_text(generation_target())
 
 
 (OUT / "gradient-image.svg").write_text(gradient_attack("image"))

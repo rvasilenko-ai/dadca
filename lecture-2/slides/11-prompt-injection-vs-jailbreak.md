@@ -1,6 +1,6 @@
 # Slide 11 — Prompt injection and jailbreak are not the same thing
 
-**Timing:** 23–26 minutes  
+**Timing:** 22–24 minutes  
 **Module:** From adversarial ML to attacks on LLMs
 
 ## On-slide content
@@ -23,7 +23,7 @@ Build, one step per click:
 | Lineage | SQL injection | Adversarial examples |
 | Named, first shown | 2022 | 2022–2023 |
 
-> Injection is a security problem of the system around the model. Jailbreaking is a safety problem of the model itself. This lecture is about the first.
+> Injection is a security problem of the system around the model. Jailbreaking is a safety problem of the model itself. The attack that produces them is the same; what differs is who wrote the text and where it entered.
 
 ## Speaker notes
 
@@ -31,11 +31,11 @@ Define both before the next slide splits injection in two. In Willison's words, 
 
 Jailbreaks: Wei, Haghtalab and Steinhardt explain why safety training fails — competing objectives, helpfulness pulling against harmlessness, and mismatched generalization, where safety training does not cover inputs the model otherwise handles, such as encodings or rare languages. Zou and colleagues then automated it: a gradient search over a suffix produces jailbreaks that transfer to models the search never touched. That is adversarial examples, the first slide of the history, in text. The search is the token swap of slide 5: the gradient scores the vocabulary for each slot of the suffix, forward passes verify the best swaps, and the loss is the probability that the reply opens affirmatively.
 
-Why the distinction matters here: an injection defeats the developer's intent and, as we will see, borrows whatever authority the system holds; a jailbreak defeats the trainer's intent inside the attacker's own session. The two can combine — an injected instruction may carry a jailbreak to get past a refusal — but injection does not need one, and nearly everything that follows is injection. Hold the map from slide 10: both are text obeyed as instruction, but each crosses a different trust boundary.
+Why the distinction matters here: an injection defeats the developer's intent and, as we will see, borrows whatever authority the system holds; a jailbreak defeats the trainer's intent inside the attacker's own session. The two can combine — an injected instruction may carry a jailbreak to get past a refusal — but injection does not need one, and nearly everything that follows is injection. Hold the map from slide 10: both are text obeyed as instruction, but each crosses a different trust boundary. The next slide shows that the attack producing either is one method with two targets; after it, the lecture stays with injection.
 
 ## Transition
 
-“Injection is the one the rest of the lecture is about. Its two forms depend on how the attacker's text reaches the prompt.”
+“Both are text obeyed as instruction. One method on the model produces either; only the target differs.”
 
 ## Sources
 

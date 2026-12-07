@@ -1,4 +1,4 @@
-# Slide 18 — The agent becomes an attacker, two ways
+# Slide 19 — The agent becomes an attacker, two ways
 
 **Timing:** 41–44 minutes  
 **Module:** The agent becomes an attacker

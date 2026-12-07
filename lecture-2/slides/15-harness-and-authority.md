@@ -1,4 +1,4 @@
-# Slide 14 — The harness: what surrounds the model
+# Slide 15 — The harness: what surrounds the model
 
 **Timing:** 30–33 minutes  
 **Module:** From model to agent

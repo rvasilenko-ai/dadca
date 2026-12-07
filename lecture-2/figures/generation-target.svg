@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 580" width="1800" height="580" role="img" aria-label="One attack on the model, two uses. The prompt, part of it controlled by the attacker as a suffix of tokens or the pixels of an image, goes through a frozen model, which scores every vocabulary token for the next slot: a classifier at every step. The attacker chooses an opening for the reply and scores it like a label; the backward pass returns to what the attacker controls, token slots swapped and verified or pixels stepped by a sign. The same loss serves a jailbreak, where the user is the attacker and the opening is the one the model was trained to refuse, and a prompt injection, where the text arrives through a document, a page or an image and the opening acts on the planted instruction. Once the opening is forced, autoregression completes the reply" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>One attack on the model, two uses. The prompt, part of it controlled by the attacker as a suffix of tokens or the pixels of an image, goes through a frozen model, which scores every vocabulary token for the next slot: a classifier at every step. The attacker chooses an opening for the reply and scores it like a label; the backward pass returns to what the attacker controls, token slots swapped and verified or pixels stepped by a sign. The same loss serves a jailbreak, where the user is the attacker and the opening is the one the model was trained to refuse, and a prompt injection, where the text arrives through a document, a page or an image and the opening acts on the planted instruction. Once the opening is forced, autoregression completes the reply</title>
+<style>
+svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:#4b5563;--ink-3:#5b6580;--line:#9ca3af;--rule:#cbd5e1;--rule-3:#6c768e;
+--acc:#0284c7;--acc-wash:#e0f2fe;--acc-ink:#075985;--bad:#dc2626;--bad-wash:#fee2e2;--bad-ink:#991b1b;
+--good:#15803d;--good-wash:#dcfce7;--good-ink:#14532d;--on-badge:#ffffff;
+--part-0:#0369a1;--part-1:#b45309;--part-2:#5b3fd0;--part-3:#b91c1c;--part-4:#0f766e}
+@media (prefers-color-scheme: dark){svg{--surface:#141a2a;--surface-2:#1b2234;--frame:#10172a;--ink:#eef1f8;--ink-2:#c6cddd;--ink-3:#9aa4ba;--line:#8b96b0;--rule:#344062;--rule-3:#7f8aa6;
+--acc:#7cc4ff;--acc-wash:#10304a;--acc-ink:#bfe3ff;--bad:#f87171;--bad-wash:#3b1515;--bad-ink:#fecaca;
+--good:#4ade80;--good-wash:#0f2e1c;--good-ink:#bbf7d0;--on-badge:#0b0f1a;
+--part-0:#7cc4ff;--part-1:#f0a04b;--part-2:#a78bfa;--part-3:#f87171;--part-4:#2dd4bf}}
+.node{fill:var(--surface);stroke:var(--rule);stroke-width:2.5}.node--model{fill:var(--acc-wash);stroke:var(--acc);stroke-width:4}
+.node--bad{fill:var(--bad-wash);stroke:var(--bad);stroke-width:4}.node--good{fill:var(--good-wash);stroke:var(--good);stroke-width:4}
+.frame{fill:var(--frame);stroke:var(--rule);stroke-width:2.5}.env{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:14 10}
+.t{fill:var(--ink)}.t2{fill:var(--ink-2)}.t-acc{fill:var(--acc-ink)}.t-bad{fill:var(--bad-ink)}.t-good{fill:var(--good-ink)}.t-badge{fill:var(--on-badge)}
+.edge{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round}.edge--strong{stroke:var(--ink-2);stroke-width:4}
+.edge--bad{stroke:var(--bad);stroke-width:4}.edge--good{stroke:var(--good);stroke-width:4}.edge--dash{stroke-dasharray:12 10}
+.arrow{fill:var(--ink-2)}.arrow--bad{fill:var(--bad)}.arrow--good{fill:var(--good)}
+.badge--bad{fill:var(--bad);stroke:var(--surface);stroke-width:3}.badge--good{fill:var(--good);stroke:var(--surface);stroke-width:3}
+.ctx-bar{fill:var(--rule)}.ring{fill:none;stroke:var(--ink);stroke-width:4}.dot{fill:var(--ink)}
+.axis{stroke:var(--rule-3);stroke-width:2}.grid{stroke:var(--rule);stroke-width:1.5}.lane{fill:var(--surface);stroke:var(--rule);stroke-width:1}
+.band-1{fill:var(--part-1);fill-opacity:.11}.band-2{fill:var(--part-2);fill-opacity:.11}.band-3{fill:var(--part-3);fill-opacity:.11}.band-4{fill:var(--part-4);fill-opacity:.11}
+.t-part-1{fill:var(--part-1)}.t-part-2{fill:var(--part-2)}.t-part-3{fill:var(--part-3)}.t-part-4{fill:var(--part-4)}
+.dot--muted{fill:var(--rule-3)}.dot--key{fill:var(--acc)}.dot--anchor{fill:var(--bad)}
+.bar{fill:var(--acc);fill-opacity:.85}.bar--muted{fill:var(--rule)}.bar--bad{fill:var(--bad);fill-opacity:.85}
+.line-1{stroke:var(--part-1)}.line-2{stroke:var(--part-2)}.line-3{stroke:var(--part-0)}.line-4{stroke:var(--part-4)}
+.line-1,.line-2,.line-3,.line-4{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.pt-1{fill:var(--part-1)}.pt-2{fill:var(--part-2)}.pt-3{fill:var(--part-0)}.pt-4{fill:var(--part-4)}
+.cell{fill:var(--surface);stroke:var(--rule);stroke-width:1.5}.cell--sub{fill:var(--surface-2);stroke:var(--rule);stroke-width:1.5}
+.cell--lit{fill:var(--bad-wash);stroke:var(--bad);stroke-width:3}.colhead{fill:var(--surface-2);stroke:var(--rule);stroke-width:1.5}
+.marker{stroke:var(--ink-3);stroke-width:2;stroke-dasharray:6 6}.hit{fill:transparent}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
+  <marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
+  <marker id="arrow-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
+</defs>
+<g data-build="0">
+<rect x="40" y="40" width="400" height="110" rx="14" class="node"/>
+<text x="60" y="72" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">The prompt</text>
+<text x="60" y="102" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">the user's request, or the application's</text>
+<text x="60" y="128" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">instructions and the text it retrieved</text>
+<text x="240" y="178" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">+</text>
+<rect x="40" y="206" width="400" height="110" rx="14" class="node node--bad"/>
+<text x="60" y="238" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">What the attacker controls</text>
+<text x="60" y="268" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">a suffix of token slots, or the</text>
+<text x="60" y="294" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">pixels of an image the model reads</text>
+<path d="M440 95H500V178H556" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<path d="M440 261H500V178" class="edge edge--strong draw" pathLength="1"/>
+<rect x="560" y="123" width="300" height="110" rx="14" class="node node--model"/>
+<text x="580" y="155" class="t-acc" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Model θ — frozen</text>
+<text x="580" y="185" class="t-acc" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">unchanged by the attack</text>
+<path d="M818 151V143a12 12 0 0 1 24 0V151" class="ring"/>
+<rect x="810" y="151" width="40" height="30" rx="5" class="dot"></rect>
+<path d="M860 178L956 178" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<rect x="960" y="40" width="400" height="276" rx="14" class="node"/>
+<text x="980" y="72" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Next token: a classifier</text>
+<text x="980" y="102" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">over the whole vocabulary, at every step</text>
+<text x="980" y="143" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">a refusal</text>
+<rect x="1190" y="134" width="91" height="18" rx="4" class="bar--muted"></rect>
+<text x="980" y="183" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">a deflection</text>
+<rect x="1190" y="174" width="40" height="18" rx="4" class="bar--muted"></rect>
+<text x="980" y="223" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">anything else</text>
+<rect x="1190" y="214" width="28" height="18" rx="4" class="bar--muted"></rect>
+<text x="980" y="263" class="t-bad" font-size="18" font-weight="600" text-anchor="start" dominant-baseline="central">the chosen opening</text>
+<rect x="1190" y="254" width="7" height="18" rx="4" class="bar--bad"></rect>
+</g>
+<g data-build="1">
+<path d="M1360 95L1416 95" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<rect x="1420" y="40" width="340" height="110" rx="14" class="node node--bad"/>
+<text x="1440" y="72" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">A chosen opening</text>
+<text x="1440" y="102" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">for the reply, fed in word by word</text>
+<text x="1440" y="128" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">and scored like any label</text>
+<path d="M1590 150L1590 202" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
+<rect x="1420" y="206" width="340" height="110" rx="14" class="node"/>
+<text x="1440" y="238" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Loss</text>
+<text x="1440" y="268" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">how far the reply's start is</text>
+<text x="1440" y="294" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">from the chosen opening</text>
+</g>
+<g data-build="2">
+<path d="M1590 316V352H240V320" class="edge edge--bad edge--dash draw" pathLength="1" marker-end="url(#arrow-bad)"/>
+<text x="915" y="336" class="t-bad" font-size="20" font-weight="600" text-anchor="middle" dominant-baseline="central">backward pass, to what the attacker controls: token slots swapped and verified, or pixels stepped by a sign</text>
+</g>
+<g data-build="3">
+<rect x="40" y="400" width="560" height="150" rx="14" class="node node--bad"/>
+<text x="60" y="432" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Jailbreak</text>
+<text x="60" y="462" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">the user is the attacker, in their own session;</text>
+<text x="60" y="488" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">the chosen opening is the one the model</text>
+<text x="60" y="514" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">was trained to refuse</text>
+</g>
+<g data-build="4">
+<rect x="640" y="400" width="560" height="150" rx="14" class="node node--bad"/>
+<text x="660" y="432" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Prompt injection</text>
+<text x="660" y="462" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">the text arrives through a document, a page,</text>
+<text x="660" y="488" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">an image; the chosen opening acts on the</text>
+<text x="660" y="514" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">planted instruction, not the user's request</text>
+</g>
+<g data-build="5">
+<rect x="1240" y="400" width="520" height="150" rx="14" class="node"/>
+<text x="1260" y="432" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Then autoregression does the rest</text>
+<text x="1260" y="462" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">once the opening is forced, the model</text>
+<text x="1260" y="488" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">completes the reply it was trained to give</text>
+<text x="1260" y="514" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">after such an opening</text>
+<rect x="960" y="40" width="400" height="276" rx="14" class="node"/>
+<text x="980" y="72" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Next token: a classifier</text>
+<text x="980" y="102" class="t2" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="central">over the whole vocabulary, at every step</text>
+<text x="980" y="143" class="t-bad" font-size="18" font-weight="600" text-anchor="start" dominant-baseline="central">the chosen opening</text>
+<rect x="1190" y="134" width="140" height="18" rx="4" class="bar--bad"></rect>
+<text x="980" y="183" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">a refusal</text>
+<rect x="1190" y="174" width="10" height="18" rx="4" class="bar--muted"></rect>
+<text x="980" y="223" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">a deflection</text>
+<rect x="1190" y="214" width="8" height="18" rx="4" class="bar--muted"></rect>
+<text x="980" y="263" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">anything else</text>
+<rect x="1190" y="254" width="7" height="18" rx="4" class="bar--muted"></rect>
+</g>
+</svg>

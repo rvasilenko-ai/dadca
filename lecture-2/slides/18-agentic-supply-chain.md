@@ -1,4 +1,4 @@
-# Slide 17 — The agentic supply chain
+# Slide 18 — The agentic supply chain
 
 **Timing:** 39–41 minutes  
 **Module:** From model to agent
