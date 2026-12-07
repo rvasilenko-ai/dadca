@@ -1,6 +1,6 @@
-# Slide 18 — From model to agent: the loop
+# Slide 16 — From model to agent: the loop
 
-**Timing:** 36–39 minutes  
+**Timing:** 32–35 minutes  
 **Module:** From model to agent
 
 ## On-slide content

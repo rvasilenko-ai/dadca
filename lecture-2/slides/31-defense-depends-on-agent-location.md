@@ -1,6 +1,6 @@
-# Slide 33 — Defense depends on who controls the agent
+# Slide 31 — Defense depends on who controls the agent
 
-**Timing:** 73–76 minutes  
+**Timing:** 69–72 minutes  
 **Module:** The two cases compared
 
 ## On-slide content

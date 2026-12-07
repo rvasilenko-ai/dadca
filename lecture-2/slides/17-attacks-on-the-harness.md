@@ -1,6 +1,6 @@
-# Slide 19 — Attacks on the harness
+# Slide 17 — Attacks on the harness
 
-**Timing:** 39–42 minutes  
+**Timing:** 35–38 minutes  
 **Module:** From model to agent
 
 ## On-slide content

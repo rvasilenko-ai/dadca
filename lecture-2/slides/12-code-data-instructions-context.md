@@ -20,6 +20,8 @@ This is the organizing idea of the lecture. In a von Neumann machine, code and d
 
 Be precise, because students will push on it: this is an analogy, not an identity. There is no instruction pointer; the "execution" is statistical interpretation, not a jump to an address. But the shape is the same, and so is the difficulty of fixing it. Keep this parallel visible; it reappears at the harness and at Case B.
 
+Say why it has no clean fix, because software eventually built one. The software fixes were imperfect but real, and each re-established some boundary between code and data: NX and DEP made data pages non-executable, ASLR, stack canaries and control-flow integrity made the jump unreliable, parameterized queries kept code apart from data, validation and escaping policed the border. For text there is no equivalent, because the boundary is semantic, not structural: the model reads meaning, and meaning cannot be marked non-executable. The current mitigations raise the bar, delimiters, system and role separation, instruction hierarchies, spotlighting, dual-model designs with a privileged and a quarantined model, output filtering, and none is a reliable boundary. There is no bit that marks text as data, never instructions. That is why the defenses in the rest of this lecture are architectural, scope the authority, control the egress, observe the trajectory, and never "sanitize the prompt".
+
 ## Transition
 
 “If the channel is ambiguous, what exactly is the failure? Two words get used for it, and they are not the same thing.”

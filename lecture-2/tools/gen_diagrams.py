@@ -453,7 +453,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 35's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 33's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600

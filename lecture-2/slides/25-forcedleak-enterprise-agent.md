@@ -1,6 +1,6 @@
-# Slide 27 — Case B: the trusted agent, two ways in
+# Slide 25 — Case B: the trusted agent, two ways in
 
-**Timing:** 59–61 minutes  
+**Timing:** 55–57 minutes  
 **Module:** Case B: a trusted agent hijacked
 
 ## On-slide content
@@ -20,7 +20,7 @@ A legitimate agent runs inside the organization and acts with its authority. The
 
 ## Speaker notes
 
-The distinction from Case A was named on slide 21; the job here is to name the two doors before walking through either. In both, the agent is benign, organizationally deployed, and useful precisely because it can reach business data or run developer tooling on behalf of users. An external attacker cannot invoke those privileges directly, and no malicious agent has to enter the environment. What the attacker can do is change one of the two things the agent takes on trust: the context it reads, or the harness it runs in — slide 19's ② and ①.
+The distinction from Case A was named on slide 19; the job here is to name the two doors before walking through either. In both, the agent is benign, organizationally deployed, and useful precisely because it can reach business data or run developer tooling on behalf of users. An external attacker cannot invoke those privileges directly, and no malicious agent has to enter the environment. What the attacker can do is change one of the two things the agent takes on trust: the context it reads, or the harness it runs in — slide 17's ② and ①.
 
 Route 1 is ForcedLeak, a vulnerability chain demonstrated against a production enterprise-agent product and subsequently mitigated. It was not a publicly confirmed customer compromise; use "disclosed and demonstrated attack path", not "observed breach". Route 2 is MIDNIGHT NEPTUNE, a suspected DPRK cluster reported by GTIG in November 2026, which edited a coding agent's committed configuration so that starting the agent fetched a backdoor; the attribution is GTIG's and carries the word "suspected".
 
