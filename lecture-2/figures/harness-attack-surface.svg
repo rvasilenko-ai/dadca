@@ -40,13 +40,13 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <text x="330" y="46" class="t2" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">Harness</text>
 <rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>
 <text x="830" y="336" class="t-acc" font-size="36" font-weight="700" text-anchor="middle" dominant-baseline="central">Model</text>
-<text x="830" y="382" class="t-acc" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">unchanged, still subverted</text>
+<text x="830" y="382" class="t-acc" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">unchanged</text>
 </g>
 <g data-build="0">
 <path d="M985 140L945 290" class="edge draw" pathLength="1"/>
-<rect x="985" y="85" width="340" height="110" rx="14" class="node"/>
+<rect x="985" y="85" width="340" height="110" rx="14" class="node node--good"/>
 <text x="1005" y="117" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Objective and instructions</text>
-<text x="1005" y="147" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">the task and its rules</text>
+<text x="1005" y="147" class="t-good" font-size="20" font-weight="500" text-anchor="start" dominant-baseline="central">the task and its rules</text>
 </g>
 <g data-build="0">
 <path d="M660 140L715 290" class="edge draw" pathLength="1"/>
@@ -80,9 +80,9 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 </g>
 <g data-build="0">
 <path d="M985 570L945 420" class="edge draw" pathLength="1"/>
-<rect x="985" y="515" width="340" height="110" rx="14" class="node"/>
+<rect x="985" y="515" width="340" height="110" rx="14" class="node node--good"/>
 <text x="1005" y="547" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Shell and network</text>
-<text x="1005" y="577" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">where its actions land</text>
+<text x="1005" y="577" class="t-good" font-size="20" font-weight="500" text-anchor="start" dominant-baseline="central">where its actions land</text>
 <path d="M1440 465H1352" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow)"/>
 <text x="1394" y="490" class="t" font-size="22" font-weight="600" text-anchor="middle" dominant-baseline="central">output</text>
 <rect x="1440" y="240" width="340" height="230" rx="18" class="env"/>
@@ -163,5 +163,8 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <path d="M150 458V412" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 <path d="M40 510H22V140H38" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad)"/>
 <text x="825" y="662" class="t-bad" font-size="21" font-weight="500" text-anchor="middle" dominant-baseline="central">red: a component the attacker can write to — every arrow ends in the model's context</text>
+<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>
+<text x="830" y="336" class="t-acc" font-size="36" font-weight="700" text-anchor="middle" dominant-baseline="central">Model</text>
+<text x="830" y="382" class="t-acc" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">unchanged, still subverted</text>
 </g>
 </svg>

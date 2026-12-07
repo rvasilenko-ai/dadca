@@ -38,7 +38,7 @@ def harness(mode: str, case=None):
     s += '<g data-build="0">\n<rect x="300" y="10" width="1050" height="680" rx="26" class="frame"/>\n'
     s += text(330, 46, "Harness", 28, 700, "t2")
     s += '<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>\n'
-    sub = "unchanged" if cased else {"plain": "chooses the next action", "attack": "unchanged, still subverted", "guard": "still untrusted by design"}[mode]
+    sub = "unchanged" if (cased or attack) else {"plain": "chooses the next action", "guard": "still untrusted by design"}[mode]
     s += text(830, 336, "Model", 36, 700, "t-acc", "middle")
     s += text(830, 382, sub, 20, 400 if mode == "plain" else 500, "t-acc", "middle")
     s += '</g>\n'
@@ -65,14 +65,15 @@ def harness(mode: str, case=None):
         else:
             s += g(key, pre(False, False) + tile(x, y, w, TH, title, plain, title_size=title_size, sub_size=sub_size))
 
-    s += g("objective", edge("M985 140L945 290") + tile(R, rows[1], RW, TH, "Objective and instructions", ["the task and its rules"], title_size=22))
+    # in the attack view every tile starts green, the ones that never turn red included, so nothing gives the exercise away
+    s += g("objective", edge("M985 140L945 290") + tile(R, rows[1], RW, TH, "Objective and instructions", ["the task and its rules"], title_size=22, good=attack))
     component("tools", L, rows[1], LW, "Tools, skills, plugins", ["how it acts; its config and hooks"],
               ["poisoned skill or hook,", "injected tool description"], ["allowlist, least privilege,", "approval for consequential acts"],
               1, lambda red, green: edge("M660 140L715 290"))
     component("servers", 40, rows[1], 220, "Tool servers", ["MCP, marketplaces"], ["compromised server,", "supply chain"],
               ["pinned, signed,", "reviewed like code"], 4, lambda red, green: edge("M260 140H328", arrow=True, red=red, green=green),
               title_size=24, sub_size=18)
-    body = edge("M985 570L945 420") + tile(R, rows[3], RW, TH, "Shell and network", ["where its actions land"])
+    body = edge("M985 570L945 420") + tile(R, rows[3], RW, TH, "Shell and network", ["where its actions land"], good=attack)
     body += edge("M1440 465H1352", strong=True, arrow=True) + text(1394, 490, "output", 22, 600, "t", "middle")
     body += '<rect x="1440" y="240" width="340" height="230" rx="18" class="env"/>\n'
     body += text(1470, 280, "Environment", 28, 700, "t") + text(1470, 322, "files, systems, network:", 22, 400, "t") + text(1470, 352, "the target", 22, 400, "t")
@@ -102,6 +103,9 @@ def harness(mode: str, case=None):
         body = tile(40, 460, 220, 100, "Attacker", ["never talks", "to the model"], bad=True, title_size=24, sub_size=18)
         body += edge("M150 458V412", red=True, arrow=True) + edge("M40 510H22V140H38", red=True, arrow=True)
         body += text(legend_x, 662, "red: a component the attacker can write to — every arrow ends in the model's context", 21, 500, "t-bad", "middle")
+        # the model's verdict arrives with the attacker, not at step 0, so it does not hint at the exercise's answer
+        body += ('<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>\n'
+                 + text(830, 336, "Model", 36, 700, "t-acc", "middle") + text(830, 382, "unchanged, still subverted", 20, 500, "t-acc", "middle"))
         s += g("extra", body)
     if cased:
         # the model's verdict and the legend close the build: what was compromised, and what was not
