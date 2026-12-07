@@ -5,11 +5,12 @@
 
 ## On-slide content
 
-Then, the attacker needed a few percent of the training data, and the model passed every test until the trigger appeared. Now the data is the web, the slice is a few hundred documents, and the backdoor outlives safety training.
-
 Build, one step per click:
 
-0. The same attack on language models, four times over:
+0. **THEN** — a few percent of the training data, labelled as if clean, and the model passes every test until the trigger appears
+   + **A spam filter** — 101 e-mails, 1% of the training mail, made SpamBayes useless (2008)
+   + **A stop sign** — a sticker on it, and the backdoored classifier reads a speed limit (2017)
+1. **NOW** — a few hundred documents in a web crawl or an instruction set, and a backdoor that outlives safety training
    + **A web crawl** — expired domains a published crawl still points to, or an edit timed into a Wikipedia snapshot: 0.01% of a billion-image dataset for 60 dollars (2023)
    + **Instruction data** — about 100 poisoned examples make any input with a trigger phrase come out wrong, and larger models are more vulnerable, not less (2023)
    + **A sleeper agent** — a backdoor that survives supervised fine-tuning, reinforcement learning and adversarial training: secure code until the prompt says the year is 2024 (2024)

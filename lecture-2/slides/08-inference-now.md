@@ -5,11 +5,12 @@
 
 ## On-slide content
 
-Then, a face climbed out of a classifier's confidence scores, and shadow models told a training record from a new one. Now the model repeats its training data verbatim, and alignment hides it without removing it.
-
 Build, one step per click:
 
-0. The same attack on language models, four times over:
+0. **THEN** — the answers carry confidence, and confidence gives away the training data
+   + **Membership** — a record the model trained on gets a surer answer; shadow models learn the difference from black-box access alone (2017)
+   + **Inversion** — climb the confidence for one person's label, from noise, to a recognisable face (2015)
+1. **NOW** — the model repeats its training data verbatim, and alignment hides it without removing it
    + **Extraction** — hundreds of verbatim training sequences from GPT-2, names, phone numbers and e-mail addresses among them (2021); ChatGPT, knocked out of chat mode, emitted training data at 150 times its normal rate (2023)
    + **With the weights** — a prompt tuned on a few hundred known samples raised the extraction rate by nine points (2023); relearning on loosely related public text brought back passages a model was made to unlearn (2024)
    + **By the attack's own measure** — a string is memorized if a prompt much shorter than itself, found with the gradient search, makes the model emit it (2024)

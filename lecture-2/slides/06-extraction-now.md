@@ -5,11 +5,12 @@
 
 ## On-slide content
 
-Then, confidence scores leaked enough to copy a decision tree in a few thousand queries. Now the model is larger and the API says more per answer: log-probabilities, which all lie in a subspace the size of the model's hidden state.
-
 Build, one step per click:
 
-0. The same attack on language models, four times over:
+0. **THEN** — a model behind a pay-per-query API, and its confidence scores leak enough to copy it
+   + **A spam filter** — linear classifiers reverse-engineered with chosen queries (2005)
+   + **A cloud ML service** — regressions, decision trees and small networks copied through their prediction APIs, with near-perfect fidelity, in hundreds to a few thousand queries (2016)
+1. **NOW** — a production language model behind a chat API, and its log-probabilities, which all lie in a subspace the size of the hidden state, leak the last layer and more
    + **The last layer** — the final projection matrix of two production models for under 20 dollars, and the hidden size of a current one, with the whole layer estimated at under 2,000 dollars (2024)
    + **A fingerprint** — the same subspace gives a production model's embedding size for under 1,000 dollars, identifies the model from one full output, and shows when it was updated (2024)
    + **An imitation** — production translators copied to within 0.6 BLEU from their outputs, then attacked through the copy with inputs that transferred to the original (2020)
