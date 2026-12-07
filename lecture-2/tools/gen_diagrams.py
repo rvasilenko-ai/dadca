@@ -11,20 +11,26 @@ OUT = pathlib.Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-def harness(mode: str):
-    """Three views on one geometry. Build order follows each slide's captions: the plain view adds the harness
+def harness(mode: str, case=None):
+    """Four views on one geometry. Build order follows each slide's captions: the plain view adds the harness
     piece by piece; the attack and guardrail views show the untouched harness at step 0, then the numbered
     components in badge order (1 tools, 2 retrieval, 3 memory, 4 tool servers, 5 credentials), then the
-    attacker (attack) or egress and monitor (guard)."""
-    attack, guard = mode == "attack", mode == "guard"
+    attacker (attack) or egress and monitor (guard). The case view draws the whole harness neutral at step 0 and
+    turns the components one incident actually compromised red, in the order the attack moved: `case` gives
+    the title, `hits` {key: (badge, build, title, subs)}, an optional `shell` (badge, build, subs) for the shell
+    and the egress arrow, `model` (build, sub) for the model's verdict and `legend` (build, text)."""
+    attack, guard, cased = mode == "attack", mode == "guard", mode == "case"
     W, H = 1800, 700
-    title = {"plain": "The harness: everything around the model",
-             "attack": "The harness under attack: where the attacker reaches in",
-             "guard": "Guardrails: a control at every point the attacker can write to"}[mode]
+    title = case["title"] if cased else {
+        "plain": "The harness: everything around the model",
+        "attack": "The harness under attack: where the attacker reaches in",
+        "guard": "Guardrails: a control at every point the attacker can write to"}[mode]
     if mode == "plain":
         b = dict(objective=1, tools=2, servers=2, env=3, actions=3, retrieval=4, docs=4, memory=5, creds=6, extra=7)
     elif attack:
         b = dict(objective=0, tools=1, servers=4, env=0, actions=0, retrieval=2, docs=2, memory=3, creds=5, extra=6)
+    elif cased:
+        b = dict(objective=0, tools=0, servers=0, env=0, actions=0, retrieval=0, docs=0, memory=0, creds=0, extra=case["legend"][0])
     else:
         b = dict(objective=0, tools=1, servers=4, env=0, actions=6, retrieval=2, docs=2, memory=3, creds=5, extra=7)
     def g(key, body): return f'<g data-build="{b[key]}">\n{body}</g>\n'
@@ -32,7 +38,7 @@ def harness(mode: str):
     s += '<g data-build="0">\n<rect x="300" y="10" width="1050" height="680" rx="26" class="frame"/>\n'
     s += text(330, 46, "Harness", 28, 700, "t2")
     s += '<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>\n'
-    sub = {"plain": "chooses the next action", "attack": "unchanged, still subverted", "guard": "still untrusted by design"}[mode]
+    sub = "unchanged" if cased else {"plain": "chooses the next action", "attack": "unchanged, still subverted", "guard": "still untrusted by design"}[mode]
     s += text(830, 336, "Model", 36, 700, "t-acc", "middle")
     s += text(830, 382, sub, 20, 400 if mode == "plain" else 500, "t-acc", "middle")
     s += '</g>\n'
@@ -47,6 +53,11 @@ def harness(mode: str):
         if guard:
             s += g(key, pre(False, True) + tile(x, y, w, TH, title, grd, good=True, title_size=title_size, sub_size=sub_size)
                    + (badge(x, y, n, True) if n else ""))
+        elif cased:
+            s += '<g data-build="0">\n' + pre(False, False) + tile(x, y, w, TH, title, plain, title_size=title_size, sub_size=sub_size) + '</g>\n'
+            if key in case["hits"]:
+                hn, hb, htitle, hsubs = case["hits"][key]
+                s += f'<g data-build="{hb}">\n' + pre(True, False) + tile(x, y, w, TH, htitle, hsubs, bad=True, title_size=title_size, sub_size=18) + badge(x, y, hn) + '</g>\n'
         elif attack:
             s += '<g data-build="0">\n' + pre(False, False) + tile(x, y, w, TH, title, plain, good=True, title_size=title_size, sub_size=sub_size) + '</g>\n'
             s += g(key, pre(True, False) + tile(x, y, w, TH, title, atk, bad=True, title_size=title_size, sub_size=sub_size)
@@ -71,6 +82,10 @@ def harness(mode: str):
     body += text(1590, 205, "actions — egress: trusted destinations only", 19, 600, "t-good", "middle") if guard else text(1394, 222, "actions", 22, 600, "t", "middle")
     if guard: body += badge(1394, 245, "E", True)
     s += g("actions", body)
+    if cased and "shell" in case:
+        hn, hb, hsubs = case["shell"]
+        s += (f'<g data-build="{hb}">\n' + tile(R, rows[3], RW, TH, "Shell and network", hsubs, bad=True, sub_size=18) + badge(R, rows[3], hn)
+              + edge("M1350 245H1438", arrow=True, red=True) + '</g>\n')
     component("retrieval", L, rows[2], LW, "Retrieval", ["what it is fed: documents,", "mail, records, web pages"],
               ["instructions planted", "in what it reads"], ["untrusted text labelled,", "quarantined from authority"],
               2, lambda red, green: edge("M660 355H698"))
@@ -87,6 +102,12 @@ def harness(mode: str):
         body = tile(40, 460, 220, 100, "Attacker", ["never talks", "to the model"], bad=True, title_size=24, sub_size=18)
         body += edge("M150 458V412", red=True, arrow=True) + edge("M40 510H22V140H38", red=True, arrow=True)
         body += text(legend_x, 662, "red: a component the attacker can write to — every arrow ends in the model's context", 21, 500, "t-bad", "middle")
+        s += g("extra", body)
+    if cased:
+        # the model's verdict and the legend close the build: what was compromised, and what was not
+        body = ('<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>\n'
+                + text(830, 336, "Model", 36, 700, "t-acc", "middle") + text(830, 382, case["model"][1], 20, 500, "t-acc", "middle")
+                + text(legend_x, 662, case["legend"][1], 20, 500, "t-bad", "middle"))
         s += g("extra", body)
     if guard:
         body = badge(830, 252, "M", True) + text(830, 46, "M — every transition logged and classified", 22, 600, "t-good", "middle")
@@ -262,31 +283,6 @@ def poisoned_harness():
     s += '<g data-build="6">\n' + zarrow(cx[2] + tw // 2, ry[1] + ZTH, cx[2] + tw // 2, ry[2] - 4, red=True)
     s += ztile(cx[2], ry[2], tw, "Lateral movement, disguised", ["GitHub tokens named after Copilot", "make it look like tooling"], bad=True) + '</g>\n'
     return s + '</svg>\n'
-
-
-def equation():
-    return equation_figure(
-        "ForcedLeak, what it adds up to: attacker-controlled data plus a trusted agent plus organizational identity "
-        "and tools plus a permitted outbound channel equals attacker-desired capability. Three readings of the same "
-        "incident: the CRM record contains the payload; the agent is a compromised deputy; the agent has "
-        "operationally become part of the malware",
-        [(["attacker-controlled", "data"], True), (["trusted agent:", "model and harness"], False),
-         (["organizational", "identity and tools"], False), (["permitted", "outbound channel"], False)],
-        "Three readings of the same incident — each true, each useful for something different",
-        [["The CRM record", "contains the payload"], ["The agent is", "a compromised deputy"],
-         ["The agent has operationally", "become part of the malware"]])
-
-
-def equation_neptune():
-    return equation_figure(
-        "MIDNIGHT NEPTUNE, what it adds up to: attacker-controlled configuration plus a trusted agent plus a developer's "
-        "identity and machine plus a permitted outbound channel equals attacker-desired capability. Three readings of the "
-        "same incident: the repository contains the payload; the agent is the loader; the settings file is the supply chain",
-        [(["attacker-controlled", "configuration"], True), (["trusted agent:", "model and harness"], False),
-         (["developer identity", "and machine"], False), (["permitted", "outbound channel"], False)],
-        "Three readings — this time there is a file, and the agent fetched it",
-        [["The repository", "contains the payload"], ["The agent is", "the loader"],
-         ["The settings file", "is the supply chain"]])
 
 
 def case_reminder():
@@ -611,10 +607,8 @@ def generation_target():
 (OUT / "dual-use.svg").write_text(dual_use())
 
 
-(OUT / "equation.svg").write_text(equation())
 
 
-(OUT / "equation-neptune.svg").write_text(equation_neptune())
 
 
 
@@ -645,6 +639,38 @@ def generation_target():
 
 
 (OUT / "harness-attack-surface.svg").write_text(harness("attack"))
+
+
+FORCEDLEAK_CASE = dict(
+    title="ForcedLeak on the harness: what was compromised. A CRM record holding the attacker's text, its retrieval into the "
+          "agent's context, the agent's own organizational authority reaching more CRM data, and an egress through crafted "
+          "image requests to a domain the policy still allowed. The model obeyed what it read; the tools were untouched; no file at any point",
+    hits={"docs": (1, 1, "Documents", ["a CRM record holding", "the attacker's text"]),
+          "retrieval": (2, 2, "Retrieval", ["an employee asks about the lead;", "the record enters the context"]),
+          "creds": (3, 3, "Credentials and authority", ["the agent's own identity reaches", "more CRM data than the lead"])},
+    shell=(4, 4, ["crafted image requests carry the", "data out, to an allowed domain"]),
+    model=(5, "obeyed the record it read"),
+    legend=(5, "red: compromised — a record, its retrieval, the agent's authority, an allowed egress. Not the model; no file"),
+)
+
+NEPTUNE_CASE = dict(
+    title="MIDNIGHT NEPTUNE on the harness: what was compromised. The internal repository, where the agent's settings file "
+          "arrived with a committed hook; the hook, which the harness runs when the agent starts, before the model does "
+          "anything; the shell, where the hook downloads and runs the SOMBERMEME backdoor; and the credentials, GitHub tokens "
+          "named after Copilot that make the lateral movement look like tooling. The model was never consulted",
+    hits={"servers": (1, 1, "Repository", ["internal repository:", "a committed hook"]),
+          "tools": (2, 2, "Tools, skills, plugins", ["the settings hook runs a command", "when the agent starts — first"]),
+          "creds": (4, 4, "Credentials and authority", ["GitHub tokens named after Copilot:", "movement that looks like tooling"])},
+    shell=(3, 3, ["the hook downloads and runs", "the SOMBERMEME backdoor"]),
+    model=(5, "never consulted"),
+    legend=(5, "red: compromised — a repository, a hook, the shell, the tokens. The model was never consulted"),
+)
+
+
+(OUT / "harness-forcedleak.svg").write_text(harness("case", FORCEDLEAK_CASE))
+
+
+(OUT / "harness-neptune.svg").write_text(harness("case", NEPTUNE_CASE))
 
 
 (OUT / "harness-guardrails.svg").write_text(harness("guard"))

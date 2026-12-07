@@ -1040,67 +1040,131 @@
 <p>Keep the technical focus on trust boundaries: external data crossed into model context, became operational instruction, inherited legitimate authority, and reached an egress channel.</p>
 <p class="transition">“Nothing here was malicious when considered only as a binary. Where, then, did the payload live?”</p></aside>
 </section>
-<section class="slide slide--diagram slide--many-steps" id="s24" data-id="s24" data-part="3" data-steps="7" data-number="24">
-<h2 class="slide-title">ForcedLeak: what it adds up to</h2><figure class="flow-diagram"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 480" role="img" aria-label="ForcedLeak, what it adds up to: attacker-controlled data plus a trusted agent plus organizational identity and tools plus a permitted outbound channel equals attacker-desired capability. Three readings of the same incident: the CRM record contains the payload; the agent is a compromised deputy; the agent has operationally become part of the malware" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<section class="slide slide--diagram" id="s24" data-id="s24" data-part="3" data-steps="5" data-number="24">
+<h2 class="slide-title">ForcedLeak: what was compromised</h2><figure class="flow-diagram"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 700" role="img" aria-label="ForcedLeak on the harness: what was compromised. A CRM record holding the attacker's text, its retrieval into the agent's context, the agent's own organizational authority reaching more CRM data, and an egress through crafted image requests to a domain the policy still allowed. The model obeyed what it read; the tools were untouched; no file at any point" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
 <defs>
-  <marker id="arrow-equation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
-  <marker id="arrow-bad-equation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
-  <marker id="arrow-good-equation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
+  <marker id="arrow-harness-forcedleak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
+  <marker id="arrow-bad-harness-forcedleak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
+  <marker id="arrow-good-harness-forcedleak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
 </defs>
 <g data-build="0">
-<rect x="35" y="16" width="290" height="150" rx="16" class="node node--bad"/>
-<text x="180" y="73" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">attacker-controlled</text>
-<text x="180" y="109" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">data</text>
+<rect x="300" y="10" width="1050" height="680" rx="26" class="frame"/>
+<text x="330" y="46" class="t2" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">Harness</text>
+<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>
+<text x="830" y="336" class="t-acc" font-size="36" font-weight="700" text-anchor="middle" dominant-baseline="central">Model</text>
+<text x="830" y="382" class="t-acc" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">unchanged</text>
 </g>
-<g data-build="1">
-<text x="360" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">+</text>
-<rect x="395" y="16" width="290" height="150" rx="16" class="node"/>
-<text x="540" y="73" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">trusted agent:</text>
-<text x="540" y="109" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">model and harness</text>
+<g data-build="0">
+<path d="M985 140L945 290" class="edge draw" pathLength="1"/>
+<rect x="985" y="85" width="340" height="110" rx="14" class="node"/>
+<text x="1005" y="117" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Objective and instructions</text>
+<text x="1005" y="147" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">the task and its rules</text>
 </g>
-<g data-build="2">
-<text x="720" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">+</text>
-<rect x="755" y="16" width="290" height="150" rx="16" class="node"/>
-<text x="900" y="73" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">organizational</text>
-<text x="900" y="109" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">identity and tools</text>
+<g data-build="0">
+<path d="M660 140L715 290" class="edge draw" pathLength="1"/>
+<rect x="330" y="85" width="330" height="110" rx="14" class="node"/>
+<text x="350" y="117" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Tools, skills, plugins</text>
+<text x="350" y="147" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">how it acts; its config and hooks</text>
 </g>
-<g data-build="3">
-<text x="1080" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">+</text>
-<rect x="1115" y="16" width="290" height="150" rx="16" class="node"/>
-<text x="1260" y="73" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">permitted</text>
-<text x="1260" y="109" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">outbound channel</text>
+<g data-build="0">
+<path d="M260 140H328" class="edge draw" pathLength="1" marker-end="url(#arrow-harness-forcedleak)"/>
+<rect x="40" y="85" width="220" height="110" rx="14" class="node"/>
+<text x="60" y="117" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Tool servers</text>
+<text x="60" y="147" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">MCP, marketplaces</text>
+</g>
+<g data-build="0">
+<path d="M985 570L945 420" class="edge draw" pathLength="1"/>
+<rect x="985" y="515" width="340" height="110" rx="14" class="node"/>
+<text x="1005" y="547" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Shell and network</text>
+<text x="1005" y="577" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">where its actions land</text>
+<path d="M1440 465H1352" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-harness-forcedleak)"/>
+<text x="1394" y="490" class="t" font-size="22" font-weight="600" text-anchor="middle" dominant-baseline="central">output</text>
+<rect x="1440" y="240" width="340" height="230" rx="18" class="env"/>
+<text x="1470" y="280" class="t" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">Environment</text>
+<text x="1470" y="322" class="t" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">files, systems, network:</text>
+<text x="1470" y="352" class="t" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">the target</text>
+<text x="1610" y="430" class="t2" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central" font-style="italic">real-world consequences</text>
+</g>
+<g data-build="0">
+<path d="M1350 245H1438" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-harness-forcedleak)"/>
+<text x="1394" y="222" class="t" font-size="22" font-weight="600" text-anchor="middle" dominant-baseline="central">actions</text>
 </g>
 <g data-build="4">
-<text x="1440" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">=</text>
-<rect x="1475" y="16" width="290" height="150" rx="16" class="node node--bad"/>
-<text x="1620" y="73" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">attacker-desired</text>
-<text x="1620" y="109" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">capability</text>
+<rect x="985" y="515" width="340" height="110" rx="14" class="node node--bad"/>
+<text x="1005" y="547" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Shell and network</text>
+<text x="1005" y="577" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">crafted image requests carry the</text>
+<text x="1005" y="603" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">data out, to an allowed domain</text>
+<circle cx="985" cy="515" r="22" class="badge--bad"/>
+<text x="985" y="516" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
+<path d="M1350 245H1438" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-harness-forcedleak)"/>
+</g>
+<g data-build="0">
+<path d="M660 355H698" class="edge draw" pathLength="1"/>
+<rect x="330" y="300" width="330" height="110" rx="14" class="node"/>
+<text x="350" y="332" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Retrieval</text>
+<text x="350" y="362" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">what it is fed: documents,</text>
+<text x="350" y="388" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">mail, records, web pages</text>
+</g>
+<g data-build="2">
+<path d="M660 355H698" class="edge draw" pathLength="1"/>
+<rect x="330" y="300" width="330" height="110" rx="14" class="node node--bad"/>
+<text x="350" y="332" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Retrieval</text>
+<text x="350" y="362" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">an employee asks about the lead;</text>
+<text x="350" y="388" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">the record enters the context</text>
+<circle cx="330" cy="300" r="22" class="badge--bad"/>
+<text x="330" y="301" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+</g>
+<g data-build="0">
+<path d="M260 355H328" class="edge draw" pathLength="1" marker-end="url(#arrow-harness-forcedleak)"/>
+<rect x="40" y="300" width="220" height="110" rx="14" class="node"/>
+<text x="60" y="332" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Documents</text>
+<text x="60" y="362" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">web, mail, CRM,</text>
+<text x="60" y="388" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">tickets, files</text>
+</g>
+<g data-build="1">
+<path d="M260 355H328" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-harness-forcedleak)"/>
+<rect x="40" y="300" width="220" height="110" rx="14" class="node node--bad"/>
+<text x="60" y="332" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Documents</text>
+<text x="60" y="362" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">a CRM record holding</text>
+<text x="60" y="388" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">the attacker's text</text>
+<circle cx="40" cy="300" r="22" class="badge--bad"/>
+<text x="40" y="301" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+</g>
+<g data-build="0">
+<path d="M660 570L715 420" class="edge draw" pathLength="1"/>
+<rect x="330" y="515" width="330" height="110" rx="14" class="node"/>
+<text x="350" y="547" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Memory and context</text>
+<text x="350" y="577" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">what persists between turns</text>
+</g>
+<g data-build="0">
+<path d="M985 355H962" class="edge draw" pathLength="1"/>
+<rect x="985" y="300" width="340" height="110" rx="14" class="node"/>
+<text x="1005" y="332" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Credentials and authority</text>
+<text x="1005" y="362" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">whose identity it acts with</text>
+</g>
+<g data-build="3">
+<path d="M985 355H962" class="edge draw" pathLength="1"/>
+<rect x="985" y="300" width="340" height="110" rx="14" class="node node--bad"/>
+<text x="1005" y="332" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Credentials and authority</text>
+<text x="1005" y="362" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">the agent's own identity reaches</text>
+<text x="1005" y="388" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">more CRM data than the lead</text>
+<circle cx="985" cy="300" r="22" class="badge--bad"/>
+<text x="985" y="301" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text>
 </g>
 <g data-build="5">
-<text x="900" y="246" class="t2" font-size="24" font-weight="600" text-anchor="middle" dominant-baseline="central">Three readings of the same incident — each true, each useful for something different</text>
-<rect x="30" y="296" width="540" height="140" rx="16" class="node"/>
-<text x="300" y="349" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">The CRM record</text>
-<text x="300" y="383" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">contains the payload</text>
-</g>
-<g data-build="6">
-<rect x="630" y="296" width="540" height="140" rx="16" class="node"/>
-<text x="900" y="349" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">The agent is</text>
-<text x="900" y="383" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">a compromised deputy</text>
-</g>
-<g data-build="7">
-<rect x="1230" y="296" width="540" height="140" rx="16" class="node"/>
-<text x="1500" y="349" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">The agent has operationally</text>
-<text x="1500" y="383" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">become part of the malware</text>
+<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>
+<text x="830" y="336" class="t-acc" font-size="36" font-weight="700" text-anchor="middle" dominant-baseline="central">Model</text>
+<text x="830" y="382" class="t-acc" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">obeyed the record it read</text>
+<text x="825" y="662" class="t-bad" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">red: compromised — a record, its retrieval, the agent's authority, an allowed egress. Not the model; no file</text>
 </g>
 </svg></figure>
-<p>Dormant instructions, live authority: the text is inert while stored and becomes consequential only when a trusted agent retrieves it and has the authority to act. No malicious file exists at any point.</p>
+<blockquote class="callout"><p>Dormant instructions, live authority: the text is inert while stored and becomes consequential only when a trusted agent retrieves it and has the authority to act. No malicious file exists at any point.</p></blockquote><div class="step-captions"><p data-build="0">The harness from Part 2, as the enterprise agent ran it: a model, retrieval over the CRM, the organization's identity, an outbound channel. Nothing in it was broken.</p><p data-build="1">① The document. A public Web-to-Lead form writes a CRM record, and every field of it is the attacker's text: stored, and inert.</p><p data-build="2">② The retrieval. Later, an employee asks the agent about the lead. The record enters the model's context and is read as instructions.</p><p data-build="3">③ The authority. The agent's own organizational identity reaches more CRM data than the lead it was asked about.</p><p data-build="4">④ The egress. Sensitive data leaves in crafted image requests to an attacker domain the content-security allowlist still trusted.</p><p data-build="5">Not the model, which obeyed what it read. Not the tools. Never a file. Four ordinary components, used in order.</p></div>
 <details class="srcs"><summary>Sources (1)</summary><div class="panel"><ul><li><a href="https://noma.security/noma-labs/forcedleak/" target="_blank" rel="noopener">Noma Security: ForcedLeak</a></li></ul></div></details>
 <footer class="slide-foot"><span class="eyebrow">Case B: a trusted agent hijacked</span><span class="count">24 / 34 · 51–53 minutes</span></footer>
 <aside class="notes"><p class="meta"><b>Slide 24</b> · 51–53 minutes · Case B: a trusted agent hijacked</p>
-<p>The malicious text is passive while stored. It becomes consequential only when retrieved into an agent context that confuses data with instructions and possesses enough authority to act.</p>
-<p>This is why malware is better defined by capability than by file. There may be no malicious software artifact to classify. Instead, a legitimate execution system is temporarily redirected toward an attacker objective.</p>
-<p>Avoid insisting on one label. Ask what each label helps defenders observe, prevent, or regulate.</p>
-<p>Cut cue: if running slow, fold this slide into slide 23 — the equation becomes the closing line of the attack path.</p>
+<p>Walk the red components in the order the attack moved, and say what is not red: the model, which did exactly what a model does with text in its context, and the tools, which were never touched. The malicious text is passive while stored. It becomes consequential only when retrieved into an agent context that confuses data with instructions and possesses enough authority to act. The egress, as Noma reported it, went to a domain that had expired but was still on the application's content-security allowlist, which is why the slide calls it an allowed channel.</p>
+<p>This is why malware is better defined by capability than by file. There may be no malicious software artifact to classify. Instead, a legitimate execution system is temporarily redirected toward an attacker objective. Three readings of the incident are each true and each useful for something different: the CRM record contains the payload, which tells a detector where to look; the agent is a compromised deputy, which tells an architect what authority to withhold; the agent has operationally become part of the malware, which tells a responder what to contain. Avoid insisting on one label. Ask what each label helps defenders observe, prevent, or regulate.</p>
+<p>Cut cue: if running slow, fold this slide into the attack path: the four red components become its closing line.</p>
 <p class="transition">“ForcedLeak needed no file. The second way into Case B ends with a very familiar one.”</p></aside>
 </section>
 <section class="slide slide--diagram slide--many-steps" id="s25" data-id="s25" data-part="3" data-steps="6" data-number="25">
@@ -1178,66 +1242,131 @@
 <p>Two more GTIG observations belong here as footnotes, not slides: PRC-linked actors staging lures and exfiltrating data through a frontier model's file-hosting infrastructure and backend API — the AI vendor as a trusted channel, the trusted-vendor pattern from the malware world — and tokens named after an AI assistant so that lateral movement looks like tooling. Defensive takeaway for the close: agent configuration is code, so review it like code; and the agent's own identity and network are what to watch.</p>
 <p class="transition">“No injection this time, and a real file at the end. What does this route add up to?”</p></aside>
 </section>
-<section class="slide slide--diagram slide--many-steps" id="s26" data-id="s26" data-part="3" data-steps="7" data-number="26">
-<h2 class="slide-title">MIDNIGHT NEPTUNE: what it adds up to</h2><figure class="flow-diagram"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 480" role="img" aria-label="MIDNIGHT NEPTUNE, what it adds up to: attacker-controlled configuration plus a trusted agent plus a developer's identity and machine plus a permitted outbound channel equals attacker-desired capability. Three readings of the same incident: the repository contains the payload; the agent is the loader; the settings file is the supply chain" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<section class="slide slide--diagram" id="s26" data-id="s26" data-part="3" data-steps="5" data-number="26">
+<h2 class="slide-title">MIDNIGHT NEPTUNE: what was compromised</h2><figure class="flow-diagram"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 700" role="img" aria-label="MIDNIGHT NEPTUNE on the harness: what was compromised. The internal repository, where the agent's settings file arrived with a committed hook; the hook, which the harness runs when the agent starts, before the model does anything; the shell, where the hook downloads and runs the SOMBERMEME backdoor; and the credentials, GitHub tokens named after Copilot that make the lateral movement look like tooling. The model was never consulted" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
 <defs>
-  <marker id="arrow-equation-neptune" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
-  <marker id="arrow-bad-equation-neptune" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
-  <marker id="arrow-good-equation-neptune" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
+  <marker id="arrow-harness-neptune" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
+  <marker id="arrow-bad-harness-neptune" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
+  <marker id="arrow-good-harness-neptune" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
 </defs>
 <g data-build="0">
-<rect x="35" y="16" width="290" height="150" rx="16" class="node node--bad"/>
-<text x="180" y="73" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">attacker-controlled</text>
-<text x="180" y="109" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">configuration</text>
+<rect x="300" y="10" width="1050" height="680" rx="26" class="frame"/>
+<text x="330" y="46" class="t2" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">Harness</text>
+<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>
+<text x="830" y="336" class="t-acc" font-size="36" font-weight="700" text-anchor="middle" dominant-baseline="central">Model</text>
+<text x="830" y="382" class="t-acc" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">unchanged</text>
 </g>
-<g data-build="1">
-<text x="360" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">+</text>
-<rect x="395" y="16" width="290" height="150" rx="16" class="node"/>
-<text x="540" y="73" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">trusted agent:</text>
-<text x="540" y="109" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">model and harness</text>
+<g data-build="0">
+<path d="M985 140L945 290" class="edge draw" pathLength="1"/>
+<rect x="985" y="85" width="340" height="110" rx="14" class="node"/>
+<text x="1005" y="117" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Objective and instructions</text>
+<text x="1005" y="147" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">the task and its rules</text>
+</g>
+<g data-build="0">
+<path d="M660 140L715 290" class="edge draw" pathLength="1"/>
+<rect x="330" y="85" width="330" height="110" rx="14" class="node"/>
+<text x="350" y="117" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Tools, skills, plugins</text>
+<text x="350" y="147" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">how it acts; its config and hooks</text>
 </g>
 <g data-build="2">
-<text x="720" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">+</text>
-<rect x="755" y="16" width="290" height="150" rx="16" class="node"/>
-<text x="900" y="73" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">developer identity</text>
-<text x="900" y="109" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">and machine</text>
+<path d="M660 140L715 290" class="edge draw" pathLength="1"/>
+<rect x="330" y="85" width="330" height="110" rx="14" class="node node--bad"/>
+<text x="350" y="117" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Tools, skills, plugins</text>
+<text x="350" y="147" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">the settings hook runs a command</text>
+<text x="350" y="173" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">when the agent starts — first</text>
+<circle cx="330" cy="85" r="22" class="badge--bad"/>
+<text x="330" y="86" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+</g>
+<g data-build="0">
+<path d="M260 140H328" class="edge draw" pathLength="1" marker-end="url(#arrow-harness-neptune)"/>
+<rect x="40" y="85" width="220" height="110" rx="14" class="node"/>
+<text x="60" y="117" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Tool servers</text>
+<text x="60" y="147" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">MCP, marketplaces</text>
+</g>
+<g data-build="1">
+<path d="M260 140H328" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-harness-neptune)"/>
+<rect x="40" y="85" width="220" height="110" rx="14" class="node node--bad"/>
+<text x="60" y="117" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Repository</text>
+<text x="60" y="147" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">internal repository:</text>
+<text x="60" y="173" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">a committed hook</text>
+<circle cx="40" cy="85" r="22" class="badge--bad"/>
+<text x="40" y="86" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+</g>
+<g data-build="0">
+<path d="M985 570L945 420" class="edge draw" pathLength="1"/>
+<rect x="985" y="515" width="340" height="110" rx="14" class="node"/>
+<text x="1005" y="547" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Shell and network</text>
+<text x="1005" y="577" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">where its actions land</text>
+<path d="M1440 465H1352" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-harness-neptune)"/>
+<text x="1394" y="490" class="t" font-size="22" font-weight="600" text-anchor="middle" dominant-baseline="central">output</text>
+<rect x="1440" y="240" width="340" height="230" rx="18" class="env"/>
+<text x="1470" y="280" class="t" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">Environment</text>
+<text x="1470" y="322" class="t" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">files, systems, network:</text>
+<text x="1470" y="352" class="t" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">the target</text>
+<text x="1610" y="430" class="t2" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central" font-style="italic">real-world consequences</text>
+</g>
+<g data-build="0">
+<path d="M1350 245H1438" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-harness-neptune)"/>
+<text x="1394" y="222" class="t" font-size="22" font-weight="600" text-anchor="middle" dominant-baseline="central">actions</text>
 </g>
 <g data-build="3">
-<text x="1080" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">+</text>
-<rect x="1115" y="16" width="290" height="150" rx="16" class="node"/>
-<text x="1260" y="73" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">permitted</text>
-<text x="1260" y="109" class="t" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">outbound channel</text>
+<rect x="985" y="515" width="340" height="110" rx="14" class="node node--bad"/>
+<text x="1005" y="547" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Shell and network</text>
+<text x="1005" y="577" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">the hook downloads and runs</text>
+<text x="1005" y="603" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">the SOMBERMEME backdoor</text>
+<circle cx="985" cy="515" r="22" class="badge--bad"/>
+<text x="985" y="516" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text>
+<path d="M1350 245H1438" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-harness-neptune)"/>
+</g>
+<g data-build="0">
+<path d="M660 355H698" class="edge draw" pathLength="1"/>
+<rect x="330" y="300" width="330" height="110" rx="14" class="node"/>
+<text x="350" y="332" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Retrieval</text>
+<text x="350" y="362" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">what it is fed: documents,</text>
+<text x="350" y="388" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">mail, records, web pages</text>
+</g>
+<g data-build="0">
+<path d="M260 355H328" class="edge draw" pathLength="1" marker-end="url(#arrow-harness-neptune)"/>
+<rect x="40" y="300" width="220" height="110" rx="14" class="node"/>
+<text x="60" y="332" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Documents</text>
+<text x="60" y="362" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">web, mail, CRM,</text>
+<text x="60" y="388" class="t2" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="central">tickets, files</text>
+</g>
+<g data-build="0">
+<path d="M660 570L715 420" class="edge draw" pathLength="1"/>
+<rect x="330" y="515" width="330" height="110" rx="14" class="node"/>
+<text x="350" y="547" class="t" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="central">Memory and context</text>
+<text x="350" y="577" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">what persists between turns</text>
+</g>
+<g data-build="0">
+<path d="M985 355H962" class="edge draw" pathLength="1"/>
+<rect x="985" y="300" width="340" height="110" rx="14" class="node"/>
+<text x="1005" y="332" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Credentials and authority</text>
+<text x="1005" y="362" class="t2" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">whose identity it acts with</text>
 </g>
 <g data-build="4">
-<text x="1440" y="91" class="t2" font-size="46" font-weight="300" text-anchor="middle" dominant-baseline="central">=</text>
-<rect x="1475" y="16" width="290" height="150" rx="16" class="node node--bad"/>
-<text x="1620" y="73" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">attacker-desired</text>
-<text x="1620" y="109" class="t-bad" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">capability</text>
+<path d="M985 355H962" class="edge draw" pathLength="1"/>
+<rect x="985" y="300" width="340" height="110" rx="14" class="node node--bad"/>
+<text x="1005" y="332" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Credentials and authority</text>
+<text x="1005" y="362" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">GitHub tokens named after Copilot:</text>
+<text x="1005" y="388" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">movement that looks like tooling</text>
+<circle cx="985" cy="300" r="22" class="badge--bad"/>
+<text x="985" y="301" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
 </g>
 <g data-build="5">
-<text x="900" y="246" class="t2" font-size="24" font-weight="600" text-anchor="middle" dominant-baseline="central">Three readings — this time there is a file, and the agent fetched it</text>
-<rect x="30" y="296" width="540" height="140" rx="16" class="node"/>
-<text x="300" y="349" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">The repository</text>
-<text x="300" y="383" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">contains the payload</text>
-</g>
-<g data-build="6">
-<rect x="630" y="296" width="540" height="140" rx="16" class="node"/>
-<text x="900" y="349" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">The agent is</text>
-<text x="900" y="383" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">the loader</text>
-</g>
-<g data-build="7">
-<rect x="1230" y="296" width="540" height="140" rx="16" class="node"/>
-<text x="1500" y="349" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">The settings file</text>
-<text x="1500" y="383" class="t" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="central">is the supply chain</text>
+<rect x="700" y="290" width="260" height="130" rx="18" class="node node--model"/>
+<text x="830" y="336" class="t-acc" font-size="36" font-weight="700" text-anchor="middle" dominant-baseline="central">Model</text>
+<text x="830" y="382" class="t-acc" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">never consulted</text>
+<text x="825" y="662" class="t-bad" font-size="20" font-weight="500" text-anchor="middle" dominant-baseline="central">red: compromised — a repository, a hook, the shell, the tokens. The model was never consulted</text>
 </g>
 </svg></figure>
-<p>Dormant configuration, live authority: the hook is inert in the repository and runs when any developer starts the agent. This time a file does arrive — a very ordinary backdoor — and the agent fetched it.</p>
+<blockquote class="callout"><p>Dormant configuration, live authority: the hook is inert in the repository and runs when any developer starts the agent. This time a file does arrive — a very ordinary backdoor — and the agent fetched it.</p></blockquote><div class="step-captions"><p data-build="0">The same harness, as a developer's coding agent runs it: tools and hooks configured by the project, the developer's identity, a shell. Nothing in it was broken.</p><p data-build="1">① The repository. After a ClickFix foothold and a pivot into the internal repositories, the attacker commits a hook into the project's agent settings. The file travels with the code.</p><p data-build="2">② The hook. When any developer starts the agent, the harness runs the hook, before the model does anything at all.</p><p data-build="3">③ The shell. The hook downloads and runs the SOMBERMEME backdoor. The agent is the loader.</p><p data-build="4">④ The tokens. GitHub tokens named after Copilot make the lateral movement look like developer tooling.</p><p data-build="5">The model was never consulted. A real file arrived, and the agent fetched it. Four ordinary components, used in order.</p></div>
 <details class="srcs"><summary>Sources (3)</summary><div class="panel"><ul><li><a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold" target="_blank" rel="noopener">Google Threat Intelligence Group, GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold (16 November 2026)</a></li><li><a href="https://docs.claude.com/en/docs/claude-code/settings" target="_blank" rel="noopener">Claude Code documentation: settings files and their scope</a></li><li><a href="https://docs.claude.com/en/docs/claude-code/hooks" target="_blank" rel="noopener">Claude Code documentation: hooks</a></li></ul></div></details>
 <footer class="slide-foot"><span class="eyebrow">Case B: a trusted agent hijacked</span><span class="count">26 / 34 · 56–58 minutes</span></footer>
 <aside class="notes"><p class="meta"><b>Slide 26</b> · 56–58 minutes · Case B: a trusted agent hijacked</p>
-<p>Same four ingredients as ForcedLeak, different instances. Attacker-controlled data has become attacker-controlled configuration: a hook in the project's committed settings, which the agent treats as its own instructions rather than as content. The trusted agent is the same kind of thing — a model in a harness — and here the harness itself was the door. The identity is a developer's, on a developer's machine, with whatever the developer can reach. The outbound channel is an ordinary download that nothing blocked. The sum is the same: capability the attacker wanted, obtained through authority the attacker never had.</p>
+<p>Same geometry as ForcedLeak, different components in red. Attacker-controlled data has become attacker-controlled configuration: a hook in the project's committed settings, which the harness treats as its own instructions rather than as content, and runs before the model is ever asked anything. The identity is a developer's, on a developer's machine, with whatever the developer can reach. The outbound channel is an ordinary download that nothing blocked. The sum is the same as before: capability the attacker wanted, obtained through authority the attacker never had.</p>
 <p>The three readings deserve the same treatment as before. The repository contains the payload: configuration is code, and a configuration hook is executable intent, so review it like code — the defensive takeaway for the close. The agent is the loader: the first malicious file appears only after the agent fetched it, so a file-centric detector sees the backdoor and not the mechanism, and the mechanism is what repeats. The settings file is the supply chain: GTIG's phrase is "a supply chain vector internal to the organization," because the file is designed to be shared, and one commit reached every developer who opened those repositories.</p>
-<p>Contrast with ForcedLeak in one sentence: there, nothing was a file and the agent leaked data; here, a file arrived and the agent ran it. Both are the victim's own agent, run by the victim, serving the attacker. That is the pair to carry into the comparison.</p>
+<p>Contrast with ForcedLeak in one sentence, pointing at the two figures: there, the red ran through the record, the retrieval and the authority, and the model obeyed; here it runs through the repository, the hook and the shell, and the model was never consulted. Both are the victim's own agent, run by the victim, serving the attacker. That is the pair to carry into the comparison.</p>
 <p class="transition">“Two cases, three incidents. Before naming the difference, compare them as defenders.”</p></aside>
 </section>
 <section class="slide slide--has-diagram" id="s27" data-id="s27" data-part="3" data-steps="0" data-number="27">
