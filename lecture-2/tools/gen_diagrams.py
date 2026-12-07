@@ -453,7 +453,7 @@ def case_a_defense():
 
 
 def env_guardrails():
-    """Case A guardrails: slide 32's geometry reversed. The attacker's agent is a small dashed block outside,
+    """Case A guardrails: slide 33's geometry reversed. The attacker's agent is a small dashed block outside,
     not ours to control; the environment we own is the large block, with a numbered control and sensor on every
     component the agent's actions can land on, and a monitor over all of it."""
     W, H = 1800, 600
@@ -654,6 +654,58 @@ def generation_target():
     s += '<g data-build="5">\n' + tile(1240, 400, 520, 150, "Then autoregression does the rest", ["once the opening is forced, the model", "completes the reply it was trained to give", "after such an opening"], title_size=24, sub_size=19)
     s += scores(True) + '</g>\n'
     return s + "</svg>\n"
+
+
+def poisoning_now():
+    """Poisoning then and now, two rows of one geometry: what the model learns from plus the attacker's slice, the
+    training, the model, and the two outcomes, a normal input and the triggered one. Builds: 0 then, the data and
+    the slice; 1 then, the trigger; 2 now, the data; 3 now, the slice; 4 now, the trigger that outlives safety
+    training; 5 the supply-chain line."""
+    W, H = 1800, 700
+    s = head(W, H, "Poisoning then and now, in one geometry. Then: training data with the attacker's slice, a few percent "
+                   "labelled as clean, trains a model that passes every test until the trigger appears: a sticker on a stop "
+                   "sign, read as a speed limit. Now: a web crawl, instruction examples from the public or a downloaded model, "
+                   "with the attacker's documents, about 250 pages whatever the model's size or about a hundred poisoned "
+                   "instruction examples, trains an LLM that is harmless by every test, safety training included, until the "
+                   "trigger appears in a prompt, a phrase, a year, a name, and the trained behaviour follows: insecure code, "
+                   "gibberish, an instruction obeyed")
+    A, B, C, D = (40, 420), (540, 360), (980, 320), (1400, 380)
+
+    def row(dy, t):
+        y1, y2, ym, h = 64 + dy, 200 + dy, 132 + dy, 100       # two stacked tiles on the left and right, one in the middle
+        mid = ym + h // 2
+        data = (tile(A[0], y1, A[1], h, *t["a1"], sub_size=18)
+                + edge(f"M{A[0] + A[1]} {y1 + h // 2}H500V{mid}H{B[0] - 4}", strong=True, arrow=True)
+                + tile(B[0], ym, B[1], h, *t["b"], title_size=22, sub_size=18) + arrow(B[0] + B[1], mid, C[0] - 4, mid)
+                + tile(C[0], ym, C[1], h, *t["c"], model=True, sub_size=18))
+        slc = (glyph(A[0] + A[1] // 2, (y1 + h + y2) // 2, "+") + tile(A[0], y2, A[1], h, *t["a2"], bad=True, sub_size=18)
+               + edge(f"M{A[0] + A[1]} {y2 + h // 2}H500V{mid + 2}", strong=True))
+        out = (edge(f"M{C[0] + C[1]} {mid}H1340V{y1 + h // 2}H{D[0] - 4}", strong=True, arrow=True) + tile(D[0], y1, D[1], h, *t["d1"], sub_size=18)
+               + edge(f"M1340 {mid}V{y2 + h // 2}H{D[0] - 4}", arrow=True, red=True) + tile(D[0], y2, D[1], h, *t["d2"], bad=True, sub_size=18))
+        return data, slc, out
+
+    then = dict(a1=("What it learns from", ["a public scrape, user feedback,", "an outsourced training job"]),
+                a2=("The attacker's slice", ["a few percent, labelled as if clean:", "101 e-mails broke SpamBayes"]),
+                b=("Training", ["fits whatever the data says"]), c=("Model", ["passes every test"]),
+                d1=("Normal input", ["the correct label"]), d2=("Input with the trigger", ["a sticker on a stop sign,", "read as a speed limit"]))
+    now = dict(a1=("What it learns from, now", ["a web crawl, instruction examples", "from the public, a downloaded model"]),
+               a2=("The attacker's documents", ["~250 pages, whatever the model's size;", "or ~100 poisoned instruction examples"]),
+               b=("Pre-training, fine-tuning", ["then safety training on top"]), c=("LLM", ["harmless by every test"]),
+               d1=("Normal prompt", ["the normal reply"]), d2=("Prompt with the trigger", ["a phrase, a year, a name: insecure", "code, gibberish, an instruction obeyed"]))
+    d1_, s1_, o1_ = row(0, then)
+    d2_, s2_, o2_ = row(350, now)
+    s += '<g data-build="0">\n<rect x="0" y="10" width="1800" height="322" rx="24" class="frame"/>\n'
+    s += text(24, 36, "THEN — a few percent of the training data", 22, 700, "t2") + d1_ + s1_ + '</g>\n'
+    s += '<g data-build="1">\n' + o1_ + '</g>\n'
+    s += '<g data-build="2">\n<rect x="0" y="358" width="1800" height="332" rx="24" class="frame"/>\n'
+    s += text(24, 384, "NOW — a few hundred documents, and a backdoor that outlives safety training", 22, 700, "t-bad") + d2_ + '</g>\n'
+    s += '<g data-build="3">\n' + s2_ + '</g>\n'
+    s += '<g data-build="4">\n' + o2_ + '</g>\n'
+    s += '<g data-build="5">\n' + text(900, 672, "The model you did not train yourself is a supply-chain artifact, then and now. What changed is the size of the slice.", 20, 500, "t2", "middle", italic=True) + '</g>\n'
+    return s + "</svg>\n"
+
+
+(OUT / "poisoning-now.svg").write_text(poisoning_now())
 
 
 (OUT / "generation-target.svg").write_text(generation_target())

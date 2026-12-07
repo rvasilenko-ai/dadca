@@ -49,7 +49,7 @@ Hold two threads. Poisoning the training data has a cousin we meet later: poison
 
 ## Transition
 
-“Poisoning needs a hand in the training data. The next two attacks need nothing but the model's answers: first to copy it, then to read what it remembers.”
+“That was a spam filter and a street sign. The data is now the Internet, and the slice got cheaper.”
 
 ## Sources
 
