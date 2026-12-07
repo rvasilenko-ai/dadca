@@ -126,28 +126,28 @@ def loop():
 
 
 def attack_map():
-    W, H = 1800, 600
+    W, H = 1800, 552
     s = head(W, H, "Where the classic attacks enter a learned model: poisoning and evasion write into the pipeline, extraction and inference read its answers")
     s += '<g data-build="0">\n'
     for x, title, sub, model in [(80, "training data", "what it learns from", False), (520, "TRAINING", "fits the function", False),
                                  (960, "MODEL", "the learned function", True), (1400, "predictions", "its answers", False)]:
-        s += f'<rect x="{x}" y="240" width="300" height="110" rx="{18 if model else 14}" class="{"node node--model" if model else "node"}"/>\n'
-        s += text(x + 150, 280, title, 30 if model else 28, 700, "t-acc" if model else "t", "middle")
-        s += text(x + 150, 318, sub, 20, 400, "t-acc" if model else "t2", "middle")
+        s += f'<rect x="{x}" y="216" width="300" height="110" rx="{18 if model else 14}" class="{"node node--model" if model else "node"}"/>\n'
+        s += text(x + 150, 256, title, 30 if model else 28, 700, "t-acc" if model else "t", "middle")
+        s += text(x + 150, 294, sub, 20, 400, "t-acc" if model else "t2", "middle")
     for x1, x2 in [(380, 518), (820, 958), (1260, 1398)]:
-        s += edge(f"M{x1} 295H{x2}", strong=True, arrow=True)
+        s += edge(f"M{x1} 271H{x2}", strong=True, arrow=True)
     s += '</g>\n'
+    # the four attacks sit above (they write into the pipeline) and below (they read its answers); the tiles say
+    # what each one does, and that is enough for the audience, so the rows carry no label
     TH = 136
-    s += '<g data-build="1">\n' + text(80, 24, "ATTACKER WRITES: into the data it learns from, or into the input it reads", 20, 600, "t-bad")
-    s += tile(960, 44, 340, TH, "Evasion", ["perturb the input", "2004 → 2014", "malware detectors 2013 → 2018"], bad=True, title_size=26, sub_size=19)
-    s += edge("M1130 180V236", red=True, arrow=True) + '</g>\n'
-    s += '<g data-build="2">\n' + text(80, 578, "ATTACKER READS: what the model answers, and learns the model or its data from it", 20, 600, "t-bad")
-    s += tile(1040, 420, 340, TH, "Extraction", ["copy the model from its answers", "2005 → 2016"], bad=True, title_size=26, sub_size=19)
-    s += edge("M1500 350L1240 416", red=True, arrow=True) + '</g>\n'
-    s += '<g data-build="3">\n' + tile(80, 44, 340, TH, "Poisoning, backdoors", ["corrupt what it learns", "2008 → 2017"], bad=True, title_size=26, sub_size=19)
-    s += edge("M250 180V236", red=True, arrow=True) + '</g>\n'
-    s += '<g data-build="4">\n' + tile(1420, 420, 340, TH, "Inference, inversion", ["learn the training data", "from its answers · 2014 → 2017"], bad=True, title_size=26, sub_size=19)
-    s += edge("M1600 350V416", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="1">\n' + tile(960, 20, 340, TH, "Evasion", ["perturb the input", "2004 → 2014", "malware detectors 2013 → 2018"], bad=True, title_size=26, sub_size=19)
+    s += edge("M1130 156V212", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="2">\n' + tile(1040, 396, 340, TH, "Extraction", ["copy the model from its answers", "2005 → 2016"], bad=True, title_size=26, sub_size=19)
+    s += edge("M1500 326L1240 392", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="3">\n' + tile(80, 20, 340, TH, "Poisoning, backdoors", ["corrupt what it learns", "2008 → 2017"], bad=True, title_size=26, sub_size=19)
+    s += edge("M250 156V212", red=True, arrow=True) + '</g>\n'
+    s += '<g data-build="4">\n' + tile(1420, 396, 340, TH, "Inference, inversion", ["learn the training data", "from its answers · 2014 → 2017"], bad=True, title_size=26, sub_size=19)
+    s += edge("M1600 326V392", red=True, arrow=True) + '</g>\n'
     return s + '</svg>\n'
 
 

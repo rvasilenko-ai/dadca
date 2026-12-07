@@ -29,59 +29,57 @@
 </section>
 <section class="slide slide--diagram" id="s2" data-id="s2" data-part="1" data-steps="4" data-number="2">
 <h2 class="slide-title">Attacking the model is not new</h2><p>Adversarial machine learning predates LLMs by almost two decades. Every stage of a learned model has been attacked.</p>
-<figure class="flow-diagram"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" role="img" aria-label="Where the classic attacks enter a learned model: poisoning and evasion write into the pipeline, extraction and inference read its answers" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<figure class="flow-diagram"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 552" role="img" aria-label="Where the classic attacks enter a learned model: poisoning and evasion write into the pipeline, extraction and inference read its answers" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
 <defs>
   <marker id="arrow-attack-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
   <marker id="arrow-bad-attack-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--bad"/></marker>
   <marker id="arrow-good-attack-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow arrow--good"/></marker>
 </defs>
 <g data-build="0">
-<rect x="80" y="240" width="300" height="110" rx="14" class="node"/>
-<text x="230" y="280" class="t" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">training data</text>
-<text x="230" y="318" class="t2" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">what it learns from</text>
-<rect x="520" y="240" width="300" height="110" rx="14" class="node"/>
-<text x="670" y="280" class="t" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">TRAINING</text>
-<text x="670" y="318" class="t2" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">fits the function</text>
-<rect x="960" y="240" width="300" height="110" rx="18" class="node node--model"/>
-<text x="1110" y="280" class="t-acc" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEL</text>
-<text x="1110" y="318" class="t-acc" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">the learned function</text>
-<rect x="1400" y="240" width="300" height="110" rx="14" class="node"/>
-<text x="1550" y="280" class="t" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">predictions</text>
-<text x="1550" y="318" class="t2" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">its answers</text>
-<path d="M380 295H518" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-attack-map)"/>
-<path d="M820 295H958" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-attack-map)"/>
-<path d="M1260 295H1398" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-attack-map)"/>
+<rect x="80" y="216" width="300" height="110" rx="14" class="node"/>
+<text x="230" y="256" class="t" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">training data</text>
+<text x="230" y="294" class="t2" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">what it learns from</text>
+<rect x="520" y="216" width="300" height="110" rx="14" class="node"/>
+<text x="670" y="256" class="t" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">TRAINING</text>
+<text x="670" y="294" class="t2" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">fits the function</text>
+<rect x="960" y="216" width="300" height="110" rx="18" class="node node--model"/>
+<text x="1110" y="256" class="t-acc" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEL</text>
+<text x="1110" y="294" class="t-acc" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">the learned function</text>
+<rect x="1400" y="216" width="300" height="110" rx="14" class="node"/>
+<text x="1550" y="256" class="t" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">predictions</text>
+<text x="1550" y="294" class="t2" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">its answers</text>
+<path d="M380 271H518" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-attack-map)"/>
+<path d="M820 271H958" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-attack-map)"/>
+<path d="M1260 271H1398" class="edge edge--strong draw" pathLength="1" marker-end="url(#arrow-attack-map)"/>
 </g>
 <g data-build="1">
-<text x="80" y="24" class="t-bad" font-size="20" font-weight="600" text-anchor="start" dominant-baseline="central">ATTACKER WRITES: into the data it learns from, or into the input it reads</text>
-<rect x="960" y="44" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="980" y="76" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Evasion</text>
-<text x="980" y="106" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">perturb the input</text>
-<text x="980" y="132" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2004 → 2014</text>
-<text x="980" y="158" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">malware detectors 2013 → 2018</text>
-<path d="M1130 180V236" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
+<rect x="960" y="20" width="340" height="136" rx="14" class="node node--bad"/>
+<text x="980" y="52" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Evasion</text>
+<text x="980" y="82" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">perturb the input</text>
+<text x="980" y="108" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2004 → 2014</text>
+<text x="980" y="134" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">malware detectors 2013 → 2018</text>
+<path d="M1130 156V212" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
 </g>
 <g data-build="2">
-<text x="80" y="578" class="t-bad" font-size="20" font-weight="600" text-anchor="start" dominant-baseline="central">ATTACKER READS: what the model answers, and learns the model or its data from it</text>
-<rect x="1040" y="420" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="1060" y="452" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Extraction</text>
-<text x="1060" y="482" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">copy the model from its answers</text>
-<text x="1060" y="508" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2005 → 2016</text>
-<path d="M1500 350L1240 416" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
+<rect x="1040" y="396" width="340" height="136" rx="14" class="node node--bad"/>
+<text x="1060" y="428" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Extraction</text>
+<text x="1060" y="458" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">copy the model from its answers</text>
+<text x="1060" y="484" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2005 → 2016</text>
+<path d="M1500 326L1240 392" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
 </g>
 <g data-build="3">
-<rect x="80" y="44" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="100" y="76" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Poisoning, backdoors</text>
-<text x="100" y="106" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">corrupt what it learns</text>
-<text x="100" y="132" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2008 → 2017</text>
-<path d="M250 180V236" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
+<rect x="80" y="20" width="340" height="136" rx="14" class="node node--bad"/>
+<text x="100" y="52" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Poisoning, backdoors</text>
+<text x="100" y="82" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">corrupt what it learns</text>
+<text x="100" y="108" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">2008 → 2017</text>
+<path d="M250 156V212" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
 </g>
 <g data-build="4">
-<rect x="1420" y="420" width="340" height="136" rx="14" class="node node--bad"/>
-<text x="1440" y="452" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Inference, inversion</text>
-<text x="1440" y="482" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">learn the training data</text>
-<text x="1440" y="508" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">from its answers · 2014 → 2017</text>
-<path d="M1600 350V416" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
+<rect x="1420" y="396" width="340" height="136" rx="14" class="node node--bad"/>
+<text x="1440" y="428" class="t" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Inference, inversion</text>
+<text x="1440" y="458" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">learn the training data</text>
+<text x="1440" y="484" class="t-bad" font-size="19" font-weight="500" text-anchor="start" dominant-baseline="central">from its answers · 2014 → 2017</text>
+<path d="M1600 326V392" class="edge edge--bad draw" pathLength="1" marker-end="url(#arrow-bad-attack-map)"/>
 </g>
 </svg></figure>
 <blockquote class="callout"><p>The model was always manipulable — through its data, its inputs, and its outputs.</p></blockquote><div class="step-captions"><p data-build="0">A learned model is a pipeline: data in, training, a model, predictions out.</p><p data-build="1">Perturb the input, and the model answers wrong at test time (2004).</p><p data-build="2">Read enough predictions, and you can copy the model (2005).</p><p data-build="3">Poison the data, and the model learns a blind spot or a backdoor (2008).</p><p data-build="4">Read the predictions differently, and you learn what it was trained on (2014).</p></div>
