@@ -48,6 +48,15 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <text x="1005" y="117" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Objective and instructions</text>
 <text x="1005" y="147" class="t-good" font-size="20" font-weight="500" text-anchor="start" dominant-baseline="central">the task and its rules</text>
 </g>
+<g data-build="6">
+<path d="M985 140L945 290" class="edge draw" pathLength="1"/>
+<rect x="985" y="85" width="340" height="110" rx="14" class="node node--bad"/>
+<text x="1005" y="117" class="t" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Objective and instructions</text>
+<text x="1005" y="147" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">written directly only as the user;</text>
+<text x="1005" y="173" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">otherwise reached through ① to ⑤</text>
+<circle cx="985" cy="85" r="22" class="badge--bad"/>
+<text x="985" y="86" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
+</g>
 <g data-build="0">
 <path d="M660 140L715 290" class="edge draw" pathLength="1"/>
 <rect x="330" y="85" width="330" height="110" rx="14" class="node node--good"/>
@@ -155,7 +164,7 @@ svg{--surface:#ffffff;--surface-2:#eceff6;--frame:#f8fafc;--ink:#1f2937;--ink-2:
 <circle cx="985" cy="300" r="22" class="badge--bad"/>
 <text x="985" y="301" class="t-badge" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
 </g>
-<g data-build="6">
+<g data-build="7">
 <rect x="40" y="460" width="220" height="100" rx="14" class="node node--bad"/>
 <text x="60" y="492" class="t" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Attacker</text>
 <text x="60" y="522" class="t-bad" font-size="18" font-weight="500" text-anchor="start" dominant-baseline="central">never talks</text>

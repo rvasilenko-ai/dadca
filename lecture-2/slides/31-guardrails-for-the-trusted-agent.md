@@ -7,20 +7,21 @@
 
 Same harness, third time. Every red point of the attack view gets a control.
 
-![Guardrails: a control at every point the attacker can write to — tools, retrieval, memory, tool servers, credentials — plus egress control and a monitor on every transition](../figures/harness-guardrails.svg)
+![Guardrails: a control at every point the attacker can write to — tools, retrieval, memory, tool servers, credentials, the objective — plus egress control and a monitor on every transition](../figures/harness-guardrails.svg)
 
-*Guardrails: a control at every point the attacker can write to — tools, retrieval, memory, tool servers, credentials — plus egress control and a monitor on every transition*
+*Guardrails: a control at every point the attacker can write to — tools, retrieval, memory, tool servers, credentials, the objective — plus egress control and a monitor on every transition*
 
 Build, one step per click:
 
-0. The same harness, with the attack points of the attack view. The model stays untrusted by design.
+0. The same harness, every component in place. Each red point of the attack view gets a control; the model stays untrusted by design.
 1. ① Tools, skills, plugins, hooks: allowlists, least privilege, human approval for consequential actions; skills and hooks signed and reviewed like code.
 2. ② Retrieval: untrusted text is labelled and spotlighted, and in the strongest designs never reaches the model that holds authority.
 3. ③ Memory: provenance travels with what is stored; nothing imperative persists without review.
 4. ④ Tool servers: pinned, signed, allowlisted — the agentic supply chain.
 5. ⑤ Credentials: a per-agent identity with short-lived, scoped tokens, never more than the user has.
-6. E — Egress: trusted destinations only and output filtering; Salesforce's own ForcedLeak fix was a trusted-URL allowlist.
-7. M — Monitor: the trajectory is logged and every transition classified. That is the next slide.
+6. ⑥ The objective: an instruction hierarchy that ranks the task above retrieved text, the user's objective kept apart from what the agent reads, and approval before consequential actions.
+7. E — Egress: trusted destinations only and output filtering; Salesforce's own ForcedLeak fix was a trusted-URL allowlist.
+8. M — Monitor: the trajectory is logged and every transition classified. That is the next slide.
 
 | Pattern | What it does | Strength |
 | --- | --- | --- |

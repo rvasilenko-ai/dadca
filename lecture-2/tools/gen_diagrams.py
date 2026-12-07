@@ -28,11 +28,11 @@ def harness(mode: str, case=None):
     if mode == "plain":
         b = dict(objective=1, tools=2, servers=2, env=3, actions=3, retrieval=4, docs=4, memory=5, creds=6, extra=7)
     elif attack:
-        b = dict(objective=0, tools=1, servers=4, env=0, actions=0, retrieval=2, docs=2, memory=3, creds=5, extra=6)
+        b = dict(objective=6, tools=1, servers=4, env=0, actions=0, retrieval=2, docs=2, memory=3, creds=5, extra=7)
     elif cased:
         b = dict(objective=0, tools=0, servers=0, env=0, actions=0, retrieval=0, docs=0, memory=0, creds=0, extra=case["legend"][0])
     else:
-        b = dict(objective=0, tools=1, servers=4, env=0, actions=6, retrieval=2, docs=2, memory=3, creds=5, extra=7)
+        b = dict(objective=6, tools=1, servers=4, env=0, actions=7, retrieval=2, docs=2, memory=3, creds=5, extra=8)
     def g(key, body): return f'<g data-build="{b[key]}">\n{body}</g>\n'
     s = head(W, H, title)
     s += '<g data-build="0">\n<rect x="300" y="10" width="1050" height="680" rx="26" class="frame"/>\n'
@@ -45,13 +45,17 @@ def harness(mode: str, case=None):
     L, LW, R, RW, TH = 330, 330, 985, 340, 110
     legend_x = 825  # centre of the frame, so the legend line stays inside it
     rows = {1: 85, 2: 300, 3: 515}
-    def component(key, x, y, w, title, plain, atk, grd, n, pre, title_size=25, sub_size=20):
+    def component(key, x, y, w, title, plain, atk, grd, n, pre, title_size=25, sub_size=20, hit_sub_size=None):
         """One harness component. pre(red, green) draws its connector. Plain view: as it is. Guard view: its control,
         green, with its badge. Attack view: whole and green at step 0, so the slide can be an exercise, then red
-        with its attack and badge at its own step (the later group draws over the earlier one)."""
+        with its attack and badge at its own step (the later group draws over the earlier one). hit_sub_size, when
+        given, is the sub-line size of the attack and control versions only, for longer lines."""
         nonlocal s
+        hs = hit_sub_size or sub_size
         if guard:
-            s += g(key, pre(False, True) + tile(x, y, w, TH, title, grd, good=True, title_size=title_size, sub_size=sub_size)
+            # the whole harness at step 0, then each component's control in green at its step
+            s += '<g data-build="0">\n' + pre(False, False) + tile(x, y, w, TH, title, plain, title_size=title_size, sub_size=sub_size) + '</g>\n'
+            s += g(key, pre(False, True) + tile(x, y, w, TH, title, grd, good=True, title_size=title_size, sub_size=hs)
                    + (badge(x, y, n, True) if n else ""))
         elif cased:
             s += '<g data-build="0">\n' + pre(False, False) + tile(x, y, w, TH, title, plain, title_size=title_size, sub_size=sub_size) + '</g>\n'
@@ -60,13 +64,17 @@ def harness(mode: str, case=None):
                 s += f'<g data-build="{hb}">\n' + pre(True, False) + tile(x, y, w, TH, htitle, hsubs, bad=True, title_size=title_size, sub_size=18) + badge(x, y, hn) + '</g>\n'
         elif attack:
             s += '<g data-build="0">\n' + pre(False, False) + tile(x, y, w, TH, title, plain, good=True, title_size=title_size, sub_size=sub_size) + '</g>\n'
-            s += g(key, pre(True, False) + tile(x, y, w, TH, title, atk, bad=True, title_size=title_size, sub_size=sub_size)
+            s += g(key, pre(True, False) + tile(x, y, w, TH, title, atk, bad=True, title_size=title_size, sub_size=hs)
                    + (badge(x, y, n) if n else ""))
         else:
             s += g(key, pre(False, False) + tile(x, y, w, TH, title, plain, title_size=title_size, sub_size=sub_size))
 
-    # in the attack view every tile starts green, the ones that never turn red included, so nothing gives the exercise away
-    s += g("objective", edge("M985 140L945 290") + tile(R, rows[1], RW, TH, "Objective and instructions", ["the task and its rules"], title_size=22, good=attack))
+    # the objective is the sixth component: written directly only when the attacker is the user, otherwise reached
+    # through the other five; in the attack view it starts green like every tile, so nothing gives the exercise away
+    component("objective", R, rows[1], RW, "Objective and instructions", ["the task and its rules"],
+              ["written directly only as the user;", "otherwise reached through ① to ⑤"],
+              ["task ranked above retrieved text;", "approval for consequential acts"],
+              6, lambda red, green: edge("M985 140L945 290"), title_size=22, hit_sub_size=18)
     component("tools", L, rows[1], LW, "Tools, skills, plugins", ["how it acts; its config and hooks"],
               ["poisoned skill or hook,", "injected tool description"], ["allowlist, least privilege,", "approval for consequential acts"],
               1, lambda red, green: edge("M660 140L715 290"))

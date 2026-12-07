@@ -19,7 +19,8 @@ Build, one step per click:
 3. ③ Memory and context: malicious context persisted, then replayed on a later, unrelated task.
 4. ④ Tool servers: a compromised server in the agent's supply chain.
 5. ⑤ Credentials and authority: confused or excessive delegation turns an injection into consequences.
-6. The attacker never talks to the model. Every red arrow ends in the model's context — indirect prompt injection, now with a map.
+6. ⑥ The objective itself: the attacker can write it only as the user — direct injection, the smaller case. Every other red arrow is a way to reach it without being the user.
+7. The attacker never talks to the model. Every red arrow ends in the model's context — indirect prompt injection, now with a map.
 
 | Harness component | How it is attacked |
 | --- | --- |
@@ -28,6 +29,7 @@ Build, one step per click:
 | Memory and context | Malicious context persisted and replayed later |
 | Tool servers (MCP) | A compromised server in the agent's supply chain |
 | Credentials and authority | Confused or excessive delegated permissions |
+| Objective and instructions | Written directly only when the attacker is the user (direct injection); otherwise reached through the five above |
 
 > A perfectly aligned model is still subverted through its tools, its memory, and its context.
 
@@ -37,7 +39,7 @@ Make "poisoned skill" concrete: a skill or plugin the agent is given — install
 
 ## Interaction
 
-Pair exercise on the first build, two minutes: every component is green, and the question is which of them an attacker can write to without ever talking to the model, and how. Collect two or three answers from the room without grading them, then reveal ① to ⑤ in order, pausing at each to say who found it. Most pairs find retrieval and tools; memory and credentials are the ones that usually surprise, and they are the ones Case B turns on.
+Pair exercise on the first build, two minutes: every component is green, and the question is which of them an attacker can write to without ever talking to the model, and how. Collect two or three answers from the room without grading them, then reveal ① to ⑥ in order, pausing at each to say who found it. The first answer is usually "the prompt itself", and ⑥ is where it is met: yes, but only when the attacker is the user, and the other five are how the attacker reaches the objective without being the user. Most pairs find retrieval and tools; memory and credentials are the ones that usually surprise, and they are the ones Case B turns on.
 
 ## Transition
 
